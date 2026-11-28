@@ -13,14 +13,13 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Audiowide&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/main.css?v=20261128-1050">
     <script src="../js/lucide.min.js"></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/navbar-footer.js" defer></script>
-    <script src="../js/footer.js" defer></script>
     <script src="../js/cart.js" defer></script>
     <!-- Interacciones exclusivas de esta vista -->
-    <script src="../js/acerca_de_nosotros.js" defer></script>
+    <script src="../js/acerca_de_nosotros.js?v=20261128-1040" defer></script>
 </head>
 
 <body class="tcno-catalog-page">
@@ -147,55 +146,80 @@
                 </div>
                 <div class="tc-team__gallery" id="integrantes">
                     <ul class="tc-team__track" data-team-track aria-label="Integrantes del equipo">
-                        <li class="tc-member" tabindex="0" role="button" aria-pressed="false" aria-label="Destacar a Ana Lizarazo">
-                            <img class="tc-member__portrait"
-                                src="../assets/images/tcnocenter/acerca-de/01_Laura_Angel.png"
-                                alt="" loading="lazy" decoding="async">
-                            <div class="tc-member__detail">
-                                <h3 class="tc-member__name">Laura G. Angel</h3>
-                                <p class="tc-member__role">Full Stack Developer</p>
-                            </div>
-                            <span class="tc-member__badge" aria-hidden="true"><i data-lucide="code-2"></i></span>
+                        <li class="tc-member">
+                            <a class="tc-member__link"
+                                href="https://www.linkedin.com/in/laura-garcia-angel-developer/"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir LinkedIn de Laura G. Angel">
+                                <img class="tc-member__portrait"
+                                    src="../assets/images/tcnocenter/acerca-de/01_Laura_Angel.png"
+                                    alt="" loading="lazy" decoding="async">
+                                <div class="tc-member__detail">
+                                    <h3 class="tc-member__name">Laura G. Angel</h3>
+                                    <p class="tc-member__role">Full Stack Developer</p>
+                                </div>
+                                <span class="tc-member__badge" aria-hidden="true"><i data-lucide="code-2"></i></span>
+                            </a>
                         </li>
-                        <li class="tc-member" tabindex="0" role="button" aria-pressed="false" aria-label="Destacar a Carlos M.">
-                            <img class="tc-member__portrait"
-                                src="../assets/images/tcnocenter/acerca-de/02_Camilo_Ospina.png"
-                                alt="" loading="lazy" decoding="async">
-                            <div class="tc-member__detail">
-                                <h3 class="tc-member__name">Camilo A. Ospina</h3>
-                                <p class="tc-member__role">Full Stack Developer</p>
-                            </div>
-                            <span class="tc-member__badge" aria-hidden="true"><i data-lucide="server"></i></span>
+                        <li class="tc-member">
+                            <a class="tc-member__link"
+                                href="https://www.linkedin.com/in/camilo-andres-ospina-villa-tech-backend-software-developer/"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir LinkedIn de Camilo A. Ospina">
+                                <img class="tc-member__portrait"
+                                    src="../assets/images/tcnocenter/acerca-de/02_Camilo_Ospina.png"
+                                    alt="" loading="lazy" decoding="async">
+                                <div class="tc-member__detail">
+                                    <h3 class="tc-member__name">Camilo A. Ospina</h3>
+                                    <p class="tc-member__role">Full Stack Developer</p>
+                                </div>
+                                <span class="tc-member__badge" aria-hidden="true"><i data-lucide="server"></i></span>
+                            </a>
                         </li>
-                        <li class="tc-member" tabindex="0" role="button" aria-pressed="false" aria-label="Destacar a Valentina R.">
-                            <img class="tc-member__portrait"
-                                src="../assets/images/tcnocenter/acerca-de/03_Jhoiner_Silva.png"
-                                alt="" loading="lazy" decoding="async">
-                            <div class="tc-member__detail">
-                                <h3 class="tc-member__name">Jhoiner A. Silva</h3>
-                                <p class="tc-member__role">Full Stack Developer</p>
-                            </div>
-                            <span class="tc-member__badge" aria-hidden="true"><i data-lucide="panels-top-left"></i></span>
+                        <li class="tc-member">
+                            <a class="tc-member__link"
+                                href="https://www.linkedin.com/in/jhoiner-silva-montaño-1b705b322/"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir LinkedIn de Jhoiner A. Silva">
+                                <img class="tc-member__portrait"
+                                    src="../assets/images/tcnocenter/acerca-de/03_Jhoiner_Silva.png"
+                                    alt="" loading="lazy" decoding="async">
+                                <div class="tc-member__detail">
+                                    <h3 class="tc-member__name">Jhoiner A. Silva</h3>
+                                    <p class="tc-member__role">Full Stack Developer</p>
+                                </div>
+                                <span class="tc-member__badge" aria-hidden="true"><i data-lucide="panels-top-left"></i></span>
+                            </a>
                         </li>
-                        <li class="tc-member" tabindex="0" role="button" aria-pressed="false" aria-label="Destacar a Integrante 4">
-                            <img class="tc-member__portrait"
-                                src="../assets/images/tcnocenter/acerca-de/04_Juan_Bohorquez.png"
-                                alt="" loading="lazy" decoding="async">
-                            <div class="tc-member__detail">
-                                <h3 class="tc-member__name">Juan A. Bohorquez</h3>
-                                <p class="tc-member__role">Full Stack Developer</p>
-                            </div>
-                            <span class="tc-member__badge" aria-hidden="true"><i data-lucide="database"></i></span>
+                        <li class="tc-member">
+                            <a class="tc-member__link"
+                                href="https://www.linkedin.com/in/juan-andrés-bohórquez-acevedo-dev/"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir LinkedIn de Juan A. Bohorquez">
+                                <img class="tc-member__portrait"
+                                    src="../assets/images/tcnocenter/acerca-de/04_Juan_Bohorquez.png"
+                                    alt="" loading="lazy" decoding="async">
+                                <div class="tc-member__detail">
+                                    <h3 class="tc-member__name">Juan A. Bohorquez</h3>
+                                    <p class="tc-member__role">Full Stack Developer</p>
+                                </div>
+                                <span class="tc-member__badge" aria-hidden="true"><i data-lucide="database"></i></span>
+                            </a>
                         </li>
-                        <li class="tc-member" tabindex="0" role="button" aria-pressed="false" aria-label="Destacar a Integrante 5">
-                            <img class="tc-member__portrait"
-                                src="../assets/images/tcnocenter/acerca-de/05_Lizarazo_Ana.png"
-                                alt="" loading="lazy" decoding="async">
-                            <div class="tc-member__detail">
-                                <h3 class="tc-member__name">Ana C.Lizarazo</h3>
-                                <p class="tc-member__role">Full Stack Developer</p>
-                            </div>
-                            <span class="tc-member__badge" aria-hidden="true"><i data-lucide="network"></i></span>
+                        <li class="tc-member tc-member--illustration">
+                            <a class="tc-member__link"
+                                href="https://www.linkedin.com/in/ana-cristina-lizarazo-páez-053899441/"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir LinkedIn de Ana C. Lizarazo">
+                                <img class="tc-member__portrait"
+                                    src="../assets/images/tcnocenter/acerca-de/05_Lizarazo_Ana.png"
+                                    alt="" loading="lazy" decoding="async">
+                                <div class="tc-member__detail">
+                                    <h3 class="tc-member__name">Ana C. Lizarazo</h3>
+                                    <p class="tc-member__role">Full Stack Developer</p>
+                                </div>
+                                <span class="tc-member__badge" aria-hidden="true"><i data-lucide="network"></i></span>
+                            </a>
                         </li>
                     </ul>
                     <!-- Controles para recorrer las cinco tarjetas. -->
@@ -232,4 +256,3 @@
     <div id="footer-container" data-component="footer"></div>
 </body>
 </html>
-

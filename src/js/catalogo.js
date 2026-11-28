@@ -7,6 +7,45 @@ const PRODUCTS_MODULE_URL = new URL('../js/Administrador/productos.js', window.l
 
 // Clave donde el admin guarda los productos; sirve para detectar cambios hechos en otra pestaña
 const PRODUCTS_STORAGE_KEY = 'tcno_productos';
+const FAVORITES_STORAGE_KEY = 'tcno_catalog_favorites';
+let favoriteIdsCache;
+
+function getFavoriteIds() {
+  if (favoriteIdsCache) return favoriteIdsCache;
+
+  const stored = localStorage.getItem(FAVORITES_STORAGE_KEY);
+  if (stored === null) {
+    favoriteIdsCache = new Set();
+    return favoriteIdsCache;
+  }
+
+  let ids;
+  try {
+    ids = JSON.parse(stored);
+  } catch (error) {
+    console.error('No se pudieron leer los favoritos guardados:', error);
+    favoriteIdsCache = new Set();
+    return favoriteIdsCache;
+  }
+
+  if (!Array.isArray(ids)) {
+    console.error('Los favoritos guardados no tienen el formato esperado.');
+    favoriteIdsCache = new Set();
+    return favoriteIdsCache;
+  }
+
+  favoriteIdsCache = new Set(
+    ids.filter((id) => typeof id === 'string' || typeof id === 'number').map(String)
+  );
+  return favoriteIdsCache;
+}
+
+function saveFavoriteIds(ids) {
+  localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...ids]));
+  const cachedIds = getFavoriteIds();
+  cachedIds.clear();
+  ids.forEach((id) => cachedIds.add(String(id)));
+}
 
 // Imagen local que se muestra si la foto de un celular no carga.
 const FALLBACK_IMAGE = new URL('../assets/images/movil.png', window.location.href).href;
@@ -19,8 +58,6 @@ const BRAND_COLOR_CLASSES = {
   Samsung: 'is-samsung'
 };
 
-// Precio máximo mínimo del control deslizante (se amplía si hay productos más caros)
-const PRICE_SLIDER_MIN_MAX = 7000000;
 const PRICE_SLIDER_STEP = 1000;
 
 // Plantilla de respaldo: se usa solo si product-card.html llega sin el botón de carrito
@@ -71,10 +108,13 @@ function resolveImageUrl(rawPath) {
 function mapProduct(item) {
   const startsWithBrand = item.modelo.toLowerCase().startsWith(item.marca.toLowerCase());
   const imagenesPorColor = item.imagenesPorColor || {};
+  const name = startsWithBrand ? item.modelo : `${item.marca} ${item.modelo}`;
 
   return {
     id: item.id,
-    name: startsWithBrand ? item.modelo : `${item.marca} ${item.modelo}`,
+    name,
+    description: item.descripcion ||
+      `${name} con ${item.almacenamiento} GB de almacenamiento. Diseño premium, alto rendimiento y la garantía de calidad de ${item.marca}. Ideal para uso diario, fotos y entretenimiento.`,
     brand: item.marca,
     price: item.precio,
     oldPrice: item.precioAnterior,
@@ -120,7 +160,9 @@ window.createProductCard = createProductCard;
 
 // Si el admin guarda cambios en otra pestaña, el catálogo se actualiza solo
 window.addEventListener('storage', (event) => {
-  if (event.key === PRODUCTS_STORAGE_KEY) window.location.reload();
+  if (event.key === PRODUCTS_STORAGE_KEY || event.key === FAVORITES_STORAGE_KEY) {
+    window.location.reload();
+  }
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -172,7 +214,8 @@ async function initializeCatalog() {
   function setFiltersOpen(open) {
     if (!layout || !filterForm || !filterToggle) return;
     layout.classList.toggle('is-filters-collapsed', !open);
-    filterForm.hidden = !open;
+    filterForm.inert = !open;
+    filterForm.setAttribute('aria-hidden', String(!open));
     filterToggle.setAttribute('aria-expanded', String(open));
   }
 
@@ -180,13 +223,16 @@ async function initializeCatalog() {
   setFiltersOpen(!window.matchMedia('(max-width: 640px)').matches);
 
   filterToggle?.addEventListener('click', () => {
-    const open = filterForm.hidden === true;
+    const open = filterForm?.inert === true;
     setFiltersOpen(open);
   });
 
   if (!form || !grid || !count || !emptyState || !priceRange || !priceValue || !sortSelect) {
     return;
   }
+
+  const favoritesFilter = form.elements.namedItem('favorites');
+  const favoritesCount = form.querySelector('[data-favorites-count]');
 
   const componentUrl = new URL('../components/product-card.html', window.location.href);
   // no-cache: revisa siempre si la plantilla cambió, para no usar una copia vieja guardada por el navegador
@@ -261,10 +307,23 @@ async function initializeCatalog() {
   buildCheckOptions(form.querySelector('[data-filter-options="color"]'), 'color', colorOptions);
   buildCheckOptions(form.querySelector('[data-filter-options="status"]'), 'status', ['En stock', 'Stock bajo', 'Agotado']);
   buildCheckOptions(form.querySelector('[data-filter-options="badge"]'), 'badge', tags);
-  const categoryCount = form.querySelector('[data-category-count]');
-  if (categoryCount) categoryCount.textContent = '(' + cards.length + ')';
-  const category = form.elements.namedItem('category');
+  const params = new URLSearchParams(window.location.search);
+  onlyOffers = params.get('ofertas') === '1';
+  const requestedTag = params.get('etiqueta');
+  if (requestedTag) {
+    const tagOption = Array.from(form.querySelectorAll('input[name="badge"]'))
+      .find((input) => input.value.toLocaleLowerCase('es') === requestedTag.toLocaleLowerCase('es'));
+    if (tagOption) tagOption.checked = true;
+  }
   const productsByCard = new Map(cards.map((card, index) => [card, catalogProducts[index]]));
+  const favoriteIds = getFavoriteIds();
+
+  function updateFavoritesCount() {
+    if (!favoritesCount) return;
+    const total = cards.filter((card) => favoriteIds.has(card.dataset.id)).length;
+    favoritesCount.textContent = `(${total})`;
+  }
+  updateFavoritesCount();
 
   function filterValues(card, name) {
     const product = productsByCard.get(card);
@@ -335,12 +394,16 @@ async function initializeCatalog() {
 
   // Ajustar el control de precio al producto más caro (si no, un producto de más de
   // $5.000.000 agregado desde el admin quedaría oculto por el filtro de precio).
-  const highestPrice = Math.max(0, ...catalogProducts.map((product) => product.price));
+  const prices = catalogProducts
+    .map((product) => Number(product.price))
+    .filter((price) => Number.isFinite(price) && price >= 0);
+  const highestPrice = Math.max(0, ...prices);
+  const lowestPrice = prices.length ? Math.min(...prices) : 0;
+  const sliderMin = Math.max(0, Math.floor(Math.min(800000, lowestPrice) / PRICE_SLIDER_STEP) * PRICE_SLIDER_STEP);
   const sliderMax = Math.max(
-    PRICE_SLIDER_MIN_MAX,
+    sliderMin + PRICE_SLIDER_STEP,
     Math.ceil(highestPrice / PRICE_SLIDER_STEP) * PRICE_SLIDER_STEP
   );
-  const sliderMin = Math.max(0, Math.floor(Math.min(800000, ...catalogProducts.map((product) => product.price)) / PRICE_SLIDER_STEP) * PRICE_SLIDER_STEP);
   for (const control of [priceMin, priceRange].filter(Boolean)) {
     control.min = String(sliderMin);
     control.max = String(sliderMax);
@@ -366,7 +429,6 @@ async function initializeCatalog() {
 
   updatePrices();
   // Obtener la marca enviada desde la URL
-  const params = new URLSearchParams(window.location.search);
   const selectedBrand = params.get('marca');
 
   // Buscar el checkbox correspondiente a la marca
@@ -401,9 +463,11 @@ async function initializeCatalog() {
     const minimumRating = Number(form.querySelector('input[name="rating"]:checked')?.value || 0);
     const maximumPrice = Number(priceRange.value);
     const query = document.querySelector('.tcno-search-input')?.value.trim().toLocaleLowerCase('es') || '';
+    const favoritesOnly = favoritesFilter?.checked ?? false;
     const visibleCards = cards.filter((card) => {
       const brandMatches = selectedChipBrand === 'Todos' || card.dataset.brand === selectedChipBrand;
       const brandCheckboxMatches = brands.length === 0 || brands.includes(card.dataset.brand);
+      const favoriteMatches = !favoritesOnly || favoriteIds.has(card.dataset.id);
       const storageMatches = storage.length === 0 || storage.includes(card.dataset.storage);
       const price = Number(card.dataset.price);
       const priceMatches = price >= minimumPrice && price <= maximumPrice;
@@ -412,7 +476,7 @@ async function initializeCatalog() {
       const offerMatches = !onlyOffers || card.dataset.onOffer === 'true';
       const ratingMatches = Number(card.dataset.rating) >= minimumRating;
       const queryMatches = !query || card.dataset.searchName.includes(query);
-      const visible = (category?.checked ?? true) && extrasMatch && brandMatches && brandCheckboxMatches && storageMatches && priceMatches && ratingMatches && queryMatches && offerMatches;
+      const visible = favoriteMatches && extrasMatch && brandMatches && brandCheckboxMatches && storageMatches && priceMatches && ratingMatches && queryMatches && offerMatches;
 
       return visible;
     });
@@ -429,8 +493,34 @@ async function initializeCatalog() {
     renderPage();
     const resultLabel = visibleCards.length === 1 ? 'producto encontrado' : 'productos encontrados';
     count.textContent = `${visibleCards.length} ${resultLabel}${onlyOffers ? ' en oferta' : ''}`;
+    if (favoritesOnly && visibleCards.length === 0) {
+      const totalFavorites = cards.filter((card) => favoriteIds.has(card.dataset.id)).length;
+      emptyState.textContent = totalFavorites
+        ? 'No hay favoritos que coincidan con los filtros seleccionados.'
+        : 'Aún no tienes favoritos. Marca el corazón de un producto para guardarlo.';
+    } else {
+      emptyState.textContent = 'No hay productos que coincidan con tus filtros.';
+    }
     emptyState.hidden = visibleCards.length > 0;
   }
+
+  grid.addEventListener('tcno:favorite-change', () => {
+    updateFavoritesCount();
+    if (!favoritesFilter?.checked) return;
+
+    const focusedFavorite = document.activeElement instanceof HTMLButtonElement
+      && document.activeElement.matches('[data-favorite]')
+      ? document.activeElement
+      : null;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    applyFilters();
+
+    if (focusedFavorite) {
+      (focusedFavorite.isConnected ? focusedFavorite : favoritesFilter)?.focus({ preventScroll: true });
+      window.scrollTo(scrollX, scrollY);
+    }
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -568,7 +658,58 @@ function decorateCatalogCard(card, product) {
     item.textContent = /^\d+(?:[.,]\d+)?$/.test(value) && value === camera ? value + ' MP' : value;
     specs.append(item);
   }
-  if (specs.childElementCount) ratingText.parentElement.after(specs);
+  let detailsAnchor = ratingText.parentElement;
+  if (specs.childElementCount) {
+    detailsAnchor.after(specs);
+    detailsAnchor = specs;
+  }
+
+  const listDetails = document.createElement('div');
+  listDetails.className = 'tcno-catalog-list-details';
+  const description = document.createElement('p');
+  description.className = 'tcno-catalog-list-description';
+  description.textContent = product.description;
+  listDetails.append(description);
+
+  const detailsMeta = document.createElement('div');
+  detailsMeta.className = 'tcno-catalog-list-meta';
+  const colors = product.colorList ?? [];
+  if (colors.length) {
+    const colorGroup = document.createElement('div');
+    colorGroup.className = 'tcno-catalog-list-colors';
+    colorGroup.setAttribute('role', 'group');
+    colorGroup.setAttribute(
+      'aria-label',
+      `Colores disponibles: ${colors.map(({ nombre }) => nombre).join(', ')}`
+    );
+    const colorLabel = document.createElement('span');
+    colorLabel.textContent = 'Colores';
+    const swatches = document.createElement('span');
+    swatches.className = 'tcno-catalog-list-swatches';
+    swatches.setAttribute('aria-hidden', 'true');
+    for (const { nombre, hex } of colors) {
+      const swatch = document.createElement('span');
+      swatch.className = 'tcno-catalog-list-swatch';
+      swatch.style.setProperty('--swatch', hex);
+      swatch.title = nombre;
+      swatches.append(swatch);
+    }
+    colorGroup.append(colorLabel, swatches);
+    detailsMeta.append(colorGroup);
+  }
+
+  const stock = Number(product.stock);
+  if (Number.isFinite(stock)) {
+    const availability = document.createElement('span');
+    availability.className = 'tcno-catalog-list-stock';
+    availability.textContent = stock > 0
+      ? `${stock} ${stock === 1 ? 'unidad disponible' : 'unidades disponibles'}`
+      : 'Agotado';
+    detailsMeta.append(availability);
+  }
+
+  if (detailsMeta.childElementCount) listDetails.append(detailsMeta);
+  detailsAnchor.after(listDetails);
 
   const priceGroup = document.createElement('div');
   priceGroup.className = 'tcno-catalog-price';
@@ -611,6 +752,12 @@ function createProductCard(product, template) {
   const favoriteButton = card.querySelector('[data-favorite]');
 
   if (product.id !== undefined) card.dataset.id = String(product.id);
+  const isFavorite = getFavoriteIds().has(String(product.id));
+  favoriteButton.setAttribute('aria-pressed', String(isFavorite));
+  favoriteButton.setAttribute(
+    'aria-label',
+    `${isFavorite ? 'Quitar' : 'Agregar'} ${product.name} ${isFavorite ? 'de' : 'a'} favoritos`
+  );
   let selectedColor = product.colorList?.[0]?.nombre || '';
   let activeProduct = {
     ...product,
@@ -652,11 +799,16 @@ function createProductCard(product, template) {
       event.preventDefault();
       event.stopPropagation();
       const isFavorite = favoriteBtn.getAttribute('aria-pressed') === 'true';
+      const nextFavoriteIds = new Set(getFavoriteIds());
+      if (isFavorite) nextFavoriteIds.delete(String(product.id));
+      else nextFavoriteIds.add(String(product.id));
+      saveFavoriteIds(nextFavoriteIds);
       favoriteBtn.setAttribute('aria-pressed', String(!isFavorite));
       favoriteBtn.setAttribute(
         'aria-label',
         `${isFavorite ? 'Agregar' : 'Quitar'} ${product.name} ${isFavorite ? 'a' : 'de'} favoritos`
       );
+      card.dispatchEvent(new CustomEvent('tcno:favorite-change', { bubbles: true }));
       return;
     }
 

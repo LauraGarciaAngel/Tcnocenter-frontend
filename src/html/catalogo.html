@@ -10,13 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:wght@400..700&amp;family=Josefin+Sans:wght@700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/main.css?v=20261128-1050">
   <script src="../js/lucide.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/navbar-footer.js" defer></script>
-  <script src="../js/footer.js" defer></script>
   <script src="../js/cart.js" defer></script>
-  <script src="../js/catalogo.js" defer></script>
+  <script src="../js/catalogo.js?v=20261128-1021" defer></script>
 </head>
 <body class="tcno-catalog-page">
   <div data-component="navbar"></div>
@@ -53,10 +52,10 @@
 
         <form class="tcno-filter-form" id="catalog-filters" data-filter-form>
           <details class="tcno-filter-group" open>
-            <summary>Categoría</summary>
+            <summary>Favoritos</summary>
             <label class="tcno-check-option">
-              <input type="checkbox" name="category" value="Celulares" checked>
-              <span>Celulares</span><small data-category-count></small>
+              <input type="checkbox" name="favorites" value="true">
+              <span>Mostrar solo favoritos</span><small data-favorites-count>(0)</small>
             </label>
           </details>
 
@@ -134,7 +133,7 @@
           </div>
         </div>
 
-        <div class="tcno-brand-chips" role="group" aria-label="Filtrar por marca" data-brand-chips>
+        <div id="marcas" class="tcno-brand-chips" role="group" aria-label="Filtrar por marca" data-brand-chips>
           <button class="tcno-brand-chip is-active" type="button" data-brand-chip="Todos"
                   aria-pressed="true">Todos</button>
         </div>
