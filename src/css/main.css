@@ -25599,13 +25599,18 @@ body:where(.home-page) .home-dialog li button {
   padding-inline: 16px;
   font-size: 0.88rem;
   font-weight: 650;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 
 .tcno-catalog-page .tcno-catalog .tcno-brand-chip:is(:hover, :focus-visible) {
-  border-color: #22d3ee;
-  box-shadow: 0 0 0 2px #22d3ee;
+  border-color: var(--catalog-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--catalog-primary) 28%, transparent);
   outline: none;
+}
+
+.tcno-catalog-page .tcno-catalog .tcno-brand-chip:not(.is-active):is(:hover, :focus-visible) {
+  color: var(--catalog-accent);
+  background: color-mix(in srgb, var(--catalog-primary) 8%, var(--catalog-white));
 }
 
 .tcno-catalog-page .tcno-catalog .tcno-brand-chip[data-brand-chip=Samsung i] {
@@ -26203,7 +26208,7 @@ body:where(.home-page) .home-dialog li button {
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
     margin-block: 14px 18px;
-    padding-bottom: 4px;
+    padding: 3px 2px 6px;
   }
 
   .tcno-catalog-page .tcno-catalog .tcno-brand-chips::-webkit-scrollbar {
