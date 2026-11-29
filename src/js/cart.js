@@ -97,6 +97,7 @@ function closeCart() {
 function renderCart() {
   const itemsContainer = document.querySelector('[data-cart-items]');
   const emptyState = document.querySelector('[data-cart-empty]');
+  const itemCountElement = document.querySelector('[data-cart-item-count]');
   const totalElement = document.querySelector('[data-cart-total]');
   const checkoutButton = document.querySelector('[data-cart-checkout]');
   const countElements = document.querySelectorAll('[data-cart-count]');
@@ -106,6 +107,11 @@ function renderCart() {
     element.textContent = String(summary.count);
     element.hidden = summary.count === 0;
   });
+
+  if (itemCountElement) {
+    const productLabel = summary.count === 1 ? 'producto' : 'productos';
+    itemCountElement.textContent = `(${summary.count} ${productLabel})`;
+  }
 
   if (!itemsContainer || !emptyState || !totalElement || !checkoutButton) return;
 
@@ -148,8 +154,21 @@ function renderCart() {
     nameLink.append(name);
 
     const metadata = document.createElement('p');
-    const colorPart = product.selectedColor ? ` · ${product.selectedColor}` : '';
-    metadata.textContent = `${product.storage} GB${colorPart} · ${formatCartCurrency(product.price)}`;
+    const displayValue = product.display ?? product.pantalla;
+    const storageValue = product.storage ?? product.almacenamiento;
+    const cameraValue = product.camera ?? product.camaraPrincipal;
+    const display = displayValue ? `Pantalla: ${String(displayValue).trim()}` : '';
+    const storageText = String(storageValue ?? '').trim();
+    const storage = storageText
+      ? `Almacenamiento: ${storageText}${/^\d+(?:[.,]\d+)?$/.test(storageText) ? ' GB' : ''}`
+      : '';
+    const cameraText = String(cameraValue ?? '').trim();
+    const camera = cameraText
+      ? `Cámara: ${cameraText}${/^\d+(?:[.,]\d+)?$/.test(cameraText) ? ' MP' : ''}`
+      : '';
+    const color = product.selectedColor ? `Color: ${product.selectedColor}` : '';
+    const price = `Precio: ${formatCartCurrency(product.price)}`;
+    metadata.textContent = [display, storage, camera, color, price].filter(Boolean).join(' · ');
 
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
