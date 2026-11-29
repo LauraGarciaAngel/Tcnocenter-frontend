@@ -36,18 +36,19 @@ function ensureSeedUsers() {
 
 async function loadComponents() {
   const allowedComponents = new Set(['navbar', 'footer', 'admin-layout', 'cart-drawer']);
-  const placeholders = Array.from(document.querySelectorAll('[data-component]'))
+  const placeholders = Array.from(document.querySelectorAll('[data-component], #navbar-container'))
     .filter((placeholder) => placeholder.dataset.loading !== 'true');
 
+  let cartPlaceholder;
   if (!document.querySelector('[data-component="cart-drawer"]')) {
-    const cartPlaceholder = document.createElement('div');
+    cartPlaceholder = document.createElement('div');
     cartPlaceholder.dataset.component = 'cart-drawer';
     document.body.append(cartPlaceholder);
     placeholders.push(cartPlaceholder);
   }
 
   await Promise.all(placeholders.map(async (placeholder) => {
-    const componentName = placeholder.getAttribute('data-component');
+    const componentName = placeholder.getAttribute('data-component') || 'navbar';
     if (!allowedComponents.has(componentName)) {
       throw new Error(`Componente de interfaz desconocido: ${componentName}`);
     }
@@ -55,6 +56,10 @@ async function loadComponents() {
     placeholder.dataset.loading = 'true';
     const componentUrl = new URL(`${componentName}.html`, componentsBaseUrl);
     const response = await fetch(componentUrl);
+    if (placeholder === cartPlaceholder && response.status === 404) {
+      placeholder.remove();
+      return;
+    }
     if (!response.ok) {
       throw new Error(`No se pudo cargar ${componentUrl}: ${response.status} ${response.statusText}`);
     }
