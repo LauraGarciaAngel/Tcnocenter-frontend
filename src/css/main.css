@@ -18880,32 +18880,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  min-height: 2.65rem;
-  padding: 0.65rem 1.45rem;
-  border: 1.5px solid var(--tcno-primary-light, #14C4B6);
-  border-radius: 100px;
+  padding: 0.75rem 1.75rem;
   font-family: var(--tcno-font-body);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #FEFEFE;
-  background: rgba(12, 14, 14, 0.2);
+  color: #fff;
+  background-color: var(--tcno-primary, #019D93);
+  border-radius: 50rem;
   text-decoration: none;
-  transition: background-color 180ms, border-color 180ms, color 180ms, transform 180ms;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.tcno-hero .tcno-hero-btn svg {
-  width: 1rem;
-  height: 1rem;
-}
-.tcno-hero .tcno-hero-btn:hover,
-.tcno-hero .tcno-hero-btn:focus-visible {
-  background: var(--tcno-primary-light, #14C4B6);
-  color: #121515;
-  transform: translateY(-2px);
-}
-.tcno-hero .tcno-hero-btn:focus-visible {
-  outline: 2px solid #FEFEFE;
-  outline-offset: 3px;
+.tcno-hero .tcno-hero-btn:hover {
+  background-color: #017a72;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 @media (max-width: 767.98px) {
   .tcno-hero {
@@ -26111,7 +26100,6 @@
     padding-inline: 1.25rem;
   }
 }
-
 .tcno-account-toast {
   position: fixed;
   z-index: 1080;
@@ -26381,6 +26369,14 @@
   font-family: var(--tcno-font-body, "Inter", "Segoe UI", sans-serif);
   font-size: 0.75rem;
   line-height: 1.45;
+}
+.tcno-cart-item p img {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  -o-object-fit: contain;
+     object-fit: contain;
+  vertical-align: middle;
 }
 
 .tcno-cart-item-controls {
