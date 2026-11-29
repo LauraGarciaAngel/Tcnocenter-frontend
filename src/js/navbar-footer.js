@@ -3,6 +3,7 @@
 // ============================================================================
 
 const componentsBaseUrl = new URL('../components/', document.currentScript.src);
+const adminDashboardUrl = new URL('../html/Administrador/admin_dashboard.html', document.currentScript.src).href;
 
 // Credencial semilla de Administradora (pre-cargada en localStorage)
 const SEED_ADMIN_USER = {
@@ -334,6 +335,9 @@ function initializeAccountRegistration() {
       return;
     }
 
+    const isAdmin =
+      matchedUser.role === 'admin' || matchedUser.email === SEED_ADMIN_USER.email;
+
     localStorage.setItem(
       'tcnoCurrentUser',
       JSON.stringify({
@@ -344,6 +348,15 @@ function initializeAccountRegistration() {
       })
     );
     loginForm.reset();
+
+    if (isAdmin) {
+      showAccountToast(`¡Bienvenido(a), ${matchedUser.name}! Redirigiendo al panel...`);
+      window.setTimeout(() => {
+        window.location.href = adminDashboardUrl;
+      }, 900);
+      return;
+    }
+
     showAccountToast(`¡Bienvenido(a), ${matchedUser.name}!`, () => {
       setLoginModalVisibility(false);
       accountToggle.focus();
