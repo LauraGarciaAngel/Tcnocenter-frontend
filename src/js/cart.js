@@ -72,6 +72,11 @@ function removeFromCart(productId) {
   saveCart();
 }
 
+function clearCart() {
+  cartItems = [];
+  saveCart();
+}
+
 function openCart() {
   const drawer = document.querySelector('[data-cart-drawer]');
   const backdrop = document.querySelector('[data-cart-close].tcno-cart-backdrop');
@@ -95,10 +100,14 @@ function closeCart() {
 }
 
 function renderCart() {
-  const itemsContainer = document.querySelector('[data-cart-items]');
-  const emptyState = document.querySelector('[data-cart-empty]');
-  const totalElement = document.querySelector('[data-cart-total]');
-  const checkoutButton = document.querySelector('[data-cart-checkout]');
+  // Se limita al panel lateral: otras vistas (p. ej. Inicio) tienen su propio
+  // diálogo con atributos [data-cart-items]/[data-cart-total] que no deben usarse aquí.
+  const drawer = document.querySelector('[data-cart-drawer]');
+  const itemsContainer = drawer?.querySelector('[data-cart-items]');
+  const emptyState = drawer?.querySelector('[data-cart-empty]');
+  const itemCountElement = drawer?.querySelector('[data-cart-item-count]');
+  const totalElement = drawer?.querySelector('[data-cart-total]');
+  const checkoutButton = drawer?.querySelector('[data-cart-checkout]');
   const countElements = document.querySelectorAll('[data-cart-count]');
   const summary = getCartSummary();
 
@@ -106,6 +115,11 @@ function renderCart() {
     element.textContent = String(summary.count);
     element.hidden = summary.count === 0;
   });
+
+  if (itemCountElement) {
+    const productLabel = summary.count === 1 ? 'producto' : 'productos';
+    itemCountElement.textContent = `(${summary.count} ${productLabel})`;
+  }
 
   if (!itemsContainer || !emptyState || !totalElement || !checkoutButton) return;
 
@@ -148,8 +162,21 @@ function renderCart() {
     nameLink.append(name);
 
     const metadata = document.createElement('p');
-    const colorPart = product.selectedColor ? ` · ${product.selectedColor}` : '';
-    metadata.textContent = `${product.storage} GB${colorPart} · ${formatCartCurrency(product.price)}`;
+    const displayValue = product.display ?? product.pantalla;
+    const storageValue = product.storage ?? product.almacenamiento;
+    const cameraValue = product.camera ?? product.camaraPrincipal;
+    const display = displayValue ? `Pantalla: ${String(displayValue).trim()}` : '';
+    const storageText = String(storageValue ?? '').trim();
+    const storage = storageText
+      ? `Almacenamiento: ${storageText}${/^\d+(?:[.,]\d+)?$/.test(storageText) ? ' GB' : ''}`
+      : '';
+    const cameraText = String(cameraValue ?? '').trim();
+    const camera = cameraText
+      ? `Cámara: ${cameraText}${/^\d+(?:[.,]\d+)?$/.test(cameraText) ? ' MP' : ''}`
+      : '';
+    const color = product.selectedColor ? `Color: ${product.selectedColor}` : '';
+    const price = `Precio: ${formatCartCurrency(product.price)}`;
+    metadata.textContent = [display, storage, camera, color, price].filter(Boolean).join(' · ');
 
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
@@ -199,6 +226,15 @@ function initializeCart() {
       return;
     }
 
+    const checkoutButton = event.target.closest('[data-cart-checkout]');
+    if (checkoutButton) {
+      event.preventDefault();
+      if (!checkoutButton.disabled) {
+        window.dispatchEvent(new CustomEvent('tcno:cart-checkout'));
+      }
+      return;
+    }
+
     const addButton = event.target.closest('[data-add-cart]');
     if (addButton) {
       const productSource = addButton.closest('[data-product]') || addButton;
@@ -232,6 +268,7 @@ function initializeCart() {
 window.TcnoCart = {
   add: addToCart,
   remove: removeFromCart,
+  clear: clearCart,
   updateQuantity,
   open: openCart,
   close: closeCart,

@@ -3,21 +3,52 @@
 // ============================================================================
 
 const componentsBaseUrl = new URL('../components/', document.currentScript.src);
+const adminDashboardUrl = new URL('../html/Administrador/admin_dashboard.html', document.currentScript.src).href;
+
+// Credencial semilla de Administradora (pre-cargada en localStorage)
+const SEED_ADMIN_USER = {
+  name: 'Admin Tcnocenter',
+  email: 'admin@tcnocenter.com',
+  password: 'admin1234',
+  role: 'admin',
+  terms: true,
+  createdAt: '2026-01-01T00:00:00.000Z'
+};
+
+function ensureSeedUsers() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('tcnoUsers') || '[]');
+    const users = Array.isArray(stored) ? stored : [];
+    const existingIndex = users.findIndex(
+      (u) => String(u.email || '').toLowerCase() === SEED_ADMIN_USER.email
+    );
+    if (existingIndex === -1) {
+      users.unshift(SEED_ADMIN_USER);
+    } else {
+      users[existingIndex] = { ...users[existingIndex], ...SEED_ADMIN_USER };
+    }
+    localStorage.setItem('tcnoUsers', JSON.stringify(users));
+    return users;
+  } catch {
+    return [SEED_ADMIN_USER];
+  }
+}
 
 async function loadComponents() {
   const allowedComponents = new Set(['navbar', 'footer', 'admin-layout', 'cart-drawer']);
-  const placeholders = Array.from(document.querySelectorAll('[data-component]'))
+  const placeholders = Array.from(document.querySelectorAll('[data-component], #navbar-container'))
     .filter((placeholder) => placeholder.dataset.loading !== 'true');
 
+  let cartPlaceholder;
   if (!document.querySelector('[data-component="cart-drawer"]')) {
-    const cartPlaceholder = document.createElement('div');
+    cartPlaceholder = document.createElement('div');
     cartPlaceholder.dataset.component = 'cart-drawer';
     document.body.append(cartPlaceholder);
     placeholders.push(cartPlaceholder);
   }
 
   await Promise.all(placeholders.map(async (placeholder) => {
-    const componentName = placeholder.getAttribute('data-component');
+    const componentName = placeholder.getAttribute('data-component') || 'navbar';
     if (!allowedComponents.has(componentName)) {
       throw new Error(`Componente de interfaz desconocido: ${componentName}`);
     }
@@ -25,6 +56,10 @@ async function loadComponents() {
     placeholder.dataset.loading = 'true';
     const componentUrl = new URL(`${componentName}.html`, componentsBaseUrl);
     const response = await fetch(componentUrl);
+    if (placeholder === cartPlaceholder && response.status === 404) {
+      placeholder.remove();
+      return;
+    }
     if (!response.ok) {
       throw new Error(`No se pudo cargar ${componentUrl}: ${response.status} ${response.statusText}`);
     }
@@ -84,10 +119,81 @@ function initializeAccountRegistration() {
   const accountMenu = document.querySelector('[data-account-menu]');
   const registerModal = document.querySelector('[data-register-modal]');
   const registerForm = document.querySelector('[data-register-form]');
+  const loginModal = document.querySelector('[data-login-modal]');
+  const loginForm = document.querySelector('[data-login-form]');
+  const accountToast = document.querySelector('[data-account-toast]');
+  const accountToastMessage = document.querySelector('[data-account-toast-message]');
 
-  if (!accountToggle || !accountMenu || !registerModal || !registerForm) {
+  if (!accountToggle || !accountMenu || !registerModal || !registerForm ||
+      !loginModal || !loginForm || !accountToast || !accountToastMessage) {
     return;
   }
+
+  ensureSeedUsers();
+
+  let toastTimer = 0;
+  let toastDismissTimer = 0;
+
+  const dismissAccountToast = () => {
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastDismissTimer);
+    toastTimer = 0;
+    toastDismissTimer = 0;
+    accountToast.classList.remove('is-visible');
+    accountToast.hidden = true;
+    accountToastMessage.textContent = '';
+  };
+
+  const showAccountToast = (message, afterDismiss = () => {}) => {
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastDismissTimer);
+    accountToastMessage.textContent = message;
+    accountToast.hidden = false;
+    window.requestAnimationFrame(() => accountToast.classList.add('is-visible'));
+
+    toastTimer = window.setTimeout(() => {
+      accountToast.classList.remove('is-visible');
+      toastDismissTimer = window.setTimeout(() => {
+        accountToast.hidden = true;
+        accountToastMessage.textContent = '';
+        toastTimer = 0;
+        toastDismissTimer = 0;
+        afterDismiss();
+      }, 180);
+    }, 3000);
+  };
+
+  window.addEventListener('tcno:cart-checkout', () => {
+    let currentUser = null;
+    const storedSession = localStorage.getItem('tcnoCurrentUser');
+
+    if (storedSession) {
+      try {
+        const parsedSession = JSON.parse(storedSession);
+        if (typeof parsedSession?.email === 'string' && parsedSession.email.trim()) {
+          currentUser = parsedSession;
+        }
+      } catch (error) {
+        console.error('No se pudo leer la sesión actual:', error);
+      }
+    }
+
+    window.TcnoCart.close();
+    if (!currentUser) {
+      setLoginModalVisibility(true);
+      return;
+    }
+
+    showAccountToast(
+      '¡Gracias por tu compra! Nos pondremos en contacto contigo cuando tu pedido esté listo.'
+    );
+    window.TcnoCart.clear();
+  });
+
+  const syncModalBodyLock = () => {
+    const isAnyModalOpen = !registerModal.hidden || Boolean(loginModal && !loginModal.hidden);
+    document.body.classList.toggle('tcno-modal-open', isAnyModalOpen);
+  };
 
   const setAccountMenuVisibility = (isVisible) => {
     accountMenu.hidden = !isVisible;
@@ -95,10 +201,27 @@ function initializeAccountRegistration() {
   };
 
   const setModalVisibility = (isVisible) => {
+    if (!isVisible) {
+      dismissAccountToast();
+    }
     registerModal.hidden = !isVisible;
-    document.body.classList.toggle('tcno-modal-open', isVisible);
+    syncModalBodyLock();
     if (isVisible) {
       registerModal.querySelector('input')?.focus();
+    }
+  };
+
+  const setLoginModalVisibility = (isVisible) => {
+    if (!loginModal) {
+      return;
+    }
+    if (!isVisible) {
+      dismissAccountToast();
+    }
+    loginModal.hidden = !isVisible;
+    syncModalBodyLock();
+    if (isVisible) {
+      loginModal.querySelector('input')?.focus();
     }
   };
 
@@ -109,6 +232,7 @@ function initializeAccountRegistration() {
   document.querySelectorAll('[data-register-open]').forEach((button) => {
     button.addEventListener('click', () => {
       setAccountMenuVisibility(false);
+      setLoginModalVisibility(false);
       setModalVisibility(true);
     });
   });
@@ -117,6 +241,7 @@ function initializeAccountRegistration() {
     button.addEventListener('click', () => {
       setAccountMenuVisibility(false);
       setModalVisibility(false);
+      setLoginModalVisibility(true);
     });
   });
 
@@ -124,9 +249,19 @@ function initializeAccountRegistration() {
     setModalVisibility(false);
   });
 
+  document.querySelector('[data-login-close]')?.addEventListener('click', () => {
+    setLoginModalVisibility(false);
+  });
+
   registerModal.addEventListener('click', (event) => {
     if (event.target === registerModal) {
       setModalVisibility(false);
+    }
+  });
+
+  loginModal?.addEventListener('click', (event) => {
+    if (event.target === loginModal) {
+      setLoginModalVisibility(false);
     }
   });
 
@@ -139,7 +274,7 @@ function initializeAccountRegistration() {
       const shouldShow = input.type === 'password';
       input.type = shouldShow ? 'text' : 'password';
       button.setAttribute('aria-label', shouldShow ? 'Ocultar contraseña' : 'Mostrar contraseña');
-      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
+      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye' : 'eye-off'}" aria-hidden="true"></i>`;
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();
       }
@@ -163,16 +298,74 @@ function initializeAccountRegistration() {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem('tcnoUsers') || '[]');
+    const users = ensureSeedUsers();
     if (users.some((storedUser) => storedUser.email === user.email)) {
       renderRegistrationErrors(registerForm, { email: 'Este correo ya está registrado.' });
       return;
     }
 
-    users.push({ ...user, createdAt: new Date().toISOString() });
+    users.push({ ...user, role: 'user', createdAt: new Date().toISOString() });
     localStorage.setItem('tcnoUsers', JSON.stringify(users));
     registerForm.reset();
-    registerForm.querySelector('[data-register-status]').textContent = 'Cuenta creada correctamente.';
+    showAccountToast('Cuenta creada correctamente.', () => {
+      setModalVisibility(false);
+      setLoginModalVisibility(true);
+    });
+  });
+
+  loginForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(loginForm);
+    const credentials = {
+      email: String(formData.get('email') || '').trim().toLowerCase(),
+      password: String(formData.get('password') || '')
+    };
+    const errors = validateLogin(credentials);
+    renderRegistrationErrors(loginForm, errors);
+
+    if (Object.keys(errors).length > 0) {
+      return;
+    }
+
+    const users = ensureSeedUsers();
+    const matchedUser = users.find((storedUser) => storedUser.email === credentials.email);
+
+    if (!matchedUser) {
+      renderRegistrationErrors(loginForm, { email: 'No encontramos una cuenta con este correo.' });
+      return;
+    }
+
+    if (matchedUser.password !== credentials.password) {
+      renderRegistrationErrors(loginForm, { password: 'La contraseña ingresada es incorrecta.' });
+      return;
+    }
+
+    const isAdmin =
+      matchedUser.role === 'admin' || matchedUser.email === SEED_ADMIN_USER.email;
+
+    localStorage.setItem(
+      'tcnoCurrentUser',
+      JSON.stringify({
+        name: matchedUser.name,
+        email: matchedUser.email,
+        role: matchedUser.role || 'user',
+        loggedInAt: new Date().toISOString()
+      })
+    );
+    loginForm.reset();
+
+    if (isAdmin) {
+      showAccountToast(`¡Bienvenido(a), ${matchedUser.name}! Redirigiendo al panel...`);
+      window.setTimeout(() => {
+        window.location.href = adminDashboardUrl;
+      }, 900);
+      return;
+    }
+
+    showAccountToast(`¡Bienvenido(a), ${matchedUser.name}!`, () => {
+      setLoginModalVisibility(false);
+      accountToggle.focus();
+    });
   });
 
   document.addEventListener('click', (event) => {
@@ -185,8 +378,20 @@ function initializeAccountRegistration() {
     if (event.key === 'Escape') {
       setAccountMenuVisibility(false);
       setModalVisibility(false);
+      setLoginModalVisibility(false);
     }
   });
+}
+
+function validateLogin(credentials) {
+  const errors = {};
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(credentials.email)) {
+    errors.email = 'Ingresa un correo electrónico válido.';
+  }
+  if (credentials.password.length < 8) {
+    errors.password = 'La contraseña debe tener mínimo 8 caracteres.';
+  }
+  return errors;
 }
 
 function validateRegistration(user) {
@@ -214,7 +419,10 @@ function renderRegistrationErrors(form, errors) {
     const field = errorElement.dataset.errorFor;
     errorElement.textContent = errors[field] || '';
   });
-  form.querySelector('[data-register-status]').textContent = '';
+  const statusElement = form.querySelector('[data-register-status], [data-login-status]');
+  if (statusElement) {
+    statusElement.textContent = '';
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
