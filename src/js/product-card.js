@@ -103,6 +103,53 @@ template.innerHTML = `
       font-weight: 700;
     }
     .cart:hover { background: #303030; }
+    :host([variant="inicio"]) {
+      color: var(--home-ink, #121515);
+    }
+    :host([variant="inicio"]) article {
+      gap: .4rem;
+      padding: clamp(.55rem, 1.4vw, 1.25rem);
+      border-color: var(--home-line, #DFE3E3);
+      border-radius: var(--home-radius, 1.25rem);
+      background: linear-gradient(145deg, var(--home-white, #FEFEFE), var(--home-panel, #F6F7F7));
+      box-shadow: var(--tcno-shadow-soft, 0 .5rem 1.5rem #1215150f);
+    }
+    :host([variant="inicio"]) .pill {
+      background: color-mix(in srgb, var(--home-accent, #019D93) 20%, var(--home-white, #FEFEFE));
+      color: var(--home-ink, #121515);
+      font-size: .68rem;
+      padding: .2rem .6rem;
+    }
+    :host([variant="inicio"]) .pill[data-tone="nuevo"] {
+      background: var(--home-accent, #019D93);
+    }
+    :host([variant="inicio"]) .favorite[aria-pressed="true"],
+    :host([variant="inicio"]) .stars-fill { color: var(--home-teal, #00857C); }
+    :host([variant="inicio"]) button:focus-visible { outline-color: var(--home-teal, #00857C); }
+    :host([variant="inicio"]) .favorite { width: 1.75rem; height: 1.75rem; }
+    :host([variant="inicio"]) svg { width: 1rem; height: 1rem; }
+    :host([variant="inicio"]) .photo { aspect-ratio: 1.28; }
+    :host([variant="inicio"]) .details { gap: .24rem; }
+    :host([variant="inicio"]) .brand { font-size: .64rem; letter-spacing: .04em; }
+    :host([variant="inicio"]) h2 { font-size: clamp(.85rem, 1.65vw, 1.42rem); }
+    :host([variant="inicio"]) .rating { font-size: .69rem; gap: .28rem; }
+    :host([variant="inicio"]) .stars { width: 1em; white-space: nowrap; overflow: hidden; font-size: .82rem; }
+    :host([variant="inicio"]) .specs { font-size: .67rem; gap: .25rem .4rem; padding: .35rem 0; }
+    :host([variant="inicio"]) .specs li + li { padding-inline-start: .4rem; }
+    :host([variant="inicio"]) footer { gap: .4rem; }
+    :host([variant="inicio"]) .pricing { min-height: 1.65rem; gap: .2rem; }
+    :host([variant="inicio"]) .pricing div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .4rem; }
+    :host([variant="inicio"]) .amount { font-size: clamp(.85rem, 1.65vw, 1.42rem); }
+    :host([variant="inicio"]) s { font-size: .65rem; }
+    :host([variant="inicio"]) .cart {
+      min-height: 2rem;
+      padding: .3rem .25rem;
+      gap: .35rem;
+      border-radius: .4rem;
+      background: var(--home-dark-gradient, linear-gradient(135deg, #0C0E0E, #171A1A));
+      font-size: clamp(.65rem, 1vw, .9rem);
+    }
+    :host([variant="inicio"]) .cart:hover { background: var(--home-teal, #00857C); }
   </style>
   <article aria-labelledby="name" hidden>
     <header>

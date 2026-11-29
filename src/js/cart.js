@@ -100,11 +100,14 @@ function closeCart() {
 }
 
 function renderCart() {
-  const itemsContainer = document.querySelector('[data-cart-items]');
-  const emptyState = document.querySelector('[data-cart-empty]');
-  const itemCountElement = document.querySelector('[data-cart-item-count]');
-  const totalElement = document.querySelector('[data-cart-total]');
-  const checkoutButton = document.querySelector('[data-cart-checkout]');
+  // Se limita al panel lateral: otras vistas (p. ej. Inicio) tienen su propio
+  // diálogo con atributos [data-cart-items]/[data-cart-total] que no deben usarse aquí.
+  const drawer = document.querySelector('[data-cart-drawer]');
+  const itemsContainer = drawer?.querySelector('[data-cart-items]');
+  const emptyState = drawer?.querySelector('[data-cart-empty]');
+  const itemCountElement = drawer?.querySelector('[data-cart-item-count]');
+  const totalElement = drawer?.querySelector('[data-cart-total]');
+  const checkoutButton = drawer?.querySelector('[data-cart-checkout]');
   const countElements = document.querySelectorAll('[data-cart-count]');
   const summary = getCartSummary();
 
