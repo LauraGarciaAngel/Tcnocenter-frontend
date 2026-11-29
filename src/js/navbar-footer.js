@@ -138,7 +138,7 @@ function initializeAccountRegistration() {
     accountToastMessage.textContent = '';
   };
 
-  const showAccountToast = (message, afterDismiss) => {
+  const showAccountToast = (message, afterDismiss = () => {}) => {
     window.clearTimeout(toastTimer);
     window.clearTimeout(toastDismissTimer);
     accountToastMessage.textContent = message;
@@ -156,6 +156,33 @@ function initializeAccountRegistration() {
       }, 180);
     }, 3000);
   };
+
+  window.addEventListener('tcno:cart-checkout', () => {
+    let currentUser = null;
+    const storedSession = localStorage.getItem('tcnoCurrentUser');
+
+    if (storedSession) {
+      try {
+        const parsedSession = JSON.parse(storedSession);
+        if (typeof parsedSession?.email === 'string' && parsedSession.email.trim()) {
+          currentUser = parsedSession;
+        }
+      } catch (error) {
+        console.error('No se pudo leer la sesión actual:', error);
+      }
+    }
+
+    window.TcnoCart.close();
+    if (!currentUser) {
+      setLoginModalVisibility(true);
+      return;
+    }
+
+    showAccountToast(
+      '¡Gracias por tu compra! Nos pondremos en contacto contigo cuando tu pedido esté listo.'
+    );
+    window.TcnoCart.clear();
+  });
 
   const syncModalBodyLock = () => {
     const isAnyModalOpen = !registerModal.hidden || Boolean(loginModal && !loginModal.hidden);
@@ -241,7 +268,7 @@ function initializeAccountRegistration() {
       const shouldShow = input.type === 'password';
       input.type = shouldShow ? 'text' : 'password';
       button.setAttribute('aria-label', shouldShow ? 'Ocultar contraseña' : 'Mostrar contraseña');
-      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
+      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye' : 'eye-off'}" aria-hidden="true"></i>`;
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();
       }
