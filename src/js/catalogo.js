@@ -13,15 +13,9 @@ let favoriteIdsCache;
 function getFavoriteIds() {
   if (favoriteIdsCache) return favoriteIdsCache;
 
-  const stored = localStorage.getItem(FAVORITES_STORAGE_KEY);
-  if (stored === null) {
-    favoriteIdsCache = new Set();
-    return favoriteIdsCache;
-  }
-
   let ids;
   try {
-    ids = JSON.parse(stored);
+    ids = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) ?? '[]');
   } catch (error) {
     console.error('No se pudieron leer los favoritos guardados:', error);
     favoriteIdsCache = new Set();
@@ -116,6 +110,7 @@ function mapProduct(item) {
     description: item.descripcion ||
       `${name} con ${item.almacenamiento} GB de almacenamiento. Diseño premium, alto rendimiento y la garantía de calidad de ${item.marca}. Ideal para uso diario, fotos y entretenimiento.`,
     brand: item.marca,
+    category: item.categoria,
     price: item.precio,
     oldPrice: item.precioAnterior,
     discount: item.descuento ? `${item.descuento}%` : '',
@@ -157,6 +152,7 @@ async function loadCatalogProducts() {
 // Promesa compartida: Carrusel-categorias.js espera a que los datos estén listos.
 window.catalogProductsReady = loadCatalogProducts();
 window.createProductCard = createProductCard;
+window.decorateCatalogCard = decorateCatalogCard;
 
 // Si el admin guarda cambios en otra pestaña, el catálogo se actualiza solo
 window.addEventListener('storage', (event) => {
@@ -265,11 +261,6 @@ async function initializeCatalog() {
     name.before(brand);
     card.dataset.searchName = product.name.toLocaleLowerCase('es');
     card.dataset.status = product.stock > 5 ? 'En stock' : product.stock > 0 ? 'Stock bajo' : 'Agotado';
-    const brandPrefix = product.brand + ' ';
-    const model = product.name.toLowerCase().startsWith(brandPrefix.toLowerCase())
-      ? product.name.slice(brandPrefix.length)
-      : product.name;
-    if (model) name.textContent = model.length <= 5 ? product.name : model;
     decorateCatalogCard(card, product);
     return card;
   });
@@ -354,18 +345,39 @@ async function initializeCatalog() {
   const viewButtons = document.querySelectorAll('[data-catalog-view]');
   let filteredCards = [];
 
+  function adaptVisibleNames() {
+    for (const card of grid.children) {
+      const product = productsByCard.get(card);
+      const heading = card.querySelector('[data-product-name]');
+      if (product && heading) fitCatalogProductName(heading, product);
+    }
+  }
+
+  let previousGridWidth;
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (width === previousGridWidth) return;
+      previousGridWidth = width;
+      adaptVisibleNames();
+    }).observe(grid);
+  }
+  document.fonts?.ready.then(adaptVisibleNames);
+
   viewButtons.forEach((button) => {
     button.addEventListener('click', () => {
       grid.classList.toggle('is-list', button.dataset.catalogView === 'list');
       viewButtons.forEach((control) => {
         control.setAttribute('aria-pressed', String(control === button));
       });
+      adaptVisibleNames();
     });
   });
 
   function renderPage() {
     const start = (currentPage - 1) * pageSize;
     grid.replaceChildren(...filteredCards.slice(start, start + pageSize));
+    adaptVisibleNames();
     if (!pagination) return;
 
     const totalPages = Math.ceil(filteredCards.length / pageSize);
@@ -603,6 +615,18 @@ async function initializeCatalog() {
   applyFilters();
 }
 
+function fitCatalogProductName(heading, { name, brand }) {
+  heading.textContent = name;
+  const prefix = brand + ' ';
+  if (!brand || !name.toLowerCase().startsWith(prefix.toLowerCase()) || !heading.clientWidth) return;
+
+  const lineHeight = Number.parseFloat(getComputedStyle(heading).lineHeight);
+  const exceedsTwoLines = heading.scrollHeight > lineHeight * 2 + 1;
+  if (exceedsTwoLines || heading.scrollWidth > heading.clientWidth + 1) {
+    heading.textContent = name.slice(prefix.length);
+  }
+}
+
 function decorateCatalogCard(card, product) {
   const badge = card.querySelector('[data-product-badge]');
   const label = product.badge.toLocaleLowerCase('es');
@@ -835,7 +859,8 @@ function createProductCard(product, template) {
     goToProduct();
   });
   card.querySelector('[data-product-name]').textContent = product.name;
-  card.querySelector('[data-product-rating]').textContent = `${product.rating.toFixed(1)} (${product.reviews})`;
+  const rating = Number(product.rating);
+  card.querySelector('[data-product-rating]').textContent = `${Number.isFinite(rating) ? rating.toFixed(1) : '0.0'} (${product.reviews ?? 0})`;
   card.querySelector('[data-product-price]').textContent = `${formatCurrency(product.price)} COP`;
   const storageTag = card.querySelector('[data-product-storage]');
   if (storageTag) storageTag.textContent = formatStorage(product.storage);
@@ -897,6 +922,8 @@ function createProductCard(product, template) {
     image.src = product.image;
   } else if (image.src !== FALLBACK_IMAGE) {
     image.src = FALLBACK_IMAGE;
+  } else {
+    image.hidden = true;
   }
 });
 favoriteButton.setAttribute('aria-label', `Agregar ${product.name} a favoritos`);
