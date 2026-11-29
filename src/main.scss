@@ -8115,6 +8115,69 @@ $tca-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
     }
 }
 
+.tcno-account-toast {
+    position: fixed;
+    z-index: 1080;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(28rem, calc(100vw - 2rem));
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--tcno-line, #DFE3E3);
+    border-inline-start: 4px solid var(--tcno-primary, #019D93);
+    border-radius: var(--tcno-radius, 1.25rem);
+    background: var(--tcno-white, #FEFEFE);
+    color: var(--tcno-ink, #121515);
+    box-shadow: var(--tcno-shadow-card, 0 0.75rem 2rem rgba(18, 21, 21, 0.1));
+    font: 600 0.9rem/1.45 var(--tcno-font-body, 'Inter', 'Segoe UI', sans-serif);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.5rem);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.tcno-account-toast[hidden] {
+    display: none;
+}
+
+.tcno-account-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tcno-account-toast::before {
+    content: "✓";
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--tcno-primary, #019D93) 12%, var(--tcno-white, #FEFEFE));
+    color: var(--tcno-primary-dark, #00857C);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+@media (max-width: 575.98px) {
+    .tcno-account-toast {
+        top: max(1rem, env(safe-area-inset-top));
+        right: max(1rem, env(safe-area-inset-right));
+        left: max(1rem, env(safe-area-inset-left));
+        width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tcno-account-toast {
+        transition-duration: 0.01ms;
+    }
+}
+
 .tcno-cart-count {
     position: absolute;
     top: -0.15rem;
