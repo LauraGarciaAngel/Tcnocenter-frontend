@@ -155,6 +155,8 @@ function renderProduct(item) {
         name: copy.name,
         price: item.precio,
         storage: item.almacenamiento,
+        display: item.pantalla,
+        camera: item.camaraPrincipal,
         stock: item.stock ?? 0,
         image: initialImageUrl,
         selectedColor: initialColorEntry?.nombre || '',
