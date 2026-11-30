@@ -23634,13 +23634,16 @@ body:where(.home-page) .home-cart [data-cart-count] {
 }
 
 body:where(.home-page) .home-hero {
+  --hero-position: center;
+  --hero-mobile-pos: 76% center;
   --hero-position: center 6%;
   --hero-mobile-pos: 76% 15%;
   --hero-slide-image: url("../assets/images/tcnocenter/inicio/hero.png");
-  --hero-scrim: linear-gradient(90deg, rgba(244, 246, 249, 0.78) 0%, rgba(244, 246, 249, 0.35) 34%, transparent 50%);
+  --hero-scrim: linear-gradient(90deg, rgba(244, 246, 249, .78) 0%, rgba(244, 246, 249, .35) 34%, transparent 52%);
+  --hero-scrim: linear-gradient(90deg, rgba(244, 246, 249, .78) 0%, rgba(244, 246, 249, .35) 34%, transparent 50%);
   position: relative;
   overflow: hidden;
-  background: linear-gradient(to bottom, transparent 80%, var(--home-white) 100%), radial-gradient(ellipse at top left, rgba(1, 157, 147, 0.08), transparent 56%), var(--hero-scrim), var(--hero-slide-image) var(--hero-position)/cover no-repeat, url("../assets/images/tcnocenter/inicio/hero.png") var(--hero-position)/cover no-repeat, #e9edf2;
+  background: linear-gradient(to bottom, transparent 74%, var(--home-white) 100%), linear-gradient(to bottom, transparent 80%, var(--home-white) 100%), radial-gradient(ellipse at top left, rgba(1, 157, 147, 0.08), transparent 56%), var(--hero-scrim), var(--hero-slide-image) var(--hero-position)/cover no-repeat, url("../assets/images/tcnocenter/inicio/hero.png") var(--hero-position)/cover no-repeat, #e9edf2;
 }
 
 body:where(.home-page) .home-hero[data-slide="1"] {
@@ -23656,11 +23659,13 @@ body:where(.home-page) .home-hero__inner {
   position: relative;
   display: grid;
   align-items: center;
+  min-height: clamp(21rem, 38vw, 35rem);
   min-height: clamp(21rem, 36.5vw, 52rem);
   padding: clamp(2rem, 3.5vw, 3rem) 3.8% clamp(2.75rem, 4vw, 3.5rem);
 }
 
 body:where(.home-page) .home-hero__copy {
+  max-width: min(44%, 33rem);
   max-width: min(43%, 32rem);
 }
 
@@ -23686,6 +23691,7 @@ body:where(.home-page) .home-kicker::before {
 }
 
 body:where(.home-page) .home-hero h1 {
+  font-size: clamp(2.25rem, 4.8vw, 5rem);
   font-size: clamp(2.25rem, 4.4vw, 4.5rem);
   font-weight: 700;
   line-height: 1.05;
@@ -23701,6 +23707,8 @@ body:where(.home-page) .home-hero em {
 body:where(.home-page) .home-hero__copy>p:not(.home-kicker) {
   font-family: var(--home-editorial);
   color: var(--home-ink);
+  font-size: clamp(0.9rem, 1.65vw, 1.4rem);
+  line-height: 1.28;
   font-size: clamp(0.9rem, 1.4vw, 1.25rem);
   line-height: 1.3;
   margin: 0.9rem 0 1.4rem;
@@ -24521,8 +24529,9 @@ body:where(.home-page) .home-dialog li button {
 
 @media (max-width: 1024px) {
   body:where(.home-page) .home-hero {
+    --hero-position: 64% center;
     --hero-position: 64% 8%;
-    --hero-scrim: linear-gradient(90deg, rgba(244, 246, 249, 0.95) 0%, rgba(244, 246, 249, 0.84) 38%, rgba(244, 246, 249, 0.28) 58%, transparent 74%);
+    --hero-scrim: linear-gradient(90deg, rgba(244, 246, 249, .95) 0%, rgba(244, 246, 249, .84) 38%, rgba(244, 246, 249, .28) 58%, transparent 74%);
   }
 
   body:where(.home-page) .home-hero[data-slide="2"] {
@@ -33016,7 +33025,6 @@ body:where(.home-page) .home-dialog li button {
     padding-inline: 1.25rem;
   }
 }
-
 .tcno-account-toast {
   position: fixed;
   z-index: 1080;
@@ -33290,6 +33298,14 @@ body:where(.home-page) .home-dialog li button {
   font-family: var(--tcno-font-body, "Inter", "Segoe UI", sans-serif);
   font-size: 0.75rem;
   line-height: 1.45;
+}
+.tcno-cart-item p img {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  -o-object-fit: contain;
+     object-fit: contain;
+  vertical-align: middle;
 }
 
 .tcno-cart-item-controls {

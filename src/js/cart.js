@@ -165,18 +165,18 @@ function renderCart() {
     const displayValue = product.display ?? product.pantalla;
     const storageValue = product.storage ?? product.almacenamiento;
     const cameraValue = product.camera ?? product.camaraPrincipal;
-    const display = displayValue ? `Pantalla: ${String(displayValue).trim()}` : '';
+    const display = displayValue ? `<img src="../assets/images/logos/icon_display.png" alt="Pantalla"> ${String(displayValue).trim()}` : '';
     const storageText = String(storageValue ?? '').trim();
     const storage = storageText
-      ? `Almacenamiento: ${storageText}${/^\d+(?:[.,]\d+)?$/.test(storageText) ? ' GB' : ''}`
+      ? `<img src="../assets/images/logos/icon_storage.png" alt="Almacenamiento"> ${storageText}${/^\d+(?:[.,]\d+)?$/.test(storageText) ? ' GB' : ''}`
       : '';
     const cameraText = String(cameraValue ?? '').trim();
     const camera = cameraText
-      ? `Cámara: ${cameraText}${/^\d+(?:[.,]\d+)?$/.test(cameraText) ? ' MP' : ''}`
+      ? `<img src="../assets/images/logos/icon_camera.png" alt="Cámara"> ${cameraText}${/^\d+(?:[.,]\d+)?$/.test(cameraText) ? ' MP' : ''}`
       : '';
-    const color = product.selectedColor ? `Color: ${product.selectedColor}` : '';
-    const price = `Precio: ${formatCartCurrency(product.price)}`;
-    metadata.textContent = [display, storage, camera, color, price].filter(Boolean).join(' · ');
+    const color = product.selectedColor ? `<img src="../assets/images/logos/icon_colors.png" alt="Color"> ${product.selectedColor}` : '';
+    const price = `<img src="../assets/images/logos/icon_precio.png" alt="Precio"> ${formatCartCurrency(product.price)}`;
+    metadata.innerHTML = [display, storage, camera, color, price].filter(Boolean).join(' | ');
 
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
