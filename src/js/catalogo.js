@@ -215,8 +215,8 @@ async function initializeCatalog() {
     filterToggle.setAttribute('aria-expanded', String(open));
   }
 
-  // En móvil empiezan colapsados; en escritorio abiertos
-  setFiltersOpen(!window.matchMedia('(max-width: 640px)').matches);
+  // En móvil y tablet vertical empiezan colapsados; en escritorio abiertos
+  setFiltersOpen(!window.matchMedia('(max-width: 760px)').matches);
 
   filterToggle?.addEventListener('click', () => {
     const open = filterForm?.inert === true;
@@ -926,7 +926,6 @@ function createProductCard(product, template) {
     image.hidden = true;
   }
 });
-favoriteButton.setAttribute('aria-label', `Agregar ${product.name} a favoritos`);
 
 if (product.oldPrice && product.oldPrice > product.price) {
   oldPrice.hidden = false;
