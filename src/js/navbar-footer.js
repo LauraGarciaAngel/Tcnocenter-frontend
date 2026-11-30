@@ -121,12 +121,74 @@ function initializeAccountRegistration() {
   const registerForm = document.querySelector('[data-register-form]');
   const loginModal = document.querySelector('[data-login-modal]');
   const loginForm = document.querySelector('[data-login-form]');
+  const accountToast = document.querySelector('[data-account-toast]');
+  const accountToastMessage = document.querySelector('[data-account-toast-message]');
 
-  if (!accountToggle || !accountMenu || !registerModal || !registerForm) {
+  if (!accountToggle || !accountMenu || !registerModal || !registerForm ||
+      !loginModal || !loginForm || !accountToast || !accountToastMessage) {
     return;
   }
 
   ensureSeedUsers();
+
+  let toastTimer = 0;
+  let toastDismissTimer = 0;
+
+  const dismissAccountToast = () => {
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastDismissTimer);
+    toastTimer = 0;
+    toastDismissTimer = 0;
+    accountToast.classList.remove('is-visible');
+    accountToast.hidden = true;
+    accountToastMessage.textContent = '';
+  };
+
+  const showAccountToast = (message, afterDismiss = () => {}) => {
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastDismissTimer);
+    accountToastMessage.textContent = message;
+    accountToast.hidden = false;
+    window.requestAnimationFrame(() => accountToast.classList.add('is-visible'));
+
+    toastTimer = window.setTimeout(() => {
+      accountToast.classList.remove('is-visible');
+      toastDismissTimer = window.setTimeout(() => {
+        accountToast.hidden = true;
+        accountToastMessage.textContent = '';
+        toastTimer = 0;
+        toastDismissTimer = 0;
+        afterDismiss();
+      }, 180);
+    }, 3000);
+  };
+
+  window.addEventListener('tcno:cart-checkout', () => {
+    let currentUser = null;
+    const storedSession = localStorage.getItem('tcnoCurrentUser');
+
+    if (storedSession) {
+      try {
+        const parsedSession = JSON.parse(storedSession);
+        if (typeof parsedSession?.email === 'string' && parsedSession.email.trim()) {
+          currentUser = parsedSession;
+        }
+      } catch (error) {
+        console.error('No se pudo leer la sesión actual:', error);
+      }
+    }
+
+    window.TcnoCart.close();
+    if (!currentUser) {
+      setLoginModalVisibility(true);
+      return;
+    }
+
+    showAccountToast(
+      '¡Gracias por tu compra! Nos pondremos en contacto contigo cuando tu pedido esté listo.'
+    );
+    window.TcnoCart.clear();
+  });
 
   const syncModalBodyLock = () => {
     const isAnyModalOpen = !registerModal.hidden || Boolean(loginModal && !loginModal.hidden);
@@ -139,6 +201,9 @@ function initializeAccountRegistration() {
   };
 
   const setModalVisibility = (isVisible) => {
+    if (!isVisible) {
+      dismissAccountToast();
+    }
     registerModal.hidden = !isVisible;
     syncModalBodyLock();
     if (isVisible) {
@@ -149,6 +214,9 @@ function initializeAccountRegistration() {
   const setLoginModalVisibility = (isVisible) => {
     if (!loginModal) {
       return;
+    }
+    if (!isVisible) {
+      dismissAccountToast();
     }
     loginModal.hidden = !isVisible;
     syncModalBodyLock();
@@ -206,7 +274,7 @@ function initializeAccountRegistration() {
       const shouldShow = input.type === 'password';
       input.type = shouldShow ? 'text' : 'password';
       button.setAttribute('aria-label', shouldShow ? 'Ocultar contraseña' : 'Mostrar contraseña');
-      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye-off' : 'eye'}" aria-hidden="true"></i>`;
+      button.innerHTML = `<i data-lucide="${shouldShow ? 'eye' : 'eye-off'}" aria-hidden="true"></i>`;
       if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();
       }
@@ -239,7 +307,10 @@ function initializeAccountRegistration() {
     users.push({ ...user, role: 'user', createdAt: new Date().toISOString() });
     localStorage.setItem('tcnoUsers', JSON.stringify(users));
     registerForm.reset();
-    registerForm.querySelector('[data-register-status]').textContent = 'Cuenta creada correctamente.';
+    showAccountToast('Cuenta creada correctamente.', () => {
+      setModalVisibility(false);
+      setLoginModalVisibility(true);
+    });
   });
 
   loginForm?.addEventListener('submit', (event) => {
@@ -269,6 +340,9 @@ function initializeAccountRegistration() {
       return;
     }
 
+    const isAdmin =
+      matchedUser.role === 'admin' || matchedUser.email === SEED_ADMIN_USER.email;
+
     localStorage.setItem(
       'tcnoCurrentUser',
       JSON.stringify({
@@ -279,19 +353,19 @@ function initializeAccountRegistration() {
       })
     );
     loginForm.reset();
-    const statusElement = loginForm.querySelector('[data-login-status]');
-    if (statusElement) {
-      statusElement.textContent =
-        matchedUser.role === 'admin' || matchedUser.email === SEED_ADMIN_USER.email
-          ? `¡Bienvenido(a), ${matchedUser.name}! Redirigiendo al panel...`
-          : `¡Bienvenido(a), ${matchedUser.name}! Sesión iniciada correctamente.`;
-    }
 
-    if (matchedUser.role === 'admin' || matchedUser.email === SEED_ADMIN_USER.email) {
+    if (isAdmin) {
+      showAccountToast(`¡Bienvenido(a), ${matchedUser.name}! Redirigiendo al panel...`);
       window.setTimeout(() => {
         window.location.href = adminDashboardUrl;
-      }, 450);
+      }, 900);
+      return;
     }
+
+    showAccountToast(`¡Bienvenido(a), ${matchedUser.name}!`, () => {
+      setLoginModalVisibility(false);
+      accountToggle.focus();
+    });
   });
 
   document.addEventListener('click', (event) => {

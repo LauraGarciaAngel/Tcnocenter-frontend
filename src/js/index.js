@@ -316,20 +316,39 @@ const slides = [
 ];
 const hero = document.querySelector('.home-hero');
 const dots = [...hero.querySelectorAll('.home-dots button')];
+let currentSlide = 0;
+
+function setHeroSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+  const [kicker, heading, description, label, href, accent = '.'] = slides[currentSlide];
+  hero.dataset.slide = currentSlide;
+  hero.querySelector('[data-hero-kicker]').textContent = kicker;
+  hero.querySelector('[data-hero-title]').textContent = heading;
+  hero.querySelector('[data-hero-accent]').textContent = accent;
+  hero.querySelector('[data-hero-description]').textContent = description;
+  const link = hero.querySelector('[data-hero-link]');
+  link.href = href;
+  link.firstElementChild.textContent = label;
+  dots.forEach((button, idx) => button.setAttribute('aria-pressed', String(idx === currentSlide)));
+}
+
 dots.forEach((dot, index) => {
-  dot.addEventListener('click', () => {
-    const [kicker, heading, description, label, href, accent = '.'] = slides[index];
-    hero.dataset.slide = index;
-    hero.querySelector('[data-hero-kicker]').textContent = kicker;
-    hero.querySelector('[data-hero-title]').textContent = heading;
-    hero.querySelector('[data-hero-accent]').textContent = accent;
-    hero.querySelector('[data-hero-description]').textContent = description;
-    const link = hero.querySelector('[data-hero-link]');
-    link.href = href;
-    link.firstElementChild.textContent = label;
-    dots.forEach((button) => button.setAttribute('aria-pressed', String(button === dot)));
-  });
+  dot.addEventListener('click', () => setHeroSlide(index));
 });
+
+let touchStartX = 0;
+let touchStartY = 0;
+hero.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+  touchStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+hero.addEventListener('touchend', (event) => {
+  const dx = event.changedTouches[0].clientX - touchStartX;
+  const dy = event.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    setHeroSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+  }
+}, { passive: true });
 
 const icons = {
   search: 'M21 21l-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',

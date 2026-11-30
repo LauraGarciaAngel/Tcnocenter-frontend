@@ -58,13 +58,13 @@
           <div class="tcno-account-menu">
             <button type="button" class="tcno-nav-action-btn tcno-account-toggle" data-account-toggle
               aria-label="Mi Cuenta" aria-expanded="false" aria-controls="tcnoAccountMenu">
-            <i data-lucide="user">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </i>
+              <i data-lucide="user">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </i>
             </button>
             <div class="tcno-account-menu-panel" id="tcnoAccountMenu" data-account-menu hidden>
               <button type="button" class="tcno-account-menu-option" data-account-login>
@@ -78,7 +78,8 @@
             </div>
           </div>
           <!-- Carrito de Compras -->
-          <button type="button" class="tcno-nav-action-btn tcno-cart-toggle" data-cart-toggle aria-label="Carrito de compras">
+          <button type="button" class="tcno-nav-action-btn tcno-cart-toggle" data-cart-toggle
+            aria-label="Carrito de compras">
             <i data-lucide="shopping-cart">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -108,8 +109,8 @@
         <label for="register-name">Nombre completo</label>
         <div class="tcno-register-input-wrapper">
           <i data-lucide="user" aria-hidden="true"></i>
-          <input id="register-name" name="name" type="text" autocomplete="name"
-            placeholder="Nombre y apellido" required minlength="3">
+          <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" required
+            minlength="3">
         </div>
         <small class="tcno-register-error" data-error-for="name"></small>
       </div>
@@ -118,8 +119,8 @@
         <label for="register-email">Correo electrónico</label>
         <div class="tcno-register-input-wrapper">
           <i data-lucide="mail" aria-hidden="true"></i>
-          <input id="register-email" name="email" type="email" autocomplete="email"
-            placeholder="ejemplo@email.com" required>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="ejemplo@email.com"
+            required>
         </div>
         <small class="tcno-register-error" data-error-for="email"></small>
       </div>
@@ -154,7 +155,8 @@
 
       <label class="tcno-register-terms">
         <input name="terms" type="checkbox" required>
-        <span>Acepto la <strong><a href="https://www.tcnocenter.com/politicas_datos.pdf?v=1780061165" target="_blank" rel="noopener noreferrer">política de tratamiento de datos.</a></strong></span>
+        <span>Acepto la <strong><a href="https://www.tcnocenter.com/politicas_datos.pdf?v=1780061165" target="_blank"
+              rel="noopener noreferrer">política de tratamiento de datos.</a></strong></span>
       </label>
       <small class="tcno-register-error" data-error-for="terms"></small>
       <p class="tcno-register-status" data-register-status role="status" aria-live="polite"></p>
@@ -181,8 +183,8 @@
         <label for="login-email">Correo electrónico</label>
         <div class="tcno-register-input-wrapper">
           <i data-lucide="mail" aria-hidden="true"></i>
-          <input id="login-email" name="email" type="email" autocomplete="email"
-            placeholder="ejemplo@email.com" required>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="ejemplo@email.com"
+            required>
         </div>
         <small class="tcno-register-error" data-error-for="email"></small>
       </div>
@@ -210,4 +212,8 @@
       <button type="button" data-register-open>Regístrate aquí</button>
     </p>
   </section>
+</div>
+
+<div class="tcno-account-toast" data-account-toast role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span data-account-toast-message></span>
 </div>
