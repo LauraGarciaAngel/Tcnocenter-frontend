@@ -72,6 +72,11 @@ function removeFromCart(productId) {
   saveCart();
 }
 
+function clearCart() {
+  cartItems = [];
+  saveCart();
+}
+
 function openCart() {
   const drawer = document.querySelector('[data-cart-drawer]');
   const backdrop = document.querySelector('[data-cart-close].tcno-cart-backdrop');
@@ -95,10 +100,14 @@ function closeCart() {
 }
 
 function renderCart() {
-  const itemsContainer = document.querySelector('[data-cart-items]');
-  const emptyState = document.querySelector('[data-cart-empty]');
-  const totalElement = document.querySelector('[data-cart-total]');
-  const checkoutButton = document.querySelector('[data-cart-checkout]');
+  // Se limita al panel lateral: otras vistas (p. ej. Inicio) tienen su propio
+  // diálogo con atributos [data-cart-items]/[data-cart-total] que no deben usarse aquí.
+  const drawer = document.querySelector('[data-cart-drawer]');
+  const itemsContainer = drawer?.querySelector('[data-cart-items]');
+  const emptyState = drawer?.querySelector('[data-cart-empty]');
+  const itemCountElement = drawer?.querySelector('[data-cart-item-count]');
+  const totalElement = drawer?.querySelector('[data-cart-total]');
+  const checkoutButton = drawer?.querySelector('[data-cart-checkout]');
   const countElements = document.querySelectorAll('[data-cart-count]');
   const summary = getCartSummary();
 
@@ -106,6 +115,11 @@ function renderCart() {
     element.textContent = String(summary.count);
     element.hidden = summary.count === 0;
   });
+
+  if (itemCountElement) {
+    const productLabel = summary.count === 1 ? 'producto' : 'productos';
+    itemCountElement.textContent = `(${summary.count} ${productLabel})`;
+  }
 
   if (!itemsContainer || !emptyState || !totalElement || !checkoutButton) return;
 
@@ -148,16 +162,39 @@ function renderCart() {
     nameLink.append(name);
 
     const metadata = document.createElement('p');
-    const colorPart = product.selectedColor ? ` · ${product.selectedColor}` : '';
-    metadata.textContent = `${product.storage} GB${colorPart} · ${formatCartCurrency(product.price)}`;
+    const displayValue = product.display ?? product.pantalla;
+    const storageValue = product.storage ?? product.almacenamiento;
+    const cameraValue = product.camera ?? product.camaraPrincipal;
+    const display = displayValue ? `<strong>Pantalla:</strong> ${String(displayValue).trim()}` : '';
+    const storageText = String(storageValue ?? '').trim();
+    const storage = storageText
+      ? `<strong>Almacenamiento:</strong> ${storageText}${/^\d+(?:[.,]\d+)?$/.test(storageText) ? ' GB' : ''}`
+      : '';
+    const cameraText = String(cameraValue ?? '').trim();
+    const camera = cameraText
+      ? `<strong>Cámara:</strong> ${cameraText}${/^\d+(?:[.,]\d+)?$/.test(cameraText) ? ' MP' : ''}`
+      : '';
+    const color = product.selectedColor ? `<strong>Color:</strong> ${product.selectedColor}` : '';
+    const price = `<strong>Precio:</strong> ${formatCartCurrency(product.price)}`;
+    metadata.innerHTML = [display, storage, camera, color, price].filter(Boolean).join(' | ');
 
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
     controls.innerHTML = `
-      <button type="button" data-cart-decrease aria-label="Disminuir cantidad">−</button>
+      ${quantity === 1
+        ? `<button type="button" class="tcno-cart-decrease-remove" data-cart-decrease aria-label="Eliminar producto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="m19 6-1 14H6L5 6"></path>
+              <path d="M10 11v5M14 11v5"></path>
+            </svg>
+          </button>`
+        : '<button type="button" data-cart-decrease aria-label="Disminuir cantidad">−</button>'}
       <span aria-label="Cantidad">${quantity}</span>
       <button type="button" data-cart-increase aria-label="Aumentar cantidad">+</button>
-      <button type="button" class="tcno-cart-remove" data-cart-remove>Eliminar</button>
+      ${quantity > 1 ? '<button type="button" class="tcno-cart-remove" data-cart-remove>Eliminar</button>' : ''}
     `;
 
     details.append(nameLink, metadata, controls);
@@ -199,6 +236,15 @@ function initializeCart() {
       return;
     }
 
+    const checkoutButton = event.target.closest('[data-cart-checkout]');
+    if (checkoutButton) {
+      event.preventDefault();
+      if (!checkoutButton.disabled) {
+        window.dispatchEvent(new CustomEvent('tcno:cart-checkout'));
+      }
+      return;
+    }
+
     const addButton = event.target.closest('[data-add-cart]');
     if (addButton) {
       const productSource = addButton.closest('[data-product]') || addButton;
@@ -213,7 +259,10 @@ function initializeCart() {
     const productId = cartItem.dataset.cartId;
     const currentQuantity = cartItems.find((item) => String(item.product.id) === productId)?.quantity || 1;
     if (event.target.closest('[data-cart-increase]')) updateQuantity(productId, currentQuantity + 1);
-    if (event.target.closest('[data-cart-decrease]')) updateQuantity(productId, currentQuantity - 1);
+    if (event.target.closest('[data-cart-decrease]')) {
+      if (currentQuantity === 1) removeFromCart(productId);
+      else updateQuantity(productId, currentQuantity - 1);
+    }
     if (event.target.closest('[data-cart-remove]')) removeFromCart(productId);
   });
 
@@ -232,6 +281,7 @@ function initializeCart() {
 window.TcnoCart = {
   add: addToCart,
   remove: removeFromCart,
+  clear: clearCart,
   updateQuantity,
   open: openCart,
   close: closeCart,
