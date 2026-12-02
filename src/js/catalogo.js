@@ -35,7 +35,7 @@ function getFavoriteIds() {
 }
 
 function saveFavoriteIds(ids) {
-  localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...ids]));
+  window.TcnoFavorites.setIds(ids);
   const cachedIds = getFavoriteIds();
   cachedIds.clear();
   ids.forEach((id) => cachedIds.add(String(id)));

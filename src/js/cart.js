@@ -181,10 +181,20 @@ function renderCart() {
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
     controls.innerHTML = `
-      <button type="button" data-cart-decrease aria-label="Disminuir cantidad">−</button>
+      ${quantity === 1
+        ? `<button type="button" class="tcno-cart-decrease-remove" data-cart-decrease aria-label="Eliminar producto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="m19 6-1 14H6L5 6"></path>
+              <path d="M10 11v5M14 11v5"></path>
+            </svg>
+          </button>`
+        : '<button type="button" data-cart-decrease aria-label="Disminuir cantidad">−</button>'}
       <span aria-label="Cantidad">${quantity}</span>
       <button type="button" data-cart-increase aria-label="Aumentar cantidad">+</button>
-      <button type="button" class="tcno-cart-remove" data-cart-remove>Eliminar</button>
+      ${quantity > 1 ? '<button type="button" class="tcno-cart-remove" data-cart-remove>Eliminar</button>' : ''}
     `;
 
     details.append(nameLink, metadata, controls);
@@ -249,7 +259,10 @@ function initializeCart() {
     const productId = cartItem.dataset.cartId;
     const currentQuantity = cartItems.find((item) => String(item.product.id) === productId)?.quantity || 1;
     if (event.target.closest('[data-cart-increase]')) updateQuantity(productId, currentQuantity + 1);
-    if (event.target.closest('[data-cart-decrease]')) updateQuantity(productId, currentQuantity - 1);
+    if (event.target.closest('[data-cart-decrease]')) {
+      if (currentQuantity === 1) removeFromCart(productId);
+      else updateQuantity(productId, currentQuantity - 1);
+    }
     if (event.target.closest('[data-cart-remove]')) removeFromCart(productId);
   });
 

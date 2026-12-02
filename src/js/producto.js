@@ -440,11 +440,27 @@ function bindInteractions(cartProduct) {
     });
 
 
-    wishlist?.addEventListener('click', () => {
-        const pressed = wishlist.getAttribute('aria-pressed') === 'true';
-        wishlist.setAttribute('aria-pressed', String(!pressed));
-        wishlist.classList.toggle('is-active', !pressed);
-    });
+    if (wishlist) {
+        const favorites = window.TcnoFavorites;
+        const updateWishlistButton = (isFavorite) => {
+            wishlist.setAttribute('aria-pressed', String(isFavorite));
+            wishlist.classList.toggle('is-active', isFavorite);
+            wishlist.setAttribute(
+                'aria-label',
+                `${isFavorite ? 'Quitar' : 'Agregar'} ${cartProduct.name} ${isFavorite ? 'de' : 'a'} favoritos`
+            );
+        };
+
+        updateWishlistButton(favorites.has(cartProduct.id));
+        wishlist.addEventListener('click', () => {
+            updateWishlistButton(favorites.toggle(cartProduct.id));
+        });
+        window.addEventListener('storage', (event) => {
+            if (event.key === favorites.storageKey) {
+                updateWishlistButton(favorites.has(cartProduct.id));
+            }
+        });
+    }
 
     document.querySelectorAll('[data-tab]').forEach((tab) => {
         tab.addEventListener('click', () => {

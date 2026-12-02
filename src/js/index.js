@@ -31,13 +31,13 @@ function persist(key, value) {
 }
 
 const cartKey = 'tcnocenter:inicio:cart';
-const favoritesKey = 'tcnocenter:inicio:favorites';
+const favoritesKey = window.TcnoFavorites?.storageKey ?? 'tcno_catalog_favorites';
 const savedCart = saved(cartKey, []);
-const savedFavorites = saved(favoritesKey, []);
+const savedFavorites = window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
 const cart = new Map(Array.isArray(savedCart)
   ? savedCart.filter((entry) => Array.isArray(entry) && entry[1]?.quantity > 0)
   : []);
-const favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
+const favorites = new Set(savedFavorites);
 
 function assetUrl(value, base) {
   if (typeof value !== 'string' || !value.trim()) return '';
@@ -216,9 +216,18 @@ grid.addEventListener('favorite-change', ({ detail }) => {
   const key = productKey(detail.product);
   if (detail.favorite) favorites.add(key);
   else favorites.delete(key);
-  persist(favoritesKey, [...favorites]);
+  if (window.TcnoFavorites) window.TcnoFavorites.setIds(favorites);
+  else persist(favoritesKey, [...favorites]);
   announcement.textContent = detail.favorite
     ? `${detail.product.name} añadido a favoritos.` : `${detail.product.name} eliminado de favoritos.`;
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== favoritesKey) return;
+  favorites.clear();
+  const updatedFavorites = window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
+  updatedFavorites.forEach((id) => favorites.add(id));
+  renderProducts();
 });
 
 const cartDialog = document.querySelector('[data-cart-dialog]');
