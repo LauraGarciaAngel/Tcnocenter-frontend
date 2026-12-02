@@ -155,6 +155,7 @@ function initializeComponents() {
   if (typeof lucide !== 'undefined' && lucide.createIcons) {
     lucide.createIcons();
   }
+  initializeConfirmationModal();
   document.dispatchEvent(new CustomEvent('tcno:components-ready'));
   initializeFavoritesDrawer();
 
@@ -196,6 +197,47 @@ function initializeComponents() {
   });
 
   initializeAccountRegistration();
+}
+
+function initializeConfirmationModal() {
+  const modalElement = document.querySelector('[data-tcno-confirm-modal]');
+  const titleElement = modalElement?.querySelector('[data-tcno-confirm-title]');
+  const messageElement = modalElement?.querySelector('[data-tcno-confirm-message]');
+  const confirmButton = modalElement?.querySelector('[data-tcno-confirm-accept]');
+  const Modal = window.bootstrap?.Modal;
+
+  if (!modalElement || !titleElement || !messageElement || !confirmButton || !Modal) {
+    console.error('No se pudo inicializar el modal Bootstrap; se usará la confirmación nativa como respaldo.');
+    window.TcnoConfirm = ({ message }) => Promise.resolve(window.confirm(message));
+    return;
+  }
+
+  const modal = Modal.getOrCreateInstance(modalElement);
+  let resolveConfirmation;
+
+  confirmButton.addEventListener('click', () => {
+    if (!resolveConfirmation) return;
+    const resolve = resolveConfirmation;
+    resolveConfirmation = undefined;
+    modal.hide();
+    resolve(true);
+  });
+
+  modalElement.addEventListener('hidden.bs.modal', () => {
+    if (!resolveConfirmation) return;
+    const resolve = resolveConfirmation;
+    resolveConfirmation = undefined;
+    resolve(false);
+  });
+
+  window.TcnoConfirm = ({ title, message, confirmLabel }) => new Promise((resolve) => {
+    resolveConfirmation?.(false);
+    resolveConfirmation = resolve;
+    titleElement.textContent = title;
+    messageElement.textContent = message;
+    confirmButton.textContent = confirmLabel;
+    modal.show();
+  });
 }
 
 function initializeFavoritesDrawer() {
@@ -359,13 +401,22 @@ function initializeFavoritesDrawer() {
   updateCount();
   toggle.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
   closeButton.addEventListener('click', () => setOpen(false));
-  clearButton.addEventListener('click', () => {
+  clearButton.addEventListener('click', async () => {
     const total = window.TcnoFavorites.count();
     if (!total) return;
 
-    const confirmed = window.confirm(
-      `¿Eliminar ${total === 1 ? 'este producto' : 'todos estos productos'} de tus favoritos?`
-    );
+    let confirmed;
+    try {
+      confirmed = await window.TcnoConfirm({
+        title: 'Vaciar favoritos',
+        message: `¿Quieres eliminar ${total === 1 ? 'este producto' : 'todos estos productos'} de tus favoritos?`,
+        confirmLabel: 'Sí, vaciar'
+      });
+    } catch (error) {
+      console.error('No se pudo confirmar el vaciado de favoritos:', error);
+      return;
+    }
+
     if (confirmed) window.TcnoFavorites.setIds([]);
   });
   backdrop.addEventListener('click', () => setOpen(false));

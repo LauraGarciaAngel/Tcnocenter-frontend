@@ -222,12 +222,43 @@ grid.addEventListener('favorite-change', ({ detail }) => {
     ? `${detail.product.name} añadido a favoritos.` : `${detail.product.name} eliminado de favoritos.`;
 });
 
+function syncFavorites(ids) {
+  const updatedFavorites = Array.isArray(ids)
+    ? ids
+    : window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
+  favorites.clear();
+  Array.from(updatedFavorites)
+    .filter((id) => typeof id === 'string' || (typeof id === 'number' && Number.isFinite(id)))
+    .forEach((id) => favorites.add(String(id)));
+
+  grid.querySelectorAll('product-card').forEach((card) => {
+    if (!card.product) return;
+    card.product = {
+      ...card.product,
+      favorite: favorites.has(productKey(card.product)),
+    };
+  });
+  grid.querySelectorAll('[data-product]').forEach((card) => {
+    const button = card.querySelector('[data-favorite]');
+    if (!button) return;
+
+    const isFavorite = favorites.has(String(card.dataset.id));
+    const name = card.querySelector('[data-product-name]')?.textContent.trim() || 'este producto';
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.setAttribute(
+      'aria-label',
+      `${isFavorite ? 'Quitar' : 'Agregar'} ${name} ${isFavorite ? 'de' : 'a'} favoritos`
+    );
+  });
+}
+
+window.addEventListener('tcno:favorites-changed', (event) => {
+  syncFavorites(event.detail?.ids);
+});
+
 window.addEventListener('storage', (event) => {
   if (event.key !== favoritesKey) return;
-  favorites.clear();
-  const updatedFavorites = window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
-  updatedFavorites.forEach((id) => favorites.add(id));
-  renderProducts();
+  syncFavorites();
 });
 
 const cartDialog = document.querySelector('[data-cart-dialog]');

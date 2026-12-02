@@ -455,6 +455,13 @@ function bindInteractions(cartProduct) {
         wishlist.addEventListener('click', () => {
             updateWishlistButton(favorites.toggle(cartProduct.id));
         });
+        window.addEventListener('tcno:favorites-changed', (event) => {
+            const ids = event.detail?.ids;
+            const isFavorite = Array.isArray(ids)
+                ? ids.some((id) => String(id) === String(cartProduct.id))
+                : favorites.has(cartProduct.id);
+            updateWishlistButton(isFavorite);
+        });
         window.addEventListener('storage', (event) => {
             if (event.key === favorites.storageKey) {
                 updateWishlistButton(favorites.has(cartProduct.id));

@@ -146,6 +146,27 @@
   </footer>
 </aside>
 
+<div class="modal fade" id="tcnoConfirmModal" data-tcno-confirm-modal tabindex="-1"
+  aria-labelledby="tcnoConfirmTitle" aria-describedby="tcnoConfirmMessage" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="tcnoConfirmTitle" data-tcno-confirm-title>Confirmar acción</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning mb-0" role="alert">
+          <p class="mb-0" id="tcnoConfirmMessage" data-tcno-confirm-message></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-tcno-confirm-cancel>Cancelar</button>
+        <button type="button" class="btn btn-danger" data-tcno-confirm-accept>Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="tcno-modal-backdrop" data-register-modal hidden>
   <section class="tcno-register-modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
     <button type="button" class="tcno-modal-close" data-register-close aria-label="Cerrar registro">
