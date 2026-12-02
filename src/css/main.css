@@ -18709,7 +18709,6 @@
   transform: translateY(-1px);
   text-decoration: none;
 }
-
 .tcno-navbar .tcno-favorites-toggle {
   position: relative;
   border: 0;
@@ -18717,11 +18716,9 @@
   cursor: pointer;
   font: inherit;
 }
-
 .tcno-navbar .tcno-favorites-toggle[aria-expanded=true] {
   color: var(--tcno-primary, #019D93);
 }
-
 @media (min-width: 992px) {
   .tcno-navbar .navbar-toggler {
     display: none !important;
@@ -27415,7 +27412,8 @@ body:where(.home-page) .home-dialog li button {
   border: 1px solid var(--tcno-line, #DFE3E3);
   border-radius: 0.8rem;
   background: var(--tcno-surface, #F6F7F7);
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   mix-blend-mode: multiply;
 }
 
