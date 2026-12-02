@@ -91,7 +91,7 @@ if (!window.TcnoFavorites) {
 const SEED_ADMIN_USER = {
   name: 'Admin Tcnocenter',
   email: 'admin@tcnocenter.com',
-  password: 'admin1234',
+  password: 'Admin1234',
   role: 'admin',
   terms: true,
   createdAt: '2026-01-01T00:00:00.000Z'
@@ -737,10 +737,27 @@ function validateLogin(credentials) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(credentials.email)) {
     errors.email = 'Ingresa un correo electrónico válido.';
   }
-  if (credentials.password.length < 8) {
-    errors.password = 'La contraseña debe tener mínimo 8 caracteres.';
+  const passwordError = validatePassword(credentials.password);
+  if (passwordError) {
+    errors.password = passwordError;
   }
   return errors;
+}
+
+function validatePassword(password) {
+  const requirements = [];
+  if (password.length < 8) {
+    requirements.push('mínimo 8 caracteres');
+  }
+  if (!/[0-9]/.test(password)) {
+    requirements.push('al menos un número');
+  }
+  if (!/[A-Z]/.test(password)) {
+    requirements.push('al menos una letra mayúscula');
+  }
+  return requirements.length
+    ? `La contraseña debe tener ${requirements.join(', ')}.`
+    : '';
 }
 
 function validateRegistration(user) {
@@ -751,8 +768,9 @@ function validateRegistration(user) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) {
     errors.email = 'Ingresa un correo electrónico válido.';
   }
-  if (user.password.length < 8) {
-    errors.password = 'La contraseña debe tener mínimo 8 caracteres.';
+  const passwordError = validatePassword(user.password);
+  if (passwordError) {
+    errors.password = passwordError;
   }
   if (user.password !== user.passwordConfirmation) {
     errors.passwordConfirmation = 'Las contraseñas no coinciden.';

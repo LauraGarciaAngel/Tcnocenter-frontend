@@ -18709,7 +18709,6 @@
   transform: translateY(-1px);
   text-decoration: none;
 }
-
 .tcno-navbar .tcno-favorites-toggle {
   position: relative;
   border: 0;
@@ -18717,11 +18716,9 @@
   cursor: pointer;
   font: inherit;
 }
-
 .tcno-navbar .tcno-favorites-toggle[aria-expanded=true] {
   color: var(--tcno-primary, #019D93);
 }
-
 @media (min-width: 992px) {
   .tcno-navbar .navbar-toggler {
     display: none !important;
@@ -18834,8 +18831,18 @@ body:where(.home-page) :where(.home-view, .home-dialog) button {
 }
 body:where(.home-page) :where(.home-view, .home-dialog) :focus-visible,
 body:where(.home-page) .home-skip:focus-visible {
-  outline: 2px solid var(--home-teal);
+  outline: 2px solid var(--home-accent);
   outline-offset: 4px;
+}
+body:where(.home-page) :is(.home-category-grid a, .home-brands a, .home-carousel > .home-icon, .home-support .home-button) {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--home-accent) 22%, transparent);
+}
+body:where(.home-page) :is(.home-category-grid a, .home-brands a, .home-carousel > .home-icon, .home-support .home-button):focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}
+body:where(.home-page) :is(.home-category-grid a, .home-brands a, .home-carousel > .home-icon, .home-support .home-button):active {
+  box-shadow: inset 0 0 0 2px var(--home-accent);
 }
 body:where(.home-page) :where(.home-view, .home-dialog) :is(h1, h2, p, ul) {
   margin: 0;
@@ -19046,8 +19053,8 @@ body:where(.home-page) .home-dots button[aria-pressed=true]::before {
 }
 body:where(.home-page) .home-content {
   display: grid;
-  gap: clamp(1.75rem, 3.2vw, 3rem);
-  padding-bottom: 1rem;
+  gap: clamp(2.25rem, 4.35vw, 4rem);
+  padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 body:where(.home-page) .home-content h2 {
   font-size: clamp(1.55rem, 3.4vw, 3rem);
@@ -19502,9 +19509,13 @@ body:where(.home-page) .home-products {
 body:where(.home-page) .home-brands {
   grid-auto-columns: calc((100% - 3.25rem) / 6);
   list-style: none;
+  padding-block: 0.45rem 0.85rem;
+}
+body:where(.home-page) #marcas {
+  margin-block-end: -2px;
 }
 body:where(.home-page) #marcas .home-carousel {
-  margin-block: clamp(1.2rem, 2vw, 1.65rem) clamp(0.55rem, 1.2vw, 0.95rem);
+  margin-block-start: clamp(1.2rem, 2vw, 1.65rem);
 }
 body:where(.home-page) .home-products > *,
 body:where(.home-page) .home-brands > li {
@@ -19513,22 +19524,62 @@ body:where(.home-page) .home-brands > li {
 body:where(.home-page) .home-brands a {
   display: grid;
   place-items: center;
-  min-height: 3rem;
-  border-inline-end: 1px solid var(--home-line);
-  padding: 0.42rem 0.25rem;
+  height: clamp(5.75rem, 10vw, 7.8rem);
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  background: var(--home-white);
+  box-shadow: 0 2px 8px rgba(18, 21, 21, 0.0392156863);
+  padding: clamp(0.45rem, 1vw, 0.9rem);
   text-align: center;
   font-size: clamp(0.7rem, 1.75vw, 1.35rem);
   font-weight: 800;
+  overflow-wrap: anywhere;
+}
+body:where(.home-page) .home-brands a:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--home-accent) 36%, var(--home-white));
+  color: var(--home-teal);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body:where(.home-page) .home-brands a {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  body:where(.home-page) .home-brands a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(18, 21, 21, 0.0784313725);
+  }
 }
 body:where(.home-page) .home-brands img {
   display: block;
-  max-width: 85%;
-  max-height: 2rem;
+  width: 100%;
+  height: var(--home-logo-height, 2.25rem);
+  max-width: 8rem;
   -o-object-fit: contain;
      object-fit: contain;
 }
-body:where(.home-page) .home-brands a:hover {
-  color: var(--home-teal);
+body:where(.home-page) .home-brands :is(.logo-apple, .logo-huawei) {
+  --home-logo-height: 3.1rem;
+}
+body:where(.home-page) .home-brands .logo-xiaomi {
+  --home-logo-height: 2.85rem;
+}
+body:where(.home-page) .home-brands .logo-motorola {
+  --home-logo-height: 2.75rem;
+}
+body:where(.home-page) .home-brands :is(.logo-samsung, .logo-infinix) {
+  --home-logo-height: 2rem;
+}
+body:where(.home-page) .home-brands :is(.logo-honor, .logo-tecno, .logo-nubia) {
+  --home-logo-height: 2.125rem;
+}
+@media (max-width: 900px) {
+  body:where(.home-page) .home-brands {
+    grid-auto-columns: calc((100% - 1.95rem) / 4);
+  }
+}
+@media (max-width: 720px) {
+  body:where(.home-page) .home-brands {
+    grid-auto-columns: calc((100% - 1.3rem) / 3);
+  }
 }
 body:where(.home-page) .home-benefits {
   gap: clamp(0.65rem, 1.1vw, 1rem);
@@ -19808,9 +19859,6 @@ body:where(.home-page) .home-dialog li button {
 @media (max-width: 420px) {
   body:where(.home-page) .home-category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  body:where(.home-page) .home-brands {
-    grid-auto-columns: calc((100% - 1.3rem) / 3);
   }
   body:where(.home-page) .home-hero {
     --hero-mobile-pos: 78% center;
@@ -27415,7 +27463,8 @@ body:where(.home-page) .home-dialog li button {
   border: 1px solid var(--tcno-line, #DFE3E3);
   border-radius: 0.8rem;
   background: var(--tcno-surface, #F6F7F7);
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   mix-blend-mode: multiply;
 }
 
