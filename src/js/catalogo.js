@@ -990,30 +990,30 @@ function createProductCard(product, template) {
   image.src = activeProduct.image || FALLBACK_IMAGE;
   image.alt = `Imagen de ${product.name}`;
   image.addEventListener('error', () => {
-    // Si una variante de color aún no existe en disco, vuelve a la foto HD principal del teléfono;
-    // solo si la principal tampoco existe usa la imagen genérica de respaldo.
-    if (product.image && image.src !== product.image) {
-      image.src = product.image;
-    } else if (image.src !== FALLBACK_IMAGE) {
-      image.src = FALLBACK_IMAGE;
-    } else {
-      image.hidden = true;
-    }
-  });
-
-  if (product.oldPrice && product.oldPrice > product.price) {
-    oldPrice.hidden = false;
-    oldPrice.textContent = `${formatCurrency(product.oldPrice)} `;
-    if (product.discount) {
-      const discount = document.createElement('span');
-      discount.textContent = `-${product.discount}`;
-      oldPrice.append(discount);
-    }
+  // Si una variante de color aún no existe en disco, vuelve a la foto HD principal del teléfono;
+  // solo si la principal tampoco existe usa la imagen genérica de respaldo.
+  if (product.image && image.src !== product.image) {
+    image.src = product.image;
+  } else if (image.src !== FALLBACK_IMAGE) {
+    image.src = FALLBACK_IMAGE;
   } else {
-    oldPrice.hidden = true;
+    image.hidden = true;
   }
+});
 
-  return card;
+if (product.oldPrice && product.oldPrice > product.price) {
+  oldPrice.hidden = false;
+  oldPrice.textContent = `${formatCurrency(product.oldPrice)} `;
+  if (product.discount) {
+    const discount = document.createElement('span');
+    discount.textContent = `-${product.discount}`;
+    oldPrice.append(discount);
+  }
+} else {
+  oldPrice.hidden = true;
+}
+
+return card;
 }
 
 // Valores sin repetir y sin vacíos, como texto

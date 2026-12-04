@@ -3340,7 +3340,6 @@ body:where(.home-page) {
   }
 
   @media (max-width: 480px) {
-
     .tcno-catalog-breadcrumb,
     .tcno-catalog-layout {
       padding-inline: 14px;
@@ -10670,7 +10669,7 @@ $tca-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   -webkit-line-clamp: 2;
 }
 
-.tcno-favorites-item-details>span {
+.tcno-favorites-item-details > span {
   color: var(--tcno-primary-dark, #00857C);
   font-size: .82rem;
   font-weight: 700;
@@ -10840,19 +10839,19 @@ $tca-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 }
 
 .tcno-cart-item p {
-  margin: 0 0 0.7rem;
-  color: var(--tcno-muted, #4B5353);
-  font-family: var(--tcno-font-body, 'Inter', 'Segoe UI', sans-serif);
-  font-size: 0.75rem;
-  line-height: 1.45;
+    margin: 0 0 0.7rem;
+    color: var(--tcno-muted, #4B5353);
+    font-family: var(--tcno-font-body, 'Inter', 'Segoe UI', sans-serif);
+    font-size: 0.75rem;
+    line-height: 1.45;
 
-  img {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    object-fit: contain;
-    vertical-align: middle;
-  }
+    img {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        object-fit: contain;
+        vertical-align: middle;
+    }
 }
 
 .tcno-cart-item-controls {

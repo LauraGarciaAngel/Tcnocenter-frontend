@@ -255,7 +255,7 @@ function initializeFavoritesDrawer() {
 
   if (!toggle) return;
   if (!drawer || !backdrop || !closeButton || !clearButton || !countBadge ||
-    !totalLabel || !status || !emptyState || !emptyMessage || !items) {
+      !totalLabel || !status || !emptyState || !emptyMessage || !items) {
     console.error('No se pudo inicializar el panel de favoritos: faltan elementos del componente.');
     return;
   }
@@ -474,7 +474,7 @@ function initializeAccountRegistration() {
   const accountToastMessage = document.querySelector('[data-account-toast-message]');
 
   if (!accountToggle || !accountMenu || !registerModal || !registerForm ||
-    !loginModal || !loginForm || !accountToast || !accountToastMessage) {
+      !loginModal || !loginForm || !accountToast || !accountToastMessage) {
     return;
   }
 
@@ -493,7 +493,7 @@ function initializeAccountRegistration() {
     accountToastMessage.textContent = '';
   };
 
-  const showAccountToast = (message, afterDismiss = () => { }) => {
+  const showAccountToast = (message, afterDismiss = () => {}) => {
     window.clearTimeout(toastTimer);
     window.clearTimeout(toastDismissTimer);
     accountToastMessage.textContent = message;
@@ -715,48 +715,6 @@ function initializeAccountRegistration() {
       setLoginModalVisibility(false);
       accountToggle.focus();
     });
-  });
-
-  loginForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(loginForm);
-    const credentials = {
-      email: String(formData.get('email') || '').trim().toLowerCase(),
-      password: String(formData.get('password') || '')
-    };
-    const errors = validateLogin(credentials);
-    renderRegistrationErrors(loginForm, errors);
-
-    if (Object.keys(errors).length > 0) {
-      return;
-    }
-
-    const users = JSON.parse(localStorage.getItem('tcnoUsers') || '[]');
-    const matchedUser = users.find((storedUser) => storedUser.email === credentials.email);
-
-    if (!matchedUser) {
-      renderRegistrationErrors(loginForm, { email: 'No encontramos una cuenta con este correo.' });
-      return;
-    }
-
-    if (matchedUser.password !== credentials.password) {
-      renderRegistrationErrors(loginForm, { password: 'La contraseña ingresada es incorrecta.' });
-      return;
-    }
-
-    localStorage.setItem(
-      'tcnoCurrentUser',
-      JSON.stringify({
-        name: matchedUser.name,
-        email: matchedUser.email,
-        loggedInAt: new Date().toISOString()
-      })
-    );
-    loginForm.reset();
-    const statusElement = loginForm.querySelector('[data-login-status]');
-    if (statusElement) {
-      statusElement.textContent = 'Sesión iniciada correctamente.';
-    }
   });
 
   document.addEventListener('click', (event) => {
