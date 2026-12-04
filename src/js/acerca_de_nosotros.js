@@ -32,7 +32,6 @@
     if (!track) return;
 
     const cards = [...track.querySelectorAll('.tc-member')];
-    bindSelection(cards);
 
     const next = page.querySelector('[data-team-next]');
     const pagination = page.querySelector('[data-team-pagination]');

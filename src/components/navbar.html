@@ -1,236 +1,300 @@
 <!-- ==========================================================================
      Navbar — tcnocenter (Versión reutilizable basada en V2)
-     Basada en: Navbar v2.png (Logotipo + Enlaces al centro + Búsqueda, Perfil y Carrito)
+     Basada en: Navbar v2.png (Logotipo + Enlaces al centro + Perfil y Carrito)
      Iconos: Lucide Icons
      ========================================================================== -->
 
-<nav class="navbar tcno-navbar">
-  <div class="container-fluid px-0">
-    <!-- Logotipo Oficial tcnocenter -->
-    <a class="navbar-brand tcno-navbar-brand me-lg-4" href="./index.html" aria-label="tcnocenter inicio">
-      <svg class="tcno-navbar-logo" viewBox="0 0 251 251" fill="none" xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true">
-        <path
-          d="M125.5 251C56.1883 251 0 194.812 0 125.5C0 56.1883 56.1883 0 125.5 0C194.812 0 251 56.1883 251 125.5C251 125.5 251 169 224 190C192.403 214.575 137 211.692 121.5 190C114.881 180.736 110.5 169.886 110.5 158.5V104.5H94C89.5 104.5 78.5 104.5 78.5 91C78.5 77 86.9246 77 94 77H155.5C162.219 77 172.742 77 172.5 91C172.258 105 162.061 104.5 155.5 104.5H140V154.5C140 176 164.612 186.315 186 178.5C194 175.577 221 167 221 120C221 73 176.452 25 121.5 25C66.5477 25 22 69.5477 22 124.5C22 179.452 66.5477 224 121.5 224C121.5 224 140 222.283 140 238C140 251 125.5 251 125.5 251Z"
-          fill="#019D93" />
-      </svg>
-      <span class="tcno-navbar-brand-text">
-        <span class="tcno-brand-tcno">TCNO</span><span class="tcno-brand-center">CENTER</span>
-      </span>
-    </a>
+<!doctype html>
+<html lang="es">
 
-    <!-- Botón Hamburguesa Responsive (Móvil/Tablet) con icono Lucide Menu -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#tcnoNavbarV2"
-      aria-controls="tcnoNavbarV2" aria-expanded="false" aria-label="Alternar navegación">
-      <i data-lucide="menu" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="42" height="22" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
+<body>
+  <!-- Keep the body wrapper so Live Server injects its reload client after the component. -->
+  <nav class="navbar tcno-navbar">
+    <div class="container-fluid px-0">
+      <!-- Logotipo Oficial tcnocenter -->
+      <a class="navbar-brand tcno-navbar-brand me-lg-4" href="./index.html" aria-label="tcnocenter inicio">
+        <svg class="tcno-navbar-logo" viewBox="0 0 251 251" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path
+            d="M125.5 251C56.1883 251 0 194.812 0 125.5C0 56.1883 56.1883 0 125.5 0C194.812 0 251 56.1883 251 125.5C251 125.5 251 169 224 190C192.403 214.575 137 211.692 121.5 190C114.881 180.736 110.5 169.886 110.5 158.5V104.5H94C89.5 104.5 78.5 104.5 78.5 91C78.5 77 86.9246 77 94 77H155.5C162.219 77 172.742 77 172.5 91C172.258 105 162.061 104.5 155.5 104.5H140V154.5C140 176 164.612 186.315 186 178.5C194 175.577 221 167 221 120C221 73 176.452 25 121.5 25C66.5477 25 22 69.5477 22 124.5C22 179.452 66.5477 224 121.5 224C121.5 224 140 222.283 140 238C140 251 125.5 251 125.5 251Z"
+            fill="#019D93" />
         </svg>
-      </i>
-    </button>
+        <span class="tcno-navbar-brand-text">
+          <span class="tcno-brand-tcno">TCNO</span><span class="tcno-brand-center">CENTER</span>
+        </span>
+      </a>
 
-    <!-- Contenedor Principal (Visible en Desktop, Colapsable en Móvil) -->
-    <div class="tcno-navbar-collapse" id="tcnoNavbarV2">
-      <!-- Enlaces Centrales -->
-      <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item">
-          <a class="nav-link" href="./index.html">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./catalogo.html">Catálogo</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./acerca_de_nosotros.html">Acerca de nosotros</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./contacto.html">Contacto</a>
-        </li>
-      </ul>
+      <!-- Botón Hamburguesa Responsive (Móvil/Tablet) con icono Lucide Menu -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#tcnoNavbarV2"
+        aria-controls="tcnoNavbarV2" aria-expanded="false" aria-label="Alternar navegación">
+        <i data-lucide="menu" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="42" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </i>
+      </button>
 
-      <!-- Barra de Búsqueda y Botones de Acción (Siempre en fila horizontal) -->
-      <div class="tcno-nav-right-group">
-        <!-- Input de Búsqueda redondeado -->
-        <!-- <form class="tcno-search-wrapper" role="search" onsubmit="event.preventDefault();">
-          <span class="tcno-search-icon-prefix" aria-hidden="true">
-            <i data-lucide="search">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </i>
-          </span>
-          <input class="tcno-search-input" type="search" placeholder="Búsqueda..." aria-label="Buscar en la tienda" />
-          <button class="tcno-search-btn-suffix" type="submit" aria-label="Ejecutar búsqueda">
-            <i data-lucide="search">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </i>
-          </button>
-        </form> -->
+      <!-- Contenedor Principal (Visible en Desktop, Colapsable en Móvil) -->
+      <div class="tcno-navbar-collapse" id="tcnoNavbarV2">
+        <!-- Enlaces Centrales -->
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="./index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./catalogo.html">Catálogo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./acerca_de_nosotros.html">Acerca de nosotros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./contacto.html">Contacto</a>
+          </li>
+        </ul>
 
-        <!-- Acciones: Perfil y Carrito con Lucide Icons -->
-        <div class="tcno-nav-actions">
-          <!-- Mi Cuenta -->
-          <div class="tcno-account-menu">
-            <button type="button" class="tcno-nav-action-btn tcno-account-toggle" data-account-toggle
-              aria-label="Mi Cuenta" aria-expanded="false" aria-controls="tcnoAccountMenu">
-            <i data-lucide="user">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </i>
-            </button>
-            <div class="tcno-account-menu-panel" id="tcnoAccountMenu" data-account-menu hidden>
-              <button type="button" class="tcno-account-menu-option" data-account-login>
-                <i data-lucide="log-in" aria-hidden="true"></i>
-                <span>Iniciar sesión</span>
+        <!-- Botones de acción (Siempre en fila horizontal) -->
+        <div class="tcno-nav-right-group">
+          <!-- Acciones: Perfil y Carrito con Lucide Icons -->
+          <div class="tcno-nav-actions">
+            <!-- Mi Cuenta -->
+            <div class="tcno-account-menu">
+              <button type="button" class="tcno-nav-action-btn tcno-account-toggle" data-account-toggle
+                aria-label="Mi Cuenta" aria-expanded="false" aria-controls="tcnoAccountMenu">
+                <i data-lucide="user">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </i>
               </button>
-              <button type="button" class="tcno-account-menu-option" data-register-open>
-                <i data-lucide="user-plus" aria-hidden="true"></i>
-                <span>Registrarse</span>
-              </button>
+              <div class="tcno-account-menu-panel" id="tcnoAccountMenu" data-account-menu hidden>
+                <button type="button" class="tcno-account-menu-option" data-account-login>
+                  <i data-lucide="log-in" aria-hidden="true"></i>
+                  <span>Iniciar sesión</span>
+                </button>
+                <button type="button" class="tcno-account-menu-option" data-register-open>
+                  <i data-lucide="user-plus" aria-hidden="true"></i>
+                  <span>Registrarse</span>
+                </button>
+              </div>
             </div>
+            <!-- Favoritos -->
+            <button type="button" class="tcno-nav-action-btn tcno-favorites-toggle" data-favorites-toggle
+              aria-label="Favoritos" aria-expanded="false" aria-controls="tcnoFavoritesDrawer">
+              <i data-lucide="heart" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z">
+                  </path>
+                </svg>
+              </i>
+              <span class="tcno-cart-count" data-favorites-count hidden>0</span>
+            </button>
+            <!-- Carrito de Compras -->
+            <button type="button" class="tcno-nav-action-btn tcno-cart-toggle" data-cart-toggle
+              aria-label="Carrito de compras">
+              <i data-lucide="shopping-cart">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="21" r="1"></circle>
+                  <circle cx="19" cy="21" r="1"></circle>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                </svg>
+              </i>
+              <span class="tcno-cart-count" data-cart-count hidden>0</span>
+            </button>
           </div>
-          <!-- Carrito de Compras -->
-          <button type="button" class="tcno-nav-action-btn tcno-cart-toggle" data-cart-toggle aria-label="Carrito de compras">
-            <i data-lucide="shopping-cart">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="8" cy="21" r="1"></circle>
-                <circle cx="19" cy="21" r="1"></circle>
-                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-              </svg>
-            </i>
-            <span class="tcno-cart-count" data-cart-count hidden>0</span>
-          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="tcno-cart-backdrop tcno-favorites-backdrop" data-favorites-backdrop aria-hidden="true"></div>
+  <aside class="tcno-cart-drawer tcno-favorites-drawer" id="tcnoFavoritesDrawer" data-favorites-drawer role="dialog"
+    aria-modal="true" aria-labelledby="tcno-favorites-title" aria-hidden="true" inert>
+    <header class="tcno-cart-drawer-header tcno-favorites-drawer-header">
+      <div>
+        <p class="tcno-cart-eyebrow">Tu selección</p>
+        <h2 id="tcno-favorites-title">Mis favoritos <span data-favorites-total></span></h2>
+      </div>
+      <div class="tcno-favorites-header-actions">
+        <button class="tcno-favorites-clear" type="button" data-favorites-clear aria-label="Vaciar favoritos"
+          title="Vaciar favoritos" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="m19 6-1 14H6L5 6"></path>
+            <path d="M10 11v5M14 11v5"></path>
+          </svg>
+        </button>
+        <button class="tcno-cart-close" type="button" data-favorites-close
+          aria-label="Cerrar favoritos">&times;</button>
+      </div>
+    </header>
+    <p class="tcno-favorites-status" data-favorites-status role="status" aria-live="polite" hidden></p>
+    <div class="tcno-favorites-empty" data-favorites-empty hidden>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+          stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p data-favorites-empty-message>Aún no tienes productos guardados.</p>
+    </div>
+    <ul class="tcno-favorites-items" data-favorites-items aria-label="Productos favoritos"></ul>
+    <footer class="tcno-favorites-footer">
+      <a class="tcno-favorites-browse" href="./catalogo.html">Seguir explorando</a>
+    </footer>
+  </aside>
+
+  <div class="modal fade" id="tcnoConfirmModal" data-tcno-confirm-modal tabindex="-1" aria-labelledby="tcnoConfirmTitle"
+    aria-describedby="tcnoConfirmMessage" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="tcnoConfirmTitle" data-tcno-confirm-title>Confirmar acción</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-warning mb-0" role="alert">
+            <p class="mb-0" id="tcnoConfirmMessage" data-tcno-confirm-message></p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+            data-tcno-confirm-cancel>Cancelar</button>
+          <button type="button" class="btn btn-danger" data-tcno-confirm-accept>Eliminar</button>
         </div>
       </div>
     </div>
   </div>
-</nav>
 
-<div class="tcno-modal-backdrop" data-register-modal hidden>
-  <section class="tcno-register-modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
-    <button type="button" class="tcno-modal-close" data-register-close aria-label="Cerrar registro">
-      <i data-lucide="x" aria-hidden="true"></i>
-    </button>
-    <h2 id="register-title">Crear Cuenta</h2>
-    <p class="tcno-register-intro">Regístrate para disfrutar de una experiencia personalizada.</p>
+  <div class="tcno-modal-backdrop" data-register-modal hidden>
+    <section class="tcno-register-modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
+      <button type="button" class="tcno-modal-close" data-register-close aria-label="Cerrar registro">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <h2 id="register-title">Crear Cuenta</h2>
+      <p class="tcno-register-intro">Regístrate para disfrutar de una experiencia personalizada.</p>
 
-    <form class="tcno-register-form" data-register-form novalidate>
-      <div class="tcno-register-field">
-        <label for="register-name">Nombre completo</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="user" aria-hidden="true"></i>
-          <input id="register-name" name="name" type="text" autocomplete="name"
-            placeholder="Nombre y apellido" required minlength="3">
+      <form class="tcno-register-form" data-register-form novalidate>
+        <div class="tcno-register-field">
+          <label for="register-name">Nombre completo</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="user" aria-hidden="true"></i>
+            <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido"
+              required minlength="3">
+          </div>
+          <small class="tcno-register-error" data-error-for="name"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="name"></small>
-      </div>
 
-      <div class="tcno-register-field">
-        <label for="register-email">Correo electrónico</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="mail" aria-hidden="true"></i>
-          <input id="register-email" name="email" type="email" autocomplete="email"
-            placeholder="ejemplo@email.com" required>
+        <div class="tcno-register-field">
+          <label for="register-email">Correo electrónico</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <input id="register-email" name="email" type="email" autocomplete="email" placeholder="ejemplo@email.com"
+              required>
+          </div>
+          <small class="tcno-register-error" data-error-for="email"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="email"></small>
-      </div>
 
-      <div class="tcno-register-field">
-        <label for="register-password">Contraseña</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="lock" aria-hidden="true"></i>
-          <input id="register-password" name="password" type="password" autocomplete="new-password"
-            placeholder="Mínimo 8 caracteres" required minlength="8">
-          <button type="button" class="tcno-password-toggle" data-password-toggle="register-password"
-            aria-label="Mostrar contraseña">
-            <i data-lucide="eye" aria-hidden="true"></i>
-          </button>
+        <div class="tcno-register-field">
+          <label for="register-password">Contraseña</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="lock" aria-hidden="true"></i>
+            <input id="register-password" name="password" type="password" autocomplete="new-password"
+              placeholder="8+ caracteres, 1 mayúscula y 1 número" required minlength="8">
+            <button type="button" class="tcno-password-toggle" data-password-toggle="register-password"
+              aria-label="Mostrar contraseña">
+              <i data-lucide="eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <small class="tcno-register-error" data-error-for="password"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="password"></small>
-      </div>
 
-      <div class="tcno-register-field">
-        <label for="register-password-confirmation">Confirmar contraseña</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="lock" aria-hidden="true"></i>
-          <input id="register-password-confirmation" name="passwordConfirmation" type="password"
-            autocomplete="new-password" placeholder="Repite tu contraseña" required>
-          <button type="button" class="tcno-password-toggle" data-password-toggle="register-password-confirmation"
-            aria-label="Mostrar contraseña">
-            <i data-lucide="eye" aria-hidden="true"></i>
-          </button>
+        <div class="tcno-register-field">
+          <label for="register-password-confirmation">Confirmar contraseña</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="lock" aria-hidden="true"></i>
+            <input id="register-password-confirmation" name="passwordConfirmation" type="password"
+              autocomplete="new-password" placeholder="Repite tu contraseña" required>
+            <button type="button" class="tcno-password-toggle" data-password-toggle="register-password-confirmation"
+              aria-label="Mostrar contraseña">
+              <i data-lucide="eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <small class="tcno-register-error" data-error-for="passwordConfirmation"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="passwordConfirmation"></small>
-      </div>
 
-      <label class="tcno-register-terms">
-        <input name="terms" type="checkbox" required>
-        <span>Acepto la <strong><a href="https://www.tcnocenter.com/politicas_datos.pdf?v=1780061165" target="_blank" rel="noopener noreferrer">política de tratamiento de datos.</a></strong></span>
-      </label>
-      <small class="tcno-register-error" data-error-for="terms"></small>
-      <p class="tcno-register-status" data-register-status role="status" aria-live="polite"></p>
+        <label class="tcno-register-terms">
+          <input name="terms" type="checkbox" required>
+          <span>Acepto la <strong><a href="https://www.tcnocenter.com/politicas_datos.pdf?v=1780061165" target="_blank"
+                rel="noopener noreferrer">política de tratamiento de datos.</a></strong></span>
+        </label>
+        <small class="tcno-register-error" data-error-for="terms"></small>
+        <p class="tcno-register-status" data-register-status role="status" aria-live="polite"></p>
 
-      <button type="submit" class="tcno-register-submit">Crear cuenta</button>
-    </form>
+        <button type="submit" class="tcno-register-submit">Crear cuenta</button>
+      </form>
 
-    <p class="tcno-register-login-link">¿Ya tienes una cuenta?
-      <button type="button" data-account-login>Inicia sesión aquí</button>
-    </p>
-  </section>
-</div>
+      <p class="tcno-register-login-link">¿Ya tienes una cuenta?
+        <button type="button" data-account-login>Inicia sesión aquí</button>
+      </p>
+    </section>
+  </div>
 
-<div class="tcno-modal-backdrop" data-login-modal hidden>
-  <section class="tcno-register-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <button type="button" class="tcno-modal-close" data-login-close aria-label="Cerrar inicio de sesión">
-      <i data-lucide="x" aria-hidden="true"></i>
-    </button>
-    <h2 id="login-title">Iniciar Sesión</h2>
-    <p class="tcno-register-intro">Ingresa tus datos para acceder a tu cuenta.</p>
+  <div class="tcno-modal-backdrop" data-login-modal hidden>
+    <section class="tcno-register-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button type="button" class="tcno-modal-close" data-login-close aria-label="Cerrar inicio de sesión">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <h2 id="login-title">Iniciar Sesión</h2>
+      <p class="tcno-register-intro">Ingresa tus datos para acceder a tu cuenta.</p>
 
-    <form class="tcno-register-form" data-login-form novalidate>
-      <div class="tcno-register-field">
-        <label for="login-email">Correo electrónico</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="mail" aria-hidden="true"></i>
-          <input id="login-email" name="email" type="email" autocomplete="email"
-            placeholder="ejemplo@email.com" required>
+      <form class="tcno-register-form" data-login-form novalidate>
+        <div class="tcno-register-field">
+          <label for="login-email">Correo electrónico</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="ejemplo@email.com"
+              required>
+          </div>
+          <small class="tcno-register-error" data-error-for="email"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="email"></small>
-      </div>
 
-      <div class="tcno-register-field">
-        <label for="login-password">Contraseña</label>
-        <div class="tcno-register-input-wrapper">
-          <i data-lucide="lock" aria-hidden="true"></i>
-          <input id="login-password" name="password" type="password" autocomplete="current-password"
-            placeholder="Mínimo 8 caracteres" required minlength="8">
-          <button type="button" class="tcno-password-toggle" data-password-toggle="login-password"
-            aria-label="Mostrar contraseña">
-            <i data-lucide="eye" aria-hidden="true"></i>
-          </button>
+        <div class="tcno-register-field">
+          <label for="login-password">Contraseña</label>
+          <div class="tcno-register-input-wrapper">
+            <i data-lucide="lock" aria-hidden="true"></i>
+            <input id="login-password" name="password" type="password" autocomplete="current-password"
+              placeholder="8+ caracteres, 1 mayúscula y 1 número" required minlength="8">
+            <button type="button" class="tcno-password-toggle" data-password-toggle="login-password"
+              aria-label="Mostrar contraseña">
+              <i data-lucide="eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <small class="tcno-register-error" data-error-for="password"></small>
         </div>
-        <small class="tcno-register-error" data-error-for="password"></small>
-      </div>
 
-      <p class="tcno-register-status" data-login-status role="status" aria-live="polite"></p>
+        <p class="tcno-register-status" data-login-status role="status" aria-live="polite"></p>
 
-      <button type="submit" class="tcno-register-submit">Iniciar sesión</button>
-    </form>
+        <button type="submit" class="tcno-register-submit">Iniciar sesión</button>
+      </form>
 
-    <p class="tcno-register-login-link">¿No tienes una cuenta?
-      <button type="button" data-register-open>Regístrate aquí</button>
-    </p>
-  </section>
-</div>
+      <p class="tcno-register-login-link">¿No tienes una cuenta?
+        <button type="button" data-register-open>Regístrate aquí</button>
+      </p>
+    </section>
+  </div>
+
+  <div class="tcno-account-toast" data-account-toast role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span data-account-toast-message></span>
+  </div>
+</body>
+
+</html>

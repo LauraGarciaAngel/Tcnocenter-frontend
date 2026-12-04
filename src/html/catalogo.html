@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +9,20 @@
   <link rel="icon" href="../assets/images/tcnocenter/Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:wght@400..700&amp;family=Josefin+Sans:wght@700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:wght@400..700&amp;family=Josefin+Sans:wght@700&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/main.css?v=20261202-1255">
   <script src="../js/lucide.min.js" defer></script>
   <script src="../js/main.js" defer></script>
-  <script src="../js/navbar-footer.js" defer></script>
-  <script src="../js/footer.js" defer></script>
-  <script src="../js/cart.js" defer></script>
-  <script src="../js/catalogo.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/navbar-footer.js?v=20261202-1623" defer></script>
+  <script src="../js/cart.js?v=20261202-1453" defer></script>
+  <script src="../js/catalogo.js?v=20261202-1505" defer></script>
 </head>
+
 <body class="tcno-catalog-page">
   <div data-component="navbar"></div>
 
@@ -26,7 +31,7 @@
       <div class="tcno-catalog-hero-inner">
         <p class="tcno-catalog-eyebrow">Catálogo</p>
         <h1>Smart<span class="tcno-catalog-hero-accent">phones</span></h1>
-        <p class="tcno-catalog-tagline">Compara los celulares de nuestro catálogo.</p>
+        <p class="tcno-catalog-tagline">Compara los celulares de nuestro<br>catálogo.</p>
         <ul class="tcno-catalog-benefits">
           <li><i class="bi bi-shield-check" aria-hidden="true"></i> Garantía</li>
           <li><i class="bi bi-truck" aria-hidden="true"></i> Envíos</li>
@@ -44,8 +49,8 @@
     <div class="tcno-catalog-layout" data-catalog-layout>
       <aside class="tcno-catalog-sidebar" aria-label="Filtros del catálogo">
         <div class="tcno-filter-heading">
-          <button class="tcno-filters-toggle" type="button" aria-controls="catalog-filters"
-                  aria-expanded="true" data-toggle-filters>
+          <button class="tcno-filters-toggle" type="button" aria-controls="catalog-filters" aria-expanded="true"
+            data-toggle-filters>
             <i class="bi bi-sliders" aria-hidden="true"></i> Filtros
           </button>
           <button class="tcno-filter-clear" type="button" data-clear-filters>Limpiar filtros</button>
@@ -53,10 +58,34 @@
 
         <form class="tcno-filter-form" id="catalog-filters" data-filter-form>
           <details class="tcno-filter-group" open>
+            <summary>Favoritos</summary>
+            <label class="tcno-check-option">
+              <input type="checkbox" name="favorites" value="true">
+              <span>Mostrar solo favoritos</span><small data-favorites-count>(0)</small>
+            </label>
+          </details>
+
+          <details class="tcno-filter-group" open>
             <summary>Categoría</summary>
             <label class="tcno-check-option">
-              <input type="checkbox" name="category" value="Celulares" checked>
-              <span>Celulares</span><small data-category-count></small>
+              <input type="radio" name="profile" value="" checked>
+              <span>Todas</span>
+            </label>
+            <label class="tcno-check-option">
+              <input type="radio" name="profile" value="gama-alta">
+              <span>Gama alta</span><small data-profile-count="gama-alta">(0)</small>
+            </label>
+            <label class="tcno-check-option">
+              <input type="radio" name="profile" value="fotografia">
+              <span>Fotografía</span><small data-profile-count="fotografia">(0)</small>
+            </label>
+            <label class="tcno-check-option">
+              <input type="radio" name="profile" value="rendimiento">
+              <span>Rendimiento</span><small data-profile-count="rendimiento">(0)</small>
+            </label>
+            <label class="tcno-check-option">
+              <input type="radio" name="profile" value="accesibles">
+              <span>Accesibles</span><small data-profile-count="accesibles">(0)</small>
             </label>
           </details>
 
@@ -64,17 +93,17 @@
             <summary>Marca</summary>
             <div data-filter-options="brand"></div>
             <div id="catalog-extra-brands" data-extra-brands hidden></div>
-            <button class="tcno-filter-more" type="button" aria-controls="catalog-extra-brands"
-                    aria-expanded="false" data-more-brands>Ver más</button>
+            <button class="tcno-filter-more" type="button" aria-controls="catalog-extra-brands" aria-expanded="false"
+              data-more-brands>Ver más</button>
           </details>
 
           <details class="tcno-filter-group" open>
             <summary>Precio</summary>
             <div class="tcno-price-slider">
               <input class="tcno-price-range" type="range" min="0" max="7000000" step="1000" value="0"
-                     aria-label="Precio mínimo" data-price-min>
+                aria-label="Precio mínimo" data-price-min>
               <input class="tcno-price-range" type="range" min="0" max="7000000" step="1000" value="7000000"
-                     aria-label="Precio máximo" data-price-filter>
+                aria-label="Precio máximo" data-price-filter>
             </div>
             <div class="tcno-price-values">
               <span data-price-min-value></span>
@@ -134,9 +163,9 @@
           </div>
         </div>
 
-        <div class="tcno-brand-chips" role="group" aria-label="Filtrar por marca" data-brand-chips>
+        <div id="marcas" class="tcno-brand-chips" role="group" aria-label="Filtrar por marca" data-brand-chips>
           <button class="tcno-brand-chip is-active" type="button" data-brand-chip="Todos"
-                  aria-pressed="true">Todos</button>
+            aria-pressed="true">Todos</button>
         </div>
 
         <p data-empty-state hidden>No hay productos que coincidan con tus filtros.</p>
@@ -148,4 +177,5 @@
 
   <div id="footer-container" data-component="footer"></div>
 </body>
+
 </html>

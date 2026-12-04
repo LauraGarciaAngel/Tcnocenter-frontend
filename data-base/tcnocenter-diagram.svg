@@ -1,0 +1,680 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1867.26 1240" width="1867.26" height="1240" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+</defs>
+<polyline class="er-relationship" data-entity1="roles" data-entity2="usuarios" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="asigna" points="419.6,998.5 648.454,998.5" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="usuarios" data-entity2="carritos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="posee" points="881.054,946 901.0539999999999,946 901.0539999999999,491 1124.032,491" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="usuarios" data-entity2="pedidos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="realiza" points="881.054,1051 1120.732,1051" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="usuarios" data-entity2="resenas" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="escribe" points="881.054,998.5 911.0539999999999,998.5 911.0539999999999,769.3333333333334 1107.532,769.3333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="marcas" data-entity2="productos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="agrupa" points="419.6,806.5 568.454,806.5 568.454,722 659.0139999999999,722" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="categorias" data-entity2="productos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="clasifica" points="419.6,625.5 659.0139999999999,625.5" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="etiquetas" data-entity2="productos" data-cardinality1="zero-one" data-cardinality2="zero-many" data-identifying="true" data-label="etiqueta" points="419.6,433.5 568.454,433.5 568.454,529 659.0139999999999,529" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="productos" data-entity2="producto_variantes" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="tiene" points="865.2139999999999,561.1666666666667 891.0539999999999,561.1666666666667 891.0539999999999,238.66666666666663 1107.532,238.66666666666666" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="colores" data-entity2="producto_variantes" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="define" points="881.0539999999999,139.33333333333337 1107.532,139.33333333333331" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="productos" data-entity2="resenas" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="recibe" points="865.2139999999999,689.8333333333334 1027.532,689.8333333333334 1027.532,706.6666666666666 1107.532,706.6666666666666" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="carritos" data-entity2="items_carritos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="contiene" points="1330.232,491 1356.732,491 1356.732,204.36666666666667 1588.06,204.36666666666673" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="producto_variantes" data-entity2="items_carritos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="referencia" points="1346.732,139.33333333333331 1508.06,139.33333333333337 1508.06,149.03333333333342 1588.06,149.0333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="pedidos" data-entity2="items_pedidos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="detalla" points="1333.532,1051 1588.06,1051" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="producto_variantes" data-entity2="items_pedidos" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="vendida en" points="1346.732,238.66666666666666 1508.06,238.66666666666663 1508.06,959 1588.06,959" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="roles" data-label="roles">
+  <rect x="246.4" y="937.5" width="173.2" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="246.4" y="937.5" width="173.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="333" y="954.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">roles</text>
+  <line x1="246.4" y1="971.5" x2="419.6" y2="971.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="252.4" y="975.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="263.555" y="982.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="282.71" y="982.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="411.6" y="982.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_rol</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="252.4" y="997.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="263.555" y="1004.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="282.71" y="1004.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="1004.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <text x="254.4" y="1026.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="1026.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">descripcion</tspan></text>
+  <g><title>NOT NULL</title>
+  <text x="254.4" y="1048.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="411.6" y="1048.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="usuarios" data-label="usuarios">
+  <rect x="648.454" y="893.5" width="232.6" height="210" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="648.454" y="893.5" width="232.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="764.7539999999999" y="910.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">usuarios</text>
+  <line x1="648.454" y1="927.5" x2="881.054" y2="927.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="654.454" y="931.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="665.6089999999999" y="938.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="684.7639999999999" y="938.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="873.054" y="938.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_usuario</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="654.454" y="953.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="665.6089999999999" y="960.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="684.7639999999999" y="960.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="873.054" y="960.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_rol</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="656.454" y="982.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="873.054" y="982.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre_completo</tspan></text>
+  </g>
+  <g><title>NOT NULL, minusculas</title>
+  <rect x="654.454" y="997.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="665.6089999999999" y="1004.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="684.7639999999999" y="1004.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="873.054" y="1004.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">correo_electronico</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="656.454" y="1026.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="873.054" y="1026.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">contrasena_hash</tspan></text>
+  </g>
+  <text x="656.454" y="1048.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="873.054" y="1048.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">telefono</tspan></text>
+  <g><title>DEFAULT true</title>
+  <text x="656.454" y="1070.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="873.054" y="1070.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="656.454" y="1092.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="873.054" y="1092.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="carritos" data-label="carritos">
+  <rect x="1124.032" y="408" width="206.2" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1124.032" y="408" width="206.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1227.1319999999998" y="425" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">carritos</text>
+  <line x1="1124.032" y1="442" x2="1330.232" y2="442" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1130.032" y="446" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1141.187" y="453" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1160.3419999999999" y="453" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1322.232" y="453" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_carrito</tspan></text>
+  <g><title>XOR token_invitado</title>
+  <rect x="1130.032" y="468" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1141.187" y="475" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1160.3419999999999" y="475" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1322.232" y="475" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_usuario</tspan></text>
+  </g>
+  <g><title>XOR id_usuario</title>
+  <rect x="1130.032" y="490" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1141.187" y="497" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="1160.3419999999999" y="497" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">uuid</tspan></text>
+  <text x="1322.232" y="497" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">token_invitado</tspan></text>
+  </g>
+  <g><title>activo, abandonado, convertido</title>
+  <text x="1132.032" y="519" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1322.232" y="519" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1132.032" y="541" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1322.232" y="541" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1132.032" y="563" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1322.232" y="563" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">actualizado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="pedidos" data-label="pedidos">
+  <rect x="1120.732" y="902" width="212.79999999999998" height="298" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1120.732" y="902" width="212.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1227.132" y="919" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">pedidos</text>
+  <line x1="1120.732" y1="936" x2="1333.532" y2="936" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1126.732" y="940" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1137.887" y="947" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1157.042" y="947" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1325.532" y="947" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_pedido</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="1126.732" y="962" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1137.887" y="969" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="1157.042" y="969" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="969" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">numero_pedido</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <rect x="1126.732" y="984" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1137.887" y="991" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1157.042" y="991" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1325.532" y="991" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_usuario</tspan></text>
+  </g>
+  <g><title>pendiente, pagado, enviado, completado, cancelado</title>
+  <text x="1128.732" y="1013" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="1013" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt;= 0</title>
+  <text x="1128.732" y="1035" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1325.532" y="1035" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">subtotal</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt;= 0</title>
+  <text x="1128.732" y="1057" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1325.532" y="1057" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">total</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1128.732" y="1079" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="1079" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre_destinatario</tspan></text>
+  </g>
+  <text x="1128.732" y="1101" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="1101" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">telefono_contacto</tspan></text>
+  <g><title>NOT NULL</title>
+  <text x="1128.732" y="1123" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="1123" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">direccion_envio</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1128.732" y="1145" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1325.532" y="1145" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ciudad</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1128.732" y="1167" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1325.532" y="1167" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1128.732" y="1189" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1325.532" y="1189" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">actualizado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="resenas" data-label="resenas">
+  <rect x="1107.532" y="644" width="179.79999999999998" height="188" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1107.532" y="644" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1197.432" y="661" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">resenas</text>
+  <line x1="1107.532" y1="678" x2="1287.3319999999999" y2="678" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1113.532" y="682" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="689" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1143.8419999999999" y="689" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1279.3319999999999" y="689" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_resena</tspan></text>
+  <g><title>NOT NULL, UK con id_producto</title>
+  <rect x="1113.532" y="704" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="711" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1143.8419999999999" y="711" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1279.3319999999999" y="711" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_usuario</tspan></text>
+  </g>
+  <g><title>NOT NULL, UK con id_usuario</title>
+  <rect x="1113.532" y="726" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="733" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1143.8419999999999" y="733" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1279.3319999999999" y="733" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_producto</tspan></text>
+  </g>
+  <text x="1115.532" y="755" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="1279.3319999999999" y="755" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">comentario</tspan></text>
+  <g><title>1.0 a 5.0</title>
+  <text x="1115.532" y="777" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1279.3319999999999" y="777" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">puntuacion</tspan></text>
+  </g>
+  <g><title>pendiente, publicada, rechazada</title>
+  <text x="1115.532" y="799" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1279.3319999999999" y="799" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1115.532" y="821" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1279.3319999999999" y="821" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="marcas" data-label="marcas">
+  <rect x="259.6" y="745.5" width="160" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="259.6" y="745.5" width="160" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="339.6" y="762.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">marcas</text>
+  <line x1="259.6" y1="779.5" x2="419.6" y2="779.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="265.6" y="783.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="276.755" y="790.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="295.91" y="790.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="411.6" y="790.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_marca</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="265.6" y="805.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="276.755" y="812.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="295.91" y="812.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="812.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <text x="267.6" y="834.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="411.6" y="834.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">logo_url</tspan></text>
+  <g><title>DEFAULT true</title>
+  <text x="267.6" y="856.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="411.6" y="856.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="productos" data-label="productos">
+  <rect x="659.0139999999999" y="432.5" width="206.2" height="386" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="659.0139999999999" y="432.5" width="206.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="762.1139999999999" y="449.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">productos</text>
+  <line x1="659.0139999999999" y1="466.5" x2="865.2139999999999" y2="466.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="665.0139999999999" y="470.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="676.1689999999999" y="477.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="695.3239999999998" y="477.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="857.2139999999999" y="477.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_producto</tspan></text>
+  <g><title>NOT NULL, UK con modelo</title>
+  <rect x="665.0139999999999" y="492.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="676.1689999999999" y="499.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="695.3239999999998" y="499.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="857.2139999999999" y="499.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_marca</tspan></text>
+  </g>
+  <g><title>Nullable</title>
+  <rect x="665.0139999999999" y="514.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="676.1689999999999" y="521.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="695.3239999999998" y="521.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="857.2139999999999" y="521.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_etiqueta</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <rect x="665.0139999999999" y="536.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="676.1689999999999" y="543.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="695.3239999999998" y="543.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="857.2139999999999" y="543.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_categoria</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="667.0139999999999" y="565.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="857.2139999999999" y="565.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <g><title>NOT NULL, UK con id_marca</title>
+  <text x="667.0139999999999" y="587.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="857.2139999999999" y="587.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">modelo</tspan></text>
+  </g>
+  <g><title>Nullable</title>
+  <rect x="665.0139999999999" y="602.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="676.1689999999999" y="609.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="695.3239999999998" y="609.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="857.2139999999999" y="609.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sku</tspan></text>
+  </g>
+  <text x="667.0139999999999" y="631.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="857.2139999999999" y="631.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">descripcion</tspan></text>
+  <g><title>MP &gt;= 0</title>
+  <text x="667.0139999999999" y="653.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="857.2139999999999" y="653.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">camara</tspan></text>
+  </g>
+  <text x="667.0139999999999" y="675.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="857.2139999999999" y="675.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">os</tspan></text>
+  <text x="667.0139999999999" y="697.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="857.2139999999999" y="697.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">pantalla</tspan></text>
+  <g><title>Imagen principal</title>
+  <text x="667.0139999999999" y="719.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="857.2139999999999" y="719.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">producto_url</tspan></text>
+  </g>
+  <g><title>Trigger SUM variantes activas</title>
+  <text x="667.0139999999999" y="741.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="857.2139999999999" y="741.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">stock_total</tspan></text>
+  </g>
+  <g><title>DEFAULT true</title>
+  <text x="667.0139999999999" y="763.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="857.2139999999999" y="763.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="667.0139999999999" y="785.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="857.2139999999999" y="785.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="667.0139999999999" y="807.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="857.2139999999999" y="807.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">actualizado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="categorias" data-label="categorias">
+  <rect x="233.2" y="575.5" width="186.4" height="100" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="233.2" y="575.5" width="186.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="326.4" y="592.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">categorias</text>
+  <line x1="233.2" y1="609.5" x2="419.6" y2="609.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="239.2" y="613.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="250.355" y="620.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="269.51" y="620.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="411.6" y="620.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_categoria</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="239.2" y="635.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="250.355" y="642.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="269.51" y="642.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="642.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <g><title>DEFAULT true</title>
+  <text x="241.2" y="664.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="411.6" y="664.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="etiquetas" data-label="etiquetas">
+  <rect x="239.8" y="361.5" width="179.79999999999998" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="239.8" y="361.5" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="329.7" y="378.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">etiquetas</text>
+  <line x1="239.8" y1="395.5" x2="419.6" y2="395.5" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="245.8" y="399.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="256.955" y="406.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="276.11" y="406.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="411.6" y="406.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_etiqueta</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="245.8" y="421.5" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="256.955" y="428.5" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="276.11" y="428.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="428.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <text x="247.8" y="450.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="411.6" y="450.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">color</tspan></text>
+  <text x="247.8" y="472.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="411.6" y="472.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">etiqueta_url</tspan></text>
+  <g><title>DEFAULT true</title>
+  <text x="247.8" y="494.5" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="411.6" y="494.5" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="producto_variantes" data-label="producto_variantes">
+  <rect x="1107.532" y="40" width="239.2" height="298" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1107.532" y="40" width="239.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1227.1319999999998" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">producto_variantes</text>
+  <line x1="1107.532" y1="74" x2="1346.732" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1113.532" y="78" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="85" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1143.8419999999999" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1338.732" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_producto_variante</tspan></text>
+  <g><title>NOT NULL, UK combinada</title>
+  <rect x="1113.532" y="100" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="107" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1143.8419999999999" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1338.732" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_producto</tspan></text>
+  </g>
+  <g><title>NOT NULL, UK combinada</title>
+  <rect x="1113.532" y="122" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="129" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1143.8419999999999" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1338.732" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_color</tspan></text>
+  </g>
+  <g><title>GB &gt; 0, UK combinada</title>
+  <text x="1115.532" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1338.732" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">almacenamiento</tspan></text>
+  </g>
+  <g><title>GB &gt; 0, UK combinada</title>
+  <text x="1115.532" y="173" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1338.732" y="173" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ram</tspan></text>
+  </g>
+  <g><title>Nullable</title>
+  <rect x="1113.532" y="188" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1124.687" y="195" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="1143.8419999999999" y="195" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1338.732" y="195" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sku_variante</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt;= 0</title>
+  <text x="1115.532" y="217" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1338.732" y="217" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">precio</tspan></text>
+  </g>
+  <g><title>&gt; precio o NULL</title>
+  <text x="1115.532" y="239" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1338.732" y="239" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">precio_anterior</tspan></text>
+  </g>
+  <g><title>GENERATED STORED</title>
+  <text x="1115.532" y="261" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1338.732" y="261" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">descuento</tspan></text>
+  </g>
+  <text x="1115.532" y="283" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="1338.732" y="283" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">imagen_url</tspan></text>
+  <g><title>NOT NULL &gt;= 0</title>
+  <text x="1115.532" y="305" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1338.732" y="305" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">stock</tspan></text>
+  </g>
+  <g><title>DEFAULT true</title>
+  <text x="1115.532" y="327" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1338.732" y="327" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">estado</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="colores" data-label="colores">
+  <rect x="721.0539999999999" y="89.33333333333337" width="160" height="100" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="721.0539999999999" y="89.33333333333337" width="160" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="801.0539999999999" y="106.33333333333337" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">colores</text>
+  <line x1="721.0539999999999" y1="123.33333333333337" x2="881.0539999999999" y2="123.33333333333337" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="727.0539999999999" y="127.33333333333337" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="738.2089999999998" y="134.33333333333337" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="757.3639999999998" y="134.33333333333337" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="873.0539999999999" y="134.33333333333337" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_color</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="727.0539999999999" y="149.33333333333337" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="738.2089999999998" y="156.33333333333337" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="757.3639999999998" y="156.33333333333337" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="873.0539999999999" y="156.33333333333337" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <g><title>Formato #RRGGBB</title>
+  <text x="729.0539999999999" y="178.33333333333337" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">char</tspan></text>
+  <text x="873.0539999999999" y="178.33333333333337" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">codigo_hex</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="items_carritos" data-label="items_carritos">
+  <rect x="1588.06" y="93.70000000000005" width="239.2" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1588.06" y="93.70000000000005" width="239.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1707.6599999999999" y="110.70000000000005" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">items_carritos</text>
+  <line x1="1588.06" y1="127.70000000000005" x2="1827.26" y2="127.70000000000005" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1594.06" y="131.70000000000005" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="138.70000000000005" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1624.37" y="138.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="138.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_item_carrito</tspan></text>
+  <g><title>NOT NULL, UK con variante</title>
+  <rect x="1594.06" y="153.70000000000005" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="160.70000000000005" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1624.37" y="160.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="160.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_carrito</tspan></text>
+  </g>
+  <g><title>NOT NULL, UK con carrito</title>
+  <rect x="1594.06" y="175.70000000000005" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="182.70000000000005" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1624.37" y="182.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="182.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">producto_variante_id</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt; 0</title>
+  <text x="1596.06" y="204.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1819.26" y="204.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">cantidad</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt;= 0</title>
+  <text x="1596.06" y="226.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1819.26" y="226.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">precio_unitario</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="1596.06" y="248.70000000000005" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="1819.26" y="248.70000000000005" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="items_pedidos" data-label="items_pedidos">
+  <rect x="1588.06" y="867" width="239.2" height="276" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1588.06" y="867" width="239.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1707.6599999999999" y="884" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">items_pedidos</text>
+  <line x1="1588.06" y1="901" x2="1827.26" y2="901" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1594.06" y="905" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="912" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1624.37" y="912" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="912" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_item_pedido</tspan></text>
+  <g><title>NOT NULL</title>
+  <rect x="1594.06" y="927" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="934" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1624.37" y="934" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="934" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_pedido</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <rect x="1594.06" y="949" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1605.215" y="956" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1624.37" y="956" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="1819.26" y="956" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">producto_variante_id</tspan></text>
+  </g>
+  <g><title>Snapshot</title>
+  <text x="1596.06" y="978" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1819.26" y="978" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre_producto</tspan></text>
+  </g>
+  <g><title>Snapshot</title>
+  <text x="1596.06" y="1000" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1819.26" y="1000" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sku_variante</tspan></text>
+  </g>
+  <g><title>Snapshot</title>
+  <text x="1596.06" y="1022" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="1819.26" y="1022" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">color</tspan></text>
+  </g>
+  <g><title>Snapshot GB &gt; 0</title>
+  <text x="1596.06" y="1044" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1819.26" y="1044" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">almacenamiento</tspan></text>
+  </g>
+  <g><title>Snapshot GB &gt; 0</title>
+  <text x="1596.06" y="1066" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1819.26" y="1066" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ram</tspan></text>
+  </g>
+  <g><title>NOT NULL &gt; 0</title>
+  <text x="1596.06" y="1088" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">integer</tspan></text>
+  <text x="1819.26" y="1088" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">cantidad</tspan></text>
+  </g>
+  <g><title>Snapshot &gt;= 0</title>
+  <text x="1596.06" y="1110" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1819.26" y="1110" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">precio_unitario</tspan></text>
+  </g>
+  <g><title>GENERATED cantidad * precio_unitario</title>
+  <text x="1596.06" y="1132" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">numeric</tspan></text>
+  <text x="1819.26" y="1132" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">subtotal</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="mensajes_contacto" data-label="mensajes_contacto">
+  <rect x="40" y="40" width="173.2" height="210" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="173.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="126.6" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">mensajes_contacto</text>
+  <line x1="40" y1="74" x2="213.2" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="46" y="78" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="57.155" y="85" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="76.31" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">bigint</tspan></text>
+  <text x="205.2" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id_mensaje</tspan></text>
+  <g><title>NOT NULL</title>
+  <text x="48" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="205.2" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">nombre</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="48" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="205.2" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">correo</tspan></text>
+  </g>
+  <text x="48" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="205.2" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">telefono</tspan></text>
+  <g><title>NOT NULL</title>
+  <text x="48" y="173" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="205.2" y="173" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">motivo</tspan></text>
+  </g>
+  <g><title>1 a 500 caracteres</title>
+  <text x="48" y="195" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">varchar</tspan></text>
+  <text x="205.2" y="195" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">mensaje</tspan></text>
+  </g>
+  <g><title>DEFAULT false</title>
+  <text x="48" y="217" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="205.2" y="217" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">leido</tspan></text>
+  </g>
+  <g><title>NOT NULL</title>
+  <text x="48" y="239" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">timestamptz</tspan></text>
+  <text x="205.2" y="239" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">creado_en</tspan></text>
+  </g>
+</g>
+<line x1="423.6" y1="992.5" x2="423.6" y2="1004.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="427.6" y1="992.5" x2="427.6" y2="1004.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="644.454" y1="1005.5" x2="632.454" y2="998.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="644.454" y1="998.5" x2="632.454" y2="998.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="644.454" y1="991.5" x2="632.454" y2="998.5" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="628.454" cy="998.5" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="885.054" y1="940" x2="885.054" y2="952" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="889.054" y1="940" x2="889.054" y2="952" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1120.032" y1="498" x2="1108.032" y2="491" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1120.032" y1="491" x2="1108.032" y2="491" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1120.032" y1="484" x2="1108.032" y2="491" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1104.032" cy="491" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="885.054" y1="1045" x2="885.054" y2="1057" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="889.054" y1="1045" x2="889.054" y2="1057" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1116.732" y1="1058" x2="1104.732" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1116.732" y1="1051" x2="1104.732" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1116.732" y1="1044" x2="1104.732" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1100.732" cy="1051" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="885.054" y1="992.5" x2="885.054" y2="1004.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="889.054" y1="992.5" x2="889.054" y2="1004.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="776.3333333333334" x2="1091.532" y2="769.3333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="769.3333333333334" x2="1091.532" y2="769.3333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="762.3333333333334" x2="1091.532" y2="769.3333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1087.532" cy="769.3333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="423.6" y1="800.5" x2="423.6" y2="812.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="427.6" y1="800.5" x2="427.6" y2="812.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="729" x2="643.0139999999999" y2="722" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="722" x2="643.0139999999999" y2="722" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="715" x2="643.0139999999999" y2="722" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="639.0139999999999" cy="722" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="423.6" y1="619.5" x2="423.6" y2="631.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="427.6" y1="619.5" x2="427.6" y2="631.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="632.5" x2="643.0139999999999" y2="625.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="625.5" x2="643.0139999999999" y2="625.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="618.5" x2="643.0139999999999" y2="625.5" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="639.0139999999999" cy="625.5" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="423.6" y1="427.5" x2="423.6" y2="439.5" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="427.6" y1="427.5" x2="427.6" y2="439.5" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="431.6" cy="433.5" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="536" x2="643.0139999999999" y2="529" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="529" x2="643.0139999999999" y2="529" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="655.0139999999999" y1="522" x2="643.0139999999999" y2="529" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="639.0139999999999" cy="529" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="869.2139999999999" y1="555.1666666666667" x2="869.2139999999999" y2="567.1666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="873.2139999999999" y1="555.1666666666667" x2="873.2139999999999" y2="567.1666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="245.66666666666666" x2="1091.532" y2="238.66666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="238.66666666666666" x2="1091.532" y2="238.66666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="231.66666666666666" x2="1091.532" y2="238.66666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1087.532" cy="238.66666666666666" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="885.0539999999999" y1="133.33333333333337" x2="885.0539999999999" y2="145.33333333333337" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="889.0539999999999" y1="133.33333333333337" x2="889.0539999999999" y2="145.33333333333337" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="146.33333333333331" x2="1091.532" y2="139.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="139.33333333333331" x2="1091.532" y2="139.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="132.33333333333331" x2="1091.532" y2="139.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1087.532" cy="139.33333333333331" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="869.2139999999999" y1="683.8333333333334" x2="869.2139999999999" y2="695.8333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="873.2139999999999" y1="683.8333333333334" x2="873.2139999999999" y2="695.8333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="713.6666666666666" x2="1091.532" y2="706.6666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="706.6666666666666" x2="1091.532" y2="706.6666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1103.532" y1="699.6666666666666" x2="1091.532" y2="706.6666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1087.532" cy="706.6666666666666" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1334.232" y1="485" x2="1334.232" y2="497" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1338.232" y1="485" x2="1338.232" y2="497" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="211.36666666666673" x2="1572.06" y2="204.36666666666673" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="204.36666666666673" x2="1572.06" y2="204.36666666666673" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="197.36666666666673" x2="1572.06" y2="204.36666666666673" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1568.06" cy="204.36666666666673" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1350.732" y1="133.33333333333331" x2="1350.732" y2="145.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1354.732" y1="133.33333333333331" x2="1354.732" y2="145.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="156.0333333333334" x2="1572.06" y2="149.0333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="149.0333333333334" x2="1572.06" y2="149.0333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="142.0333333333334" x2="1572.06" y2="149.0333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1568.06" cy="149.0333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1337.532" y1="1045" x2="1337.532" y2="1057" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1341.532" y1="1045" x2="1341.532" y2="1057" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="1058" x2="1572.06" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="1051" x2="1572.06" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="1044" x2="1572.06" y2="1051" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1568.06" cy="1051" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1350.732" y1="232.66666666666666" x2="1350.732" y2="244.66666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1354.732" y1="232.66666666666666" x2="1354.732" y2="244.66666666666666" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="966" x2="1572.06" y2="959" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="959" x2="1572.06" y2="959" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1584.06" y1="952" x2="1572.06" y2="959" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1568.06" cy="959" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="513.164" y="988.35" width="41.726000000000006" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="534.027" y="998.5" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">asigna</text>
+<rect x="881.3789999999999" y="606.861" width="39.35" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="901.0539999999999" y="617.011" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">posee</text>
+<rect x="979.436" y="1040.85" width="42.913999999999994" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1000.893" y="1051" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">realiza</text>
+<rect x="887.8149999999998" y="790.5276666666666" width="46.478" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="911.0539999999999" y="800.6776666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">escribe</text>
+<rect x="546.4029999999999" y="783.247" width="44.102" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="568.454" y="793.3969999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">agrupa</text>
+<rect x="514.88" y="615.35" width="48.854000000000006" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="539.307" y="625.5" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">clasifica</text>
+<rect x="545.2149999999999" y="441.95300000000003" width="46.478" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="568.454" y="452.103" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">etiqueta</text>
+<rect x="874.9429999999999" y="294.44766666666663" width="32.221999999999994" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="891.0539999999999" y="304.5976666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tiene</text>
+<rect x="975.2119999999999" y="129.18333333333334" width="38.162" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="994.2929999999999" y="139.33333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">define</text>
+<rect x="974.5206666666666" y="679.6833333333334" width="40.538" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="994.7896666666666" y="689.8333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">recibe</text>
+<rect x="1331.711" y="235.11933333333334" width="50.042" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1356.732" y="245.26933333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contiene</text>
+<rect x="1442.4730000000002" y="129.18333333333337" width="59.54600000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1472.246" y="139.33333333333337" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">referencia</text>
+<rect x="1440.5269999999998" y="1040.85" width="40.538000000000004" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1460.7959999999998" y="1051" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">detalla</text>
+<rect x="1477.396" y="548.0193333333333" width="61.327999999999996" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1508.06" y="558.1693333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">vendida en</text>
+</svg>

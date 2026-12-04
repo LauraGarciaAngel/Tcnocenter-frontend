@@ -35,16 +35,19 @@ function normalizar(p) {
 
 export async function cargarProductos() {
   const resp = await fetch(JSON_URL);
+  if (!resp.ok) throw new Error(`No se pudo cargar celulares.json (${resp.status}).`);
   const baseJson = (await resp.json()).map(normalizar);
   const basePorId = new Map(baseJson.map((item) => [item.id, item]));
+  let productos = baseJson;
+  let guardado;
 
   try {
-    const guardado = localStorage.getItem(KEY);
+    guardado = localStorage.getItem(KEY);
     if (guardado) {
-      const listaGuardada = JSON.parse(guardado).map((item) => {
+      productos = JSON.parse(guardado).map((item) => {
         const base = basePorId.get(item.id);
         const esInfinixAntiguo = Boolean(base && item.id === 15 && item.modelo === 'Note 60 Pro');
-        // Completa datos técnicos de copias antiguas si pertenecen al mismo equipo.
+        // Completa datos técnicos de copias antiguas que corresponden al mismo equipo.
         const ficha = esInfinixAntiguo || (item.sku && item.sku === base?.sku) ? base : undefined;
         return normalizar({
           ...item,
@@ -63,15 +66,18 @@ export async function cargarProductos() {
             : (item.fuenteEspecificaciones || ficha?.fuenteEspecificaciones)
         });
       });
-      guardarProductos(listaGuardada);
-      return listaGuardada;
     }
-  } catch (e) {
-    // Si el almacenamiento está corrupto, se vuelve a cargar desde el JSON.
+  } catch {
+    // Si el almacenamiento está dañado o deshabilitado, se usa el JSON.
   }
 
-  guardarProductos(baseJson);
-  return baseJson;
+  try {
+    const actualizado = JSON.stringify(productos);
+    if (actualizado !== guardado) localStorage.setItem(KEY, actualizado);
+  } catch {
+    // La tienda puede mostrar el catálogo aunque el navegador bloquee el guardado.
+  }
+  return productos;
 }
 
 export function guardarProductos(lista) {
