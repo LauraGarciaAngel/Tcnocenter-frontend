@@ -1,8 +1,30 @@
 // Estado y panel reutilizable del carrito de compras.
 
 const CART_STORAGE_KEY = 'tcno_cart';
+const MAX_CART_ITEMS = 2;
 let cartItems = [];
 let cartInitialized = false;
+let limitTimer = 0;
+
+function showLimitWarning(message = `Solo puedes llevar máximo ${MAX_CART_ITEMS} unidades por pedido.`) {
+  const alertBox = document.querySelector('[data-cart-limit-alert]');
+  if (!alertBox) return;
+  window.clearTimeout(limitTimer);
+  alertBox.textContent = message;
+  alertBox.hidden = false;
+  limitTimer = window.setTimeout(() => {
+    alertBox.hidden = true;
+    alertBox.textContent = '';
+  }, 4500);
+}
+
+function hideLimitWarning() {
+  const alertBox = document.querySelector('[data-cart-limit-alert]');
+  if (!alertBox) return;
+  window.clearTimeout(limitTimer);
+  alertBox.hidden = true;
+  alertBox.textContent = '';
+}
 
 function readCart() {
   try {
@@ -16,6 +38,8 @@ function readCart() {
   }
 }
 
+cartItems = readCart();
+
 function saveCart() {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
   renderCart();
@@ -23,6 +47,9 @@ function saveCart() {
 }
 
 function getCartSummary() {
+  if (!cartInitialized) {
+    cartItems = readCart();
+  }
   return {
     items: cartItems,
     count: cartItems.reduce((total, item) => total + item.quantity, 0),
@@ -37,11 +64,18 @@ function formatCartCurrency(value) {
 function addToCart(product, quantity = 1) {
   if (!product || product.id == null || Number(product.price) < 0) {
     console.error('No se puede agregar un producto inválido al carrito.', product);
-    return;
+    return false;
+  }
+
+  const requestedQuantity = Math.max(1, Number(quantity) || 1);
+  const currentTotal = getCartSummary().count;
+  if (currentTotal + requestedQuantity > MAX_CART_ITEMS) {
+    showLimitWarning(`Límite alcanzado: solo puedes llevar máximo ${MAX_CART_ITEMS} unidades por pedido.`);
+    openCart();
+    return false;
   }
 
   const existingItem = cartItems.find((item) => String(item.product.id) === String(product.id));
-  const requestedQuantity = Number(quantity);
   const stock = Number(product.stock || 0);
   const nextQuantity = (existingItem?.quantity || 0) + requestedQuantity;
   const safeQuantity = stock > 0 ? Math.min(nextQuantity, stock) : nextQuantity;
@@ -53,18 +87,31 @@ function addToCart(product, quantity = 1) {
     cartItems.push({ product, quantity: Math.max(1, safeQuantity) });
   }
 
+  hideLimitWarning();
   saveCart();
   openCart();
+  return true;
 }
 
 function updateQuantity(productId, quantity) {
   const item = cartItems.find((cartItem) => String(cartItem.product.id) === String(productId));
-  if (!item) return;
+  if (!item) return false;
 
-  const requestedQuantity = Number(quantity);
+  const requestedQuantity = Math.max(1, Number(quantity) || 1);
+  const otherUnits = cartItems
+    .filter((cartItem) => String(cartItem.product.id) !== String(productId))
+    .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+
+  if (otherUnits + requestedQuantity > MAX_CART_ITEMS) {
+    showLimitWarning(`Límite alcanzado: solo puedes llevar máximo ${MAX_CART_ITEMS} unidades por pedido.`);
+    return false;
+  }
+
   const stock = Number(item.product.stock || 0);
-  item.quantity = stock > 0 ? Math.min(Math.max(1, requestedQuantity), stock) : Math.max(1, requestedQuantity);
+  item.quantity = stock > 0 ? Math.min(requestedQuantity, stock) : requestedQuantity;
+  hideLimitWarning();
   saveCart();
+  return true;
 }
 
 function removeFromCart(productId) {
@@ -212,6 +259,7 @@ function renderCart() {
     const price = `<strong>Precio:</strong> ${formatCartCurrency(product.price)}`;
     metadata.innerHTML = [display, storage, camera, color, price].filter(Boolean).join(' | ');
 
+    const atLimit = summary.count >= MAX_CART_ITEMS;
     const controls = document.createElement('div');
     controls.className = 'tcno-cart-item-controls';
     controls.innerHTML = `
@@ -227,7 +275,7 @@ function renderCart() {
           </button>`
         : '<button type="button" data-cart-decrease aria-label="Disminuir cantidad">−</button>'}
       <span aria-label="Cantidad">${quantity}</span>
-      <button type="button" data-cart-increase aria-label="Aumentar cantidad">+</button>
+      <button type="button" data-cart-increase aria-label="Aumentar cantidad" ${atLimit ? 'disabled title="Límite máximo de 2 unidades alcanzado"' : ''}>+</button>
       ${quantity > 1 ? '<button type="button" class="tcno-cart-remove" data-cart-remove>Eliminar</button>' : ''}
     `;
 
@@ -255,6 +303,7 @@ function initializeCart() {
   cartInitialized = true;
   cartItems = readCart();
   renderCart();
+  window.dispatchEvent(new CustomEvent('tcno:cart-updated', { detail: getCartSummary() }));
 
   document.addEventListener('click', (event) => {
     const cartToggle = event.target.closest('[data-cart-toggle]');
@@ -320,11 +369,14 @@ function initializeCart() {
 }
 
 window.TcnoCart = {
+  MAX_ITEMS: MAX_CART_ITEMS,
   add: addToCart,
   remove: removeFromCart,
   clear: clearCart,
   resetToGuest,
   updateQuantity,
+  confirmRemoval: confirmCartItemRemoval,
+  showLimitWarning,
   open: openCart,
   close: closeCart,
   getSummary: getCartSummary

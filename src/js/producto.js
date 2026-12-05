@@ -429,8 +429,8 @@ function bindInteractions(cartProduct) {
     };
 
     const addCurrentToCart = () => {
-        window.TcnoCart?.add(cartProduct, 1);
-        flashCartButton();
+        const added = window.TcnoCart?.add(cartProduct, 1) !== false;
+        if (added) flashCartButton();
     };
 
     cartBtn?.addEventListener('click', (event) => {

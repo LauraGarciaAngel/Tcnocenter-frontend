@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Finaliza tu compra en tcnocenter en 3 pasos sencillos con pago por Billetera Virtual QR." />
+  <title>tcnocenter | Checkout</title>
+  <link rel="icon" type="image/png" href="../assets/images/tcnocenter/Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:wght@400..700&amp;family=Josefin+Sans:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../css/main.css?v=20261204-07" />
+  <script src="../js/lucide.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../js/navbar-footer.js?v=20261204-07" defer></script>
+  <script src="../js/footer.js" defer></script>
+  <script src="../js/cart.js?v=20261204-08" defer></script>
+  <script type="module" src="../js/checkout.js?v=20261204-08"></script>
+</head>
+<body class="checkout-page">
+  <div data-component="navbar"></div>
+
+  <main class="tcno-checkout-main" id="contenido-principal">
+    <div class="tcno-checkout-wrap">
+
+      <!-- Stepper superior de 3 etapas -->
+      <nav class="tcno-stepper" aria-label="Progreso de compra">
+        <ol class="tcno-stepper__list">
+          <li class="tcno-stepper__item is-active" data-step-indicator="1">
+            <button type="button" class="tcno-stepper__btn" data-step-nav="1" aria-current="step">
+              <span class="tcno-stepper__num">01</span>
+              <span class="tcno-stepper__label">Tu Carrito</span>
+            </button>
+          </li>
+          <li class="tcno-stepper__connector" aria-hidden="true"></li>
+          <li class="tcno-stepper__item" data-step-indicator="2">
+            <button type="button" class="tcno-stepper__btn" data-step-nav="2" disabled>
+              <span class="tcno-stepper__num">02</span>
+              <span class="tcno-stepper__label">Detalles del Pedido</span>
+            </button>
+          </li>
+          <li class="tcno-stepper__connector" aria-hidden="true"></li>
+          <li class="tcno-stepper__item" data-step-indicator="3">
+            <span class="tcno-stepper__btn tcno-stepper__btn--static">
+              <span class="tcno-stepper__num">03</span>
+              <span class="tcno-stepper__label">Pedido Completo</span>
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Alerta global del checkout -->
+      <div class="tcno-checkout-alert" data-checkout-alert hidden role="alert"></div>
+
+      <!-- ==================== PASO 01: TU CARRITO ==================== -->
+      <section class="tcno-step-panel" data-step-panel="1" aria-labelledby="step1-title">
+        <header class="tcno-checkout-head">
+          <p class="tcno-checkout-eyebrow">Paso 01</p>
+          <h1 id="step1-title">Tu carrito de <span>compras</span></h1>
+          <p>Revisa los smartphones seleccionados antes de continuar con los datos de envío.</p>
+        </header>
+
+        <!-- Estado vacío -->
+        <div class="tcno-checkout-card tcno-checkout-empty" data-step1-empty hidden>
+          <span class="tcno-checkout-empty__icon" aria-hidden="true">
+            <i data-lucide="shopping-bag"></i>
+          </span>
+          <h2>Tu carrito está vacío</h2>
+          <p>Explora nuestro catálogo de smartphones y selecciona hasta 2 unidades para tu pedido.</p>
+          <a href="./catalogo.html" class="tcno-checkout-btn tcno-checkout-btn--primary">
+            <i data-lucide="smartphone" aria-hidden="true"></i>
+            <span>Explorar catálogo</span>
+          </a>
+        </div>
+
+        <!-- Contenido Paso 01 -->
+        <div class="tcno-checkout-grid" data-step1-content hidden>
+          <div class="tcno-checkout-col-main">
+            <div class="tcno-checkout-banner tcno-checkout-banner--info">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <div>
+                <strong>Límite de compra: máximo 2 unidades por pedido</strong>
+                <p>Por seguridad y disponibilidad de inventario, cada orden admite hasta 2 equipos en total.</p>
+              </div>
+            </div>
+
+            <div class="tcno-checkout-card">
+              <div class="tcno-checkout-items" data-step1-items></div>
+            </div>
+
+            <div class="tcno-checkout-banner tcno-checkout-banner--warn">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <div>
+                <strong>Verifica tu dirección antes de finalizar</strong>
+                <p>En el siguiente paso podrás confirmar tu dirección exacta de entrega y transportadora.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tcno-checkout-col-side">
+            <div class="tcno-checkout-card tcno-summary-card">
+              <h2>Resumen preliminar</h2>
+              <dl class="tcno-summary-rows">
+                <div>
+                  <dt>Unidades (<span data-step1-count>0</span> / 2 máx.)</dt>
+                  <dd data-step1-subtotal>$0 COP</dd>
+                </div>
+                <div>
+                  <dt>Envío</dt>
+                  <dd class="text-secondary">Se calcula en Paso 02</dd>
+                </div>
+              </dl>
+              <div class="tcno-summary-total">
+                <span>Subtotal estimado</span>
+                <strong data-step1-total>$0 COP</strong>
+              </div>
+              <p class="tcno-summary-auth-note" data-step1-auth-note>
+                <i data-lucide="lock" aria-hidden="true"></i>
+                <span>Debes iniciar sesión para continuar al Paso 02.</span>
+              </p>
+              <button type="button" class="tcno-checkout-btn tcno-checkout-btn--primary w-100" data-go-step-2>
+                <span>Finalizar compra</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+              <a href="./catalogo.html" class="tcno-checkout-btn tcno-checkout-btn--outline w-100 mt-2">
+                Seguir viendo smartphones
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 02: DETALLES DEL PEDIDO ==================== -->
+      <section class="tcno-step-panel" data-step-panel="2" hidden aria-labelledby="step2-title">
+        <header class="tcno-checkout-head">
+          <p class="tcno-checkout-eyebrow">Paso 02</p>
+          <h1 id="step2-title">Detalles del <span>pedido</span></h1>
+          <p>Completa tu información de facturación y entrega, elige tu transportadora y confirma tu pedido.</p>
+        </header>
+
+        <div class="tcno-checkout-grid">
+          <div class="tcno-checkout-col-main">
+            <form id="checkoutForm" data-checkout-form novalidate>
+
+              <!-- 2.1 Datos de Facturación y Envío -->
+              <section class="tcno-checkout-card tcno-substep-card" aria-labelledby="substep-billing-title">
+                <div class="tcno-substep-head">
+                  <span class="tcno-substep-badge">2.1</span>
+                  <div>
+                    <h2 id="substep-billing-title">Datos de facturación y envío</h2>
+                    <p>Precargados desde tu perfil de tcnocenter; puedes ajustarlos si lo necesitas.</p>
+                  </div>
+                </div>
+
+                <div class="tcno-form-grid">
+                  <div class="tcno-form-group tcno-form-group--full">
+                    <label for="co-name">Nombre completo <span class="text-danger">*</span></label>
+                    <input id="co-name" name="nombreDestinatario" type="text" class="form-control tcno-input"
+                      autocomplete="name" minlength="3" maxlength="255" placeholder="Ej. Camila Morales" required />
+                    <small class="tcno-field-err" data-error-for="nombreDestinatario"></small>
+                  </div>
+
+                  <div class="tcno-form-group">
+                    <label for="co-cedula">Cédula / Documento de identidad <span class="text-danger">*</span></label>
+                    <input id="co-cedula" name="cedula" type="text" class="form-control tcno-input"
+                      minlength="5" maxlength="40" placeholder="Ej. 1020304050" required />
+                    <small class="tcno-field-err" data-error-for="cedula"></small>
+                  </div>
+
+                  <div class="tcno-form-group">
+                    <label for="co-phone">Teléfono de contacto <span class="text-danger">*</span></label>
+                    <input id="co-phone" name="telefonoContacto" type="tel" class="form-control tcno-input"
+                      autocomplete="tel" maxlength="25" placeholder="+57 300 123 4567" required />
+                    <small class="tcno-field-err" data-error-for="telefonoContacto"></small>
+                  </div>
+
+                  <div class="tcno-form-group tcno-form-group--full">
+                    <label for="co-email">Correo electrónico <span class="text-danger">*</span></label>
+                    <input id="co-email" name="correoContacto" type="email" class="form-control tcno-input"
+                      autocomplete="email" maxlength="255" placeholder="correo@ejemplo.com" required />
+                    <small class="tcno-field-err" data-error-for="correoContacto"></small>
+                  </div>
+
+                  <div class="tcno-form-group tcno-form-group--full">
+                    <label for="co-address">Dirección de entrega (calle/carrera, número, apto/interior) <span class="text-danger">*</span></label>
+                    <input id="co-address" name="direccionEnvio" type="text" class="form-control tcno-input"
+                      autocomplete="street-address" minlength="5" maxlength="255" placeholder="Ej. Cra 15 # 72-10 Apto 402" required />
+                    <small class="tcno-field-err" data-error-for="direccionEnvio"></small>
+                  </div>
+
+                  <div class="tcno-form-group">
+                    <label for="co-city">Municipio / Ciudad <span class="text-danger">*</span></label>
+                    <input id="co-city" name="ciudad" type="text" class="form-control tcno-input"
+                      autocomplete="address-level2" minlength="2" maxlength="100" placeholder="Ej. Bogotá D.C." required />
+                    <small class="tcno-field-err" data-error-for="ciudad"></small>
+                  </div>
+
+                  <div class="tcno-form-group">
+                    <label for="co-dept">Departamento <span class="text-danger">*</span></label>
+                    <select id="co-dept" name="departamento" class="form-control tcno-input" required>
+                      <option value="">Selecciona un departamento</option>
+                      <option value="Bogotá D.C.">Bogotá D.C.</option>
+                      <option value="Antioquia">Antioquia</option>
+                      <option value="Atlántico">Atlántico</option>
+                      <option value="Bolívar">Bolívar</option>
+                      <option value="Boyacá">Boyacá</option>
+                      <option value="Caldas">Caldas</option>
+                      <option value="Cauca">Cauca</option>
+                      <option value="Cesar">Cesar</option>
+                      <option value="Córdoba">Córdoba</option>
+                      <option value="Cundinamarca">Cundinamarca</option>
+                      <option value="Huila">Huila</option>
+                      <option value="Magdalena">Magdalena</option>
+                      <option value="Meta">Meta</option>
+                      <option value="Nariño">Nariño</option>
+                      <option value="Norte de Santander">Norte de Santander</option>
+                      <option value="Quindío">Quindío</option>
+                      <option value="Risaralda">Risaralda</option>
+                      <option value="Santander">Santander</option>
+                      <option value="Tolima">Tolima</option>
+                      <option value="Valle del Cauca">Valle del Cauca</option>
+                      <option value="Otro departamento">Otro departamento</option>
+                    </select>
+                    <small class="tcno-field-err" data-error-for="departamento"></small>
+                  </div>
+                </div>
+
+                <div class="tcno-substep-actions">
+                  <button type="button" class="tcno-checkout-btn tcno-checkout-btn--outline" data-back-step-1>
+                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+                    <span>Volver al carrito</span>
+                  </button>
+                  <button type="button" class="tcno-checkout-btn tcno-checkout-btn--secondary" data-continue-shipping>
+                    <span>Continuar a envío</span>
+                    <i data-lucide="arrow-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 2.2 Método de Envío -->
+              <section class="tcno-checkout-card tcno-substep-card" id="shippingSection" aria-labelledby="substep-shipping-title">
+                <div class="tcno-substep-head">
+                  <span class="tcno-substep-badge">2.2</span>
+                  <div>
+                    <h2 id="substep-shipping-title">Método de envío</h2>
+                    <p>Selecciona la transportadora; el costo se suma automáticamente a tu total.</p>
+                  </div>
+                </div>
+
+                <div class="tcno-shipping-options" data-shipping-options role="radiogroup" aria-labelledby="substep-shipping-title"></div>
+                <small class="tcno-field-err" data-error-for="transportadora"></small>
+              </section>
+
+              <!-- 2.3 Método de Pago y Confirmación -->
+              <section class="tcno-checkout-card tcno-substep-card" id="paymentSection" aria-labelledby="substep-payment-title">
+                <div class="tcno-substep-head">
+                  <span class="tcno-substep-badge">2.3</span>
+                  <div>
+                    <h2 id="substep-payment-title">Método de pago y confirmación</h2>
+                    <p>Generaremos tu código QR y llave digital con reserva de stock por 24 horas.</p>
+                  </div>
+                </div>
+
+                <div class="tcno-payment-box is-selected">
+                  <div class="tcno-payment-box__icon" aria-hidden="true">
+                    <i data-lucide="qr-code"></i>
+                  </div>
+                  <div class="tcno-payment-box__body">
+                    <strong>Pago de contado por Billetera Virtual QR</strong>
+                    <p>Compatible con Bold, Nequi, Daviplata, Bancolombia y llaves Bre-B en Colombia.</p>
+                  </div>
+                  <span class="tcno-payment-box__tag">Seleccionado</span>
+                </div>
+
+                <label class="tcno-terms-check" for="termsAccepted">
+                  <input id="termsAccepted" name="terminosAceptados" type="checkbox" required />
+                  <span>
+                    Acepto los <a href="https://www.tcnocenter.com/politicas_datos.pdf?v=1780061165" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
+                    y la <a href="https://www.tcnocenter.com/politicas_garantias_devoluciones.pdf?v=1780061691" target="_blank" rel="noopener noreferrer">política de garantías y devoluciones</a> de tcnocenter.
+                  </span>
+                </label>
+                <small class="tcno-field-err" data-error-for="terminosAceptados"></small>
+
+                <div class="tcno-substep-actions mt-3">
+                  <button type="submit" class="tcno-checkout-btn tcno-checkout-btn--primary w-100" data-submit-order disabled>
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                    <span data-submit-order-label>Realizar el pedido</span>
+                  </button>
+                </div>
+              </section>
+
+            </form>
+          </div>
+
+          <!-- Resumen lateral Paso 02 -->
+          <aside class="tcno-checkout-col-side">
+            <div class="tcno-checkout-card tcno-summary-card">
+              <h2>Tu pedido</h2>
+              <ul class="tcno-summary-items" data-step2-items></ul>
+              <dl class="tcno-summary-rows">
+                <div>
+                  <dt>Subtotal</dt>
+                  <dd data-step2-subtotal>$0 COP</dd>
+                </div>
+                <div>
+                  <dt>Envío (<span data-step2-shipping-name>ServiEntrega</span>)</dt>
+                  <dd data-step2-shipping-cost>$18.250 COP</dd>
+                </div>
+              </dl>
+              <div class="tcno-summary-total">
+                <span>Total a pagar</span>
+                <strong data-step2-total>$0 COP</strong>
+              </div>
+              <p class="tcno-summary-hint">
+                Los precios y el envío son recalculados de forma segura en el servidor de tcnocenter.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 03: PEDIDO COMPLETO ==================== -->
+      <section class="tcno-step-panel" data-step-panel="3" hidden aria-labelledby="step3-title">
+        <header class="tcno-order-complete-hero tcno-checkout-card">
+          <span class="tcno-order-complete-hero__icon" aria-hidden="true">
+            <i data-lucide="check-circle-2"></i>
+          </span>
+          <div>
+            <div class="tcno-order-complete-hero__top">
+              <span class="tcno-status-badge tcno-status-badge--pendiente-pago" data-order-status-badge>PENDIENTE_PAGO</span>
+            </div>
+            <h1 id="step3-title">Gracias. Tu pedido ha sido recibido.</h1>
+            <p>Tu equipo quedó reservado. Completa la transferencia dentro de las próximas 24 horas para confirmar el despacho.</p>
+          </div>
+        </header>
+
+        <!-- Tarjeta resumen con 4 datos clave -->
+        <div class="tcno-order-meta-grid">
+          <div class="tcno-checkout-card tcno-order-meta-item">
+            <small>Número de pedido</small>
+            <strong data-order-number>#ORD-0000</strong>
+          </div>
+          <div class="tcno-checkout-card tcno-order-meta-item">
+            <small>Fecha</small>
+            <strong data-order-date>—</strong>
+          </div>
+          <div class="tcno-checkout-card tcno-order-meta-item">
+            <small>Total</small>
+            <strong data-order-total>$0 COP</strong>
+          </div>
+          <div class="tcno-checkout-card tcno-order-meta-item">
+            <small>Método de pago</small>
+            <strong data-order-payment>Pago de contado por Billetera Virtual QR</strong>
+          </div>
+        </div>
+
+        <!-- Aviso vigencia 24 horas -->
+        <div class="tcno-checkout-banner tcno-checkout-banner--warn">
+          <i data-lucide="clock" aria-hidden="true"></i>
+          <div>
+            <strong>Vigencia de 24 horas (expira el <span data-order-expiry>—</span>)</strong>
+            <p>Si no se recibe y valida el pago dentro de este plazo, la orden pasará a <code>CANCELADO_EXPIRADO</code> y el stock reservado se liberará automáticamente.</p>
+          </div>
+        </div>
+
+        <!-- Bloque de pago QR y Llave Digital -->
+        <div class="tcno-qr-grid">
+          <section class="tcno-checkout-card tcno-qr-card" aria-labelledby="qr-title">
+            <h2 id="qr-title">Paga con Código QR o Llave Digital</h2>
+            <p class="tcno-qr-subtitle">Procesado vía <strong>Bold</strong> · Compatible con bancos y billeteras digitales en Colombia.</p>
+
+            <div class="tcno-qr-stage">
+              <!-- QR visual SVG corporativo -->
+              <div class="tcno-qr-box" aria-label="Código QR de pago Bold tcnocenter">
+                <svg viewBox="0 0 120 120" width="168" height="168" role="img" aria-label="Código QR tcnocenter Bold">
+                  <rect width="120" height="120" rx="8" fill="#FEFEFE" />
+                  <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#121515" stroke-width="6" />
+                  <rect x="17" y="17" width="14" height="14" rx="2" fill="#019D93" />
+                  <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="#121515" stroke-width="6" />
+                  <rect x="89" y="17" width="14" height="14" rx="2" fill="#019D93" />
+                  <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="#121515" stroke-width="6" />
+                  <rect x="17" y="89" width="14" height="14" rx="2" fill="#019D93" />
+                  <path d="M48 10h8v8h-8zM64 10h8v16h-8zM48 26h8v8h-8zM56 34h16v8H56zM10 48h16v8H10zM34 48h8v16h-8zM50 50h20v20H50zM78 48h8v8h-8zM94 48h18v8H94zM82 64h14v8H82zM104 64h8v16h-8zM48 78h8v16h-8zM64 78h16v8H64zM88 80h10v10H88zM56 98h14v14H56zM80 96h16v8H80zM102 96h10v16h-10z" fill="#121515" />
+                </svg>
+                <span class="tcno-qr-brand">BOLD · tcnocenter</span>
+              </div>
+
+              <div class="tcno-qr-key-box">
+                <span class="tcno-qr-key-label">Alternativa por Llave Digital</span>
+                <div class="tcno-qr-key-row">
+                  <code id="digitalKeyCode">@boldtcnocenter</code>
+                  <button type="button" class="tcno-checkout-btn tcno-checkout-btn--outline tcno-checkout-btn--sm" data-copy-key>
+                    <i data-lucide="copy" aria-hidden="true"></i>
+                    <span data-copy-key-label>Copiar llave</span>
+                  </button>
+                </div>
+                <p class="tcno-qr-exact-amount">
+                  Valor total exacto a transferir: <strong data-order-exact-total>$0 COP</strong>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tcno-checkout-card tcno-qr-steps-card" aria-labelledby="qr-steps-title">
+            <h2 id="qr-steps-title">Instrucciones paso a paso</h2>
+            <ol class="tcno-qr-steps">
+              <li>Ingresa a la app de tu banco o billetera digital (Nequi, Daviplata, Bancolombia, etc.).</li>
+              <li>Selecciona <strong>«Pagar con QR»</strong> o <strong>«Transferencia por llave»</strong>.</li>
+              <li>Escanea el código QR o ingresa la llave digital <strong>@boldtcnocenter</strong>.</li>
+              <li>Transfiere el <strong>valor total exacto</strong> (valor del equipo + valor del envío).</li>
+            </ol>
+
+            <div class="tcno-receipt-box">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <div>
+                <strong>Envío de comprobante obligatorio</strong>
+                <p>
+                  Envía la captura o comprobante indicando tu número de pedido <strong data-order-number-inline>#ORD-0000</strong>
+                  al correo corporativo <a href="mailto:ventas@tcnocenter.com">ventas@tcnocenter.com</a> para validar el pago y despachar tu orden.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Desglose final -->
+        <div class="tcno-checkout-grid mt-3">
+          <div class="tcno-checkout-col-main">
+            <section class="tcno-checkout-card" aria-labelledby="order-detail-table-title">
+              <h2 id="order-detail-table-title" class="tcno-card-title">Detalles del pedido</h2>
+              <div class="table-responsive">
+                <table class="table tcno-order-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Producto y variante</th>
+                      <th class="text-center">Cant.</th>
+                      <th class="text-end">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody data-order-items-body></tbody>
+                  <tfoot>
+                    <tr>
+                      <th colspan="2">Subtotal productos</th>
+                      <td class="text-end" data-order-subtotal>$0 COP</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2">Envío (<span data-order-shipping-name>ServiEntrega</span>)</th>
+                      <td class="text-end" data-order-shipping-cost>$0 COP</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2">Método de pago</th>
+                      <td class="text-end">Billetera Virtual QR</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2">Cédula / Documento</th>
+                      <td class="text-end" data-order-cedula>—</td>
+                    </tr>
+                    <tr class="tcno-order-table__total">
+                      <th colspan="2">Total del pedido</th>
+                      <td class="text-end" data-order-final-total>$0 COP</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <aside class="tcno-checkout-col-side">
+            <section class="tcno-checkout-card tcno-billing-summary" aria-labelledby="billing-address-title">
+              <h2 id="billing-address-title" class="tcno-card-title">Dirección de facturación y envío</h2>
+              <dl class="tcno-billing-list">
+                <div><dt>Destinatario</dt><dd data-order-recipient>—</dd></div>
+                <div><dt>Cédula</dt><dd data-order-billing-cedula>—</dd></div>
+                <div><dt>Dirección</dt><dd data-order-address>—</dd></div>
+                <div><dt>Ciudad / Departamento</dt><dd data-order-location>—</dd></div>
+                <div><dt>Teléfono</dt><dd data-order-phone>—</dd></div>
+                <div><dt>Correo</dt><dd data-order-email>—</dd></div>
+              </dl>
+              <div class="tcno-summary-actions">
+                <a href="./mis_pedidos.html" class="tcno-checkout-btn tcno-checkout-btn--primary w-100">
+                  <i data-lucide="package" aria-hidden="true"></i>
+                  <span>Ver mis pedidos</span>
+                </a>
+                <a href="./catalogo.html" class="tcno-checkout-btn tcno-checkout-btn--outline w-100 mt-2">
+                  Seguir comprando
+                </a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../../assets/images/tcnocenter/Logo.png" />
+  <title>tcnocenter | Gestión de pedidos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../../css/main.css?v=20261204-09" />
+
+  <script type="module" src="../../js/main.js?v=20261204-09"></script>
+  <script type="module" src="../../js/Administrador/admin_pedidos.js?v=20261204-09"></script>
+</head>
+
+<body class="tca-body admin-body">
+
+  <!-- ============ COMPONENTE REUTILIZABLE: NAVBAR + SIDEBAR ============ -->
+  <div data-component="admin-layout"></div>
+
+  <!-- ============ ÁREA DE TRABAJO PRINCIPAL ============ -->
+  <main id="mainContent" class="admin-main" tabindex="-1">
+    <div class="tca-content">
+
+      <!-- Encabezado -->
+      <div class="tca-head">
+        <div>
+          <h1 class="tca-head__title">Gestión de pedidos</h1>
+          <p class="tca-head__desc">Verifica comprobantes QR, avanza estados de despacho y controla órdenes vencidas.</p>
+        </div>
+        <div class="tca-head__actions">
+          <button class="tca-btn tca-btn--ghost" id="btnRefresh" type="button">
+            <i class="bi bi-arrow-clockwise"></i>Actualizar
+          </button>
+          <button class="tca-btn tca-btn--ghost" id="btnExpire" type="button">
+            <i class="bi bi-clock-history"></i>Expirar vencidos (&gt;24h)
+          </button>
+          <button class="tca-btn btn-solid theme-primary fw-bold" id="btnExport" type="button">
+            <i class="bi bi-download"></i>Exportar CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicadores (4 tarjetas KPI) -->
+      <section class="tca-kpis" aria-label="Indicadores de pedidos">
+
+        <article class="tca-kpi">
+          <div class="tca-kpi__body">
+            <span class="tca-kpi__label">Total de pedidos</span>
+            <strong class="tca-kpi__value" id="kpiTotal">0</strong>
+          </div>
+          <span class="tca-kpi__icon" aria-hidden="true"><i class="bi bi-bag-check"></i></span>
+          <div class="tca-kpi__foot">
+            <span class="tca-kpi__trend is-up"><i class="bi bi-cash-stack"></i><span id="kpiRevenue">$0 COP</span></span>
+            <span class="tca-kpi__hint">ingresos confirmados</span>
+          </div>
+        </article>
+
+        <article class="tca-kpi tca-kpi--warn">
+          <div class="tca-kpi__body">
+            <span class="tca-kpi__label">Pendientes de pago</span>
+            <strong class="tca-kpi__value" id="kpiPending">0</strong>
+          </div>
+          <span class="tca-kpi__icon" aria-hidden="true"><i class="bi bi-qr-code-scan"></i></span>
+          <div class="tca-kpi__foot">
+            <span class="tca-kpi__trend is-down"><i class="bi bi-clock"></i>Esperando comprobante QR</span>
+          </div>
+        </article>
+
+        <article class="tca-kpi tca-kpi--info">
+          <div class="tca-kpi__body">
+            <span class="tca-kpi__label">Pagados y en proceso</span>
+            <strong class="tca-kpi__value" id="kpiPaid">0</strong>
+          </div>
+          <span class="tca-kpi__icon" aria-hidden="true"><i class="bi bi-truck"></i></span>
+          <div class="tca-kpi__foot">
+            <span class="tca-ring" id="kpiPaidRing" aria-hidden="true"></span>
+            <strong class="tca-kpi__pct" id="kpiPaidPct">0%</strong>
+            <span class="tca-kpi__hint">del total</span>
+          </div>
+        </article>
+
+        <article class="tca-kpi tca-kpi--danger">
+          <div class="tca-kpi__body">
+            <span class="tca-kpi__label">Cancelados / Expirados</span>
+            <strong class="tca-kpi__value" id="kpiCancelled">0</strong>
+          </div>
+          <span class="tca-kpi__icon" aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+          <div class="tca-kpi__foot">
+            <span class="tca-kpi__trend is-danger"><i class="bi bi-circle-fill"></i><span id="kpiCancelledPct">0%</span></span>
+            <span class="tca-kpi__hint">stock liberado</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tabla de pedidos -->
+      <section class="card tca-card tca-table-card">
+
+        <!-- Barra de herramientas -->
+        <div class="tca-toolbar">
+          <label class="tca-search">
+            <i class="bi bi-search"></i>
+            <input type="search" id="fSearch" placeholder="Buscar por #ORD, cliente, correo o cédula…" aria-label="Buscar pedido">
+          </label>
+
+          <span class="tca-toolbar__divider" aria-hidden="true"></span>
+
+          <div class="tca-filter">
+            <label class="tca-filter__label" for="fEstado">Estado</label>
+            <select class="tca-select" id="fEstado">
+              <option value="">Todos los estados</option>
+              <option value="PENDIENTE_PAGO">PENDIENTE_PAGO</option>
+              <option value="PAGADO">PAGADO</option>
+              <option value="VERIFICADO">VERIFICADO</option>
+              <option value="EN_PREPARACION">EN_PREPARACION</option>
+              <option value="ENVIADO">ENVIADO</option>
+              <option value="COMPLETADO">COMPLETADO</option>
+              <option value="CANCELADO_EXPIRADO">CANCELADO_EXPIRADO</option>
+            </select>
+          </div>
+
+          <button type="button" class="tca-icon-btn tca-icon-btn--outline tca-icon-btn--lg" id="btnClear"
+            title="Limpiar filtros" aria-label="Limpiar filtros" disabled>
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+
+        <div class="tca-alert" id="ordersAlert" hidden role="status" aria-live="polite"></div>
+
+        <div class="tca-table-wrap">
+          <table class="tca-table tca-table--orders">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Envío / Ítems</th>
+                <th class="text-end">Total</th>
+                <th>Estado</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr>
+                <td colspan="6" class="tca-empty-row">Cargando pedidos…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="tca-pager">
+          <span id="counter">Mostrando 0 de 0 pedidos</span>
+          <nav aria-label="Paginación de pedidos">
+            <ul class="tca-pager__list" id="pager"></ul>
+          </nav>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ DRAWER LATERAL: DETALLE Y GESTIÓN DE ESTADO ============ -->
+  <aside class="tca-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="drawerTitle">
+    <div class="tca-drawer__head">
+      <div>
+        <h2 id="drawerTitle">#ORD-0000</h2>
+        <p id="drawerSub">Detalle completo y gestión de estado</p>
+      </div>
+      <button type="button" class="tca-icon-btn" data-close-drawer aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="tca-drawer__body">
+      <div class="tca-alert" id="drawerAlert" hidden role="alert"></div>
+
+      <!-- Estado actual + acciones rápidas -->
+      <div class="tca-order-drawer-box">
+        <div class="tca-order-drawer-status-row">
+          <span class="tca-label mb-0">Estado actual</span>
+          <span id="drawerStatusBadge"></span>
+        </div>
+        <small class="text-secondary d-block mt-1" id="drawerDates">—</small>
+
+        <div class="tca-quick-actions" id="drawerQuickActions" hidden>
+          <button type="button" class="tca-btn btn-solid theme-primary fw-bold" id="btnConfirmPayment">
+            <i class="bi bi-check2-circle"></i>Confirmar pago (PAGADO)
+          </button>
+          <button type="button" class="tca-btn tca-btn--danger" id="btnCancelOrder">
+            <i class="bi bi-x-circle"></i>Cancelar / Expirar
+          </button>
+        </div>
+
+        <div class="tca-field mt-3" id="drawerSelectGroup">
+          <label class="form-label tca-label" for="drawerStatusSelect">Cambiar estado manualmente</label>
+          <div class="tca-status-update-row">
+            <select class="form-control tca-input" id="drawerStatusSelect">
+              <option value="PENDIENTE_PAGO">PENDIENTE_PAGO</option>
+              <option value="PAGADO">PAGADO</option>
+              <option value="VERIFICADO">VERIFICADO</option>
+              <option value="EN_PREPARACION">EN_PREPARACION</option>
+              <option value="ENVIADO">ENVIADO</option>
+              <option value="COMPLETADO">COMPLETADO</option>
+              <option value="CANCELADO_EXPIRADO">CANCELADO_EXPIRADO</option>
+            </select>
+            <button type="button" class="tca-btn btn-solid theme-primary fw-bold" id="btnApplyStatus">
+              Aplicar
+            </button>
+          </div>
+          <div class="form-text" id="drawerCancelledHint" hidden>
+            Los pedidos en estado CANCELADO_EXPIRADO ya liberaron su stock y no pueden reactivarse.
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos y variantes -->
+      <div class="tca-order-drawer-box">
+        <h3 class="tca-order-drawer-title">Productos del pedido</h3>
+        <ul class="tca-order-drawer-items" id="drawerItems"></ul>
+        <dl class="tca-order-drawer-totals">
+          <div><dt>Subtotal</dt><dd id="drawerSubtotal">$0 COP</dd></div>
+          <div><dt>Envío (<span id="drawerShippingName">—</span>)</dt><dd id="drawerShippingCost">$0 COP</dd></div>
+          <div><dt>Método de pago</dt><dd id="drawerPayment">—</dd></div>
+          <div class="is-total"><dt>Total</dt><dd id="drawerTotal">$0 COP</dd></div>
+        </dl>
+      </div>
+
+      <!-- Datos de facturación y entrega -->
+      <div class="tca-order-drawer-box">
+        <h3 class="tca-order-drawer-title">Facturación y entrega</h3>
+        <dl class="tca-order-drawer-dl">
+          <div><dt>Destinatario</dt><dd id="drawerRecipient">—</dd></div>
+          <div><dt>Cédula</dt><dd id="drawerCedula">—</dd></div>
+          <div><dt>Correo</dt><dd id="drawerEmail">—</dd></div>
+          <div><dt>Teléfono</dt><dd id="drawerPhone">—</dd></div>
+          <div><dt>Dirección</dt><dd id="drawerAddress">—</dd></div>
+          <div><dt>Ubicación</dt><dd id="drawerLocation">—</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tca-drawer__foot">
+      <button type="button" class="tca-btn tca-btn--ghost" data-close-drawer>Cerrar</button>
+    </div>
+  </aside>
+  <div class="tca-scrim" id="scrim"></div>
+
+  <!-- ============ MODAL DE CONFIRMACIÓN ============ -->
+  <div class="tca-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <div class="tca-dialog__box">
+      <span class="tca-dialog__icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span>
+      <h2 class="tca-dialog__title" id="confirmTitle">Confirmar acción</h2>
+      <p class="tca-dialog__msg" id="confirmMsg"></p>
+      <p class="tca-dialog__warn"><i class="bi bi-exclamation-circle-fill"></i><span id="confirmWarn">Esta acción actualizará el inventario en PostgreSQL.</span></p>
+
+      <div class="tca-dialog__actions">
+        <button type="button" class="tca-btn tca-btn--ghost" id="confirmCancel">Cancelar</button>
+        <button type="button" class="tca-btn tca-btn--danger-solid" id="confirmOk">Sí, confirmar</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

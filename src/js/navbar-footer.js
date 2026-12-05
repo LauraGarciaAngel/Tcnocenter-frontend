@@ -7,6 +7,8 @@ const componentsBaseUrl = new URL('../components/', currentScriptUrl);
 const componentCacheVersion = currentScriptUrl.searchParams.get('v');
 const adminDashboardUrl = new URL('../html/Administrador/admin_dashboard.html', document.currentScript.src).href;
 const profilePageUrl = new URL('../html/perfil.html', document.currentScript.src).href;
+const ordersPageUrl = new URL('../html/mis_pedidos.html', document.currentScript.src).href;
+const checkoutPageUrl = new URL('../html/checkout.html', document.currentScript.src).href;
 const authModuleUrlObj = new URL('./auth.js', currentScriptUrl);
 if (componentCacheVersion) authModuleUrlObj.searchParams.set('v', componentCacheVersion);
 const authModuleUrl = authModuleUrlObj.href;
@@ -187,30 +189,62 @@ function initializeConfirmationModal() {
   const titleElement = modalElement?.querySelector('[data-tcno-confirm-title]');
   const messageElement = modalElement?.querySelector('[data-tcno-confirm-message]');
   const confirmButton = modalElement?.querySelector('[data-tcno-confirm-accept]');
+  const cancelButton = modalElement?.querySelector('[data-tcno-confirm-cancel]');
+  const closeButton = modalElement?.querySelector('[data-tcno-confirm-close]');
   const Modal = window.bootstrap?.Modal;
 
-  if (!modalElement || !titleElement || !messageElement || !confirmButton || !Modal) {
-    console.error('No se pudo inicializar el modal Bootstrap; se usará la confirmación nativa como respaldo.');
-    window.TcnoConfirm = ({ message }) => Promise.resolve(window.confirm(message));
+  if (!modalElement || !titleElement || !messageElement || !confirmButton) {
     return;
   }
 
-  const modal = Modal.getOrCreateInstance(modalElement);
   let resolveConfirmation;
 
-  confirmButton.addEventListener('click', () => {
-    if (!resolveConfirmation) return;
-    const resolve = resolveConfirmation;
-    resolveConfirmation = undefined;
-    modal.hide();
-    resolve(true);
-  });
+  if (Modal) {
+    const modal = Modal.getOrCreateInstance(modalElement);
 
-  modalElement.addEventListener('hidden.bs.modal', () => {
-    if (!resolveConfirmation) return;
-    const resolve = resolveConfirmation;
-    resolveConfirmation = undefined;
-    resolve(false);
+    confirmButton.addEventListener('click', () => {
+      if (!resolveConfirmation) return;
+      const resolve = resolveConfirmation;
+      resolveConfirmation = undefined;
+      modal.hide();
+      resolve(true);
+    });
+
+    modalElement.addEventListener('hidden.bs.modal', () => {
+      if (!resolveConfirmation) return;
+      const resolve = resolveConfirmation;
+      resolveConfirmation = undefined;
+      resolve(false);
+    });
+
+    window.TcnoConfirm = ({ title, message, confirmLabel }) => new Promise((resolve) => {
+      resolveConfirmation?.(false);
+      resolveConfirmation = resolve;
+      titleElement.textContent = title;
+      messageElement.textContent = message;
+      confirmButton.textContent = confirmLabel;
+      modal.show();
+    });
+    return;
+  }
+
+  const closeFallback = (accepted) => {
+    modalElement.classList.remove('show');
+    modalElement.style.display = 'none';
+    modalElement.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (resolveConfirmation) {
+      const resolve = resolveConfirmation;
+      resolveConfirmation = undefined;
+      resolve(accepted);
+    }
+  };
+
+  confirmButton.addEventListener('click', () => closeFallback(true));
+  cancelButton?.addEventListener('click', () => closeFallback(false));
+  closeButton?.addEventListener('click', () => closeFallback(false));
+  modalElement.addEventListener('click', (event) => {
+    if (event.target === modalElement) closeFallback(false);
   });
 
   window.TcnoConfirm = ({ title, message, confirmLabel }) => new Promise((resolve) => {
@@ -219,7 +253,10 @@ function initializeConfirmationModal() {
     titleElement.textContent = title;
     messageElement.textContent = message;
     confirmButton.textContent = confirmLabel;
-    modal.show();
+    modalElement.style.display = 'block';
+    modalElement.classList.add('show');
+    modalElement.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
   });
 }
 
@@ -476,11 +513,15 @@ async function initializeAccountRegistration() {
   const menuEmail = accountMenu.querySelector('[data-account-menu-email]');
   const menuRole = accountMenu.querySelector('[data-account-menu-role]');
   const profileLink = accountMenu.querySelector('[data-account-profile]');
+  const ordersLink = accountMenu.querySelector('[data-account-orders]');
   const adminLink = accountMenu.querySelector('[data-account-admin]');
   const logoutButton = accountMenu.querySelector('[data-account-logout]');
 
   if (profileLink) {
     profileLink.href = profilePageUrl;
+  }
+  if (ordersLink) {
+    ordersLink.href = ordersPageUrl;
   }
   if (adminLink) {
     adminLink.href = adminDashboardUrl;
@@ -571,16 +612,8 @@ async function initializeAccountRegistration() {
   }
 
   window.addEventListener('tcno:cart-checkout', () => {
-    window.TcnoCart.close();
-    if (!TcnoAuth.isAuthenticated()) {
-      setLoginModalVisibility(true);
-      return;
-    }
-
-    showAccountToast(
-      '¡Gracias por tu compra! Nos pondremos en contacto contigo cuando tu pedido esté listo.'
-    );
-    window.TcnoCart.clear();
+    window.TcnoCart?.close();
+    window.location.href = checkoutPageUrl;
   });
 
   const syncModalBodyLock = () => {
@@ -629,6 +662,10 @@ async function initializeAccountRegistration() {
           loginStatus.textContent = 'Inicia sesión para acceder a tu perfil personal.';
         } else if (params.get('reason') === 'admin') {
           loginStatus.textContent = 'Inicia sesión con una cuenta de administrador para acceder al panel.';
+        } else if (params.get('reason') === 'checkout') {
+          loginStatus.textContent = 'Inicia sesión para continuar con los detalles de tu pedido.';
+        } else if (params.get('reason') === 'pedidos') {
+          loginStatus.textContent = 'Inicia sesión para consultar tu historial de compras.';
         }
       }
       params.delete('auth');

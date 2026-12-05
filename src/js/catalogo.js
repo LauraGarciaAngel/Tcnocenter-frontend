@@ -914,8 +914,8 @@ function createProductCard(product, template) {
     if (cartBtn) {
       event.preventDefault();
       event.stopPropagation();
-      window.TcnoCart?.add(activeProduct);
-      if (cartBtn.classList.contains('is-added')) return;
+      const added = window.TcnoCart?.add(activeProduct) !== false;
+      if (!added || cartBtn.classList.contains('is-added')) return;
       const originalContent = cartBtn.innerHTML;
       cartBtn.classList.add('is-added');
       cartBtn.textContent = 'Agregado al carrito';
