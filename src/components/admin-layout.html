@@ -28,10 +28,10 @@
     <div class="admin-profile dropdown">
       <button id="userProfileDropdown" class="admin-profile__btn" type="button" data-admin-dropdown-toggle
         aria-haspopup="true" aria-expanded="false">
-        <span class="admin-profile__avatar" aria-hidden="true">AD</span>
+        <span class="admin-profile__avatar" data-admin-avatar aria-hidden="true">AD</span>
         <span class="admin-profile__meta">
-          <span class="admin-profile__name">Admin Tcnocenter</span>
-          <small class="admin-profile__role">Administradora</small>
+          <span class="admin-profile__name" data-admin-name>Admin Tcnocenter</span>
+          <small class="admin-profile__role" data-admin-role>Administradora</small>
         </span>
         <span class="admin-profile__chevron" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
@@ -43,10 +43,10 @@
 
       <div id="userProfileMenu" class="admin-profile__menu dropdown-menu" aria-labelledby="userProfileDropdown">
         <div class="admin-profile__mobile-info">
-          <strong>Admin Tcnocenter</strong>
-          <span>Administradora</span>
+          <strong data-admin-mobile-name>Admin Tcnocenter</strong>
+          <span data-admin-mobile-role>Administradora</span>
         </div>
-        <a class="admin-profile__item" href="#perfil">
+        <a class="admin-profile__item" href="../perfil.html">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
@@ -55,7 +55,7 @@
           <span>Mi perfil</span>
         </a>
         <div class="admin-profile__divider" role="separator"></div>
-        <a class="admin-profile__item admin-profile__item--logout" href="../index.html">
+        <a class="admin-profile__item admin-profile__item--logout" href="../index.html" data-admin-logout>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -139,7 +139,7 @@
 
       <!-- Clientes -->
       <li class="admin-sidebar__item">
-        <a href="#clientes" class="admin-sidebar__link" aria-label="Clientes" data-tooltip="Clientes">
+        <a href="./admin_clientes.html" class="admin-sidebar__link" aria-label="Clientes" data-tooltip="Clientes">
           <span class="admin-sidebar__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">

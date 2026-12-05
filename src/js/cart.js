@@ -77,6 +77,19 @@ function clearCart() {
   saveCart();
 }
 
+function resetToGuest() {
+  cartItems = [];
+  try {
+    localStorage.removeItem(CART_STORAGE_KEY);
+    localStorage.removeItem('tcnocenter:inicio:cart');
+  } catch (error) {
+    console.error('No se pudo limpiar el carrito al pasar a invitado:', error);
+  }
+  closeCart();
+  renderCart();
+  window.dispatchEvent(new CustomEvent('tcno:cart-updated', { detail: getCartSummary() }));
+}
+
 async function confirmCartItemRemoval(productId) {
   const item = cartItems.find((cartItem) => String(cartItem.product.id) === String(productId));
   if (!item) return;
@@ -298,12 +311,19 @@ function initializeCart() {
       renderCart();
     }
   });
+
+  window.addEventListener('tcno:auth-changed', (event) => {
+    if (event.detail?.reason === 'logout') {
+      resetToGuest();
+    }
+  });
 }
 
 window.TcnoCart = {
   add: addToCart,
   remove: removeFromCart,
   clear: clearCart,
+  resetToGuest,
   updateQuantity,
   open: openCart,
   close: closeCart,
