@@ -2,7 +2,7 @@
 // auth.js — Autenticación, gestión de perfil y cierre de sesión (tcnocenter)
 // ============================================================================
 
-const DEFAULT_API_BASE_URL = 'http://localhost:8080';
+const DEFAULT_API_BASE_URL = 'https://tcnocenter-backend.onrender.com';
 
 export const AUTH_TOKEN_KEY = 'tcno_auth_token';
 export const CURRENT_USER_KEY = 'tcnoCurrentUser';
@@ -14,22 +14,35 @@ export const AUTH_REDIRECT_KEY = 'tcno_auth_redirect';
 export const LOGOUT_NOTICE_KEY = 'tcno_logout_notice';
 
 /**
+ * Normaliza una URL base del backend eliminando barras finales y el sufijo `/api/v1`
+ * para evitar duplicarlo en las peticiones que ya concatenan `/api/v1/...`.
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+function normalizeApiBaseUrl(rawUrl) {
+  return String(rawUrl || '')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/api\/v1$/i, '');
+}
+
+/**
  * Resuelve la URL base del backend Spring Boot.
  * Permite sobreescritura por meta tag `<meta name="tcno-api-base" content="...">` o `window.TCNO_API_BASE_URL`.
  * @returns {string}
  */
 export function getApiBaseUrl() {
   if (typeof window !== 'undefined' && typeof window.TCNO_API_BASE_URL === 'string' && window.TCNO_API_BASE_URL.trim()) {
-    return window.TCNO_API_BASE_URL.trim().replace(/\/+$/, '');
+    return normalizeApiBaseUrl(window.TCNO_API_BASE_URL);
   }
   const metaTag = typeof document !== 'undefined'
     ? document.querySelector('meta[name="tcno-api-base"]')
     : null;
   const metaContent = metaTag?.getAttribute('content')?.trim();
   if (metaContent) {
-    return metaContent.replace(/\/+$/, '');
+    return normalizeApiBaseUrl(metaContent);
   }
-  return DEFAULT_API_BASE_URL;
+  return normalizeApiBaseUrl(DEFAULT_API_BASE_URL);
 }
 
 /**
