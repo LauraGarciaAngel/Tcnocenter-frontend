@@ -15,14 +15,14 @@
         rel="stylesheet" />
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../css/main.css?v=20261204-07" />
+    <link rel="stylesheet" href="../css/main.css?v=20261207-02" />
 
     <script src="../js/lucide.min.js"></script>
     <script src="../js/main.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="../js/navbar-footer.js?v=20261207-01" defer></script>
     <script src="../js/cart.js?v=20261204-07" defer></script>
-    <script src="../js/producto.js?v=20261202-1446" defer></script>
+    <script type="module" src="../js/producto.js?v=20261207-02"></script>
 </head>
 
 <body class="tcno-product-page">
@@ -94,6 +94,20 @@
                     </div>
 
                     <p class="tcno-product-desc" data-product-desc>Descripción del producto.</p>
+
+                    <div class="tcno-product-variants-group" data-product-storages hidden>
+                        <p class="tcno-product-colors-label">
+                            Almacenamiento: <span data-selected-storage></span>
+                        </p>
+                        <div class="tcno-variant-pills" data-storage-options role="group" aria-label="Opciones de almacenamiento"></div>
+                    </div>
+
+                    <div class="tcno-product-variants-group" data-product-rams hidden>
+                        <p class="tcno-product-colors-label">
+                            Memoria RAM: <span data-selected-ram></span>
+                        </p>
+                        <div class="tcno-variant-pills" data-ram-options role="group" aria-label="Opciones de memoria RAM"></div>
+                    </div>
 
                     <div class="tcno-product-colors" data-product-colors hidden>
                         <p class="tcno-product-colors-label">
@@ -182,6 +196,8 @@
                         data-tab="shipping">Envío</button>
                     <button type="button" class="tcno-tab" role="tab" aria-selected="false"
                         data-tab="specs">Especificaciones técnicas</button>
+                    <button type="button" class="tcno-tab" role="tab" aria-selected="false"
+                        data-tab="reviews">Reseñas <span data-tab-reviews-count></span></button>
                 </div>
 
                 <div class="tcno-tab-panels">
@@ -196,6 +212,61 @@
                     </div>
                     <div class="tcno-tab-panel" data-panel="specs" role="tabpanel" hidden>
                         <dl class="tcno-specs-list" data-specs-list></dl>
+                    </div>
+                    <div class="tcno-tab-panel" data-panel="reviews" role="tabpanel" hidden>
+                        <div class="tcno-reviews-section">
+                            <div class="tcno-reviews-list-col">
+                                <div class="tcno-reviews-summary" data-reviews-summary>
+                                    <strong class="tcno-reviews-summary__score" data-reviews-avg>0.0</strong>
+                                    <div>
+                                        <div class="tcno-stars" data-reviews-summary-stars aria-hidden="true"></div>
+                                        <small data-reviews-summary-count>0 reseñas publicadas</small>
+                                    </div>
+                                </div>
+                                <p class="tcno-reviews-empty" data-reviews-empty>
+                                    Aún no hay reseñas publicadas para este smartphone. ¡Comparte tu experiencia!
+                                </p>
+                                <div class="tcno-reviews-items" data-reviews-list></div>
+                            </div>
+
+                            <div class="tcno-review-form-card">
+                                <h3>Califica este equipo</h3>
+                                <div data-review-guest-box hidden>
+                                    <p class="tcno-review-guest-text">
+                                        Inicia sesión con tu cuenta de tcnocenter para dejar una calificación y comentario sobre este producto.
+                                    </p>
+                                    <button type="button" class="tcno-btn-outline" data-review-login-btn>
+                                        Iniciar sesión para opinar
+                                    </button>
+                                </div>
+
+                                <form data-review-form hidden novalidate>
+                                    <div class="tcno-review-field">
+                                        <span class="tcno-review-label">Tu puntuación *</span>
+                                        <div class="tcno-star-picker" data-star-picker role="radiogroup" aria-label="Puntuación de 1 a 5 estrellas">
+                                            <button type="button" class="tcno-star-btn is-selected" data-star-value="1" aria-label="1 estrella">★</button>
+                                            <button type="button" class="tcno-star-btn is-selected" data-star-value="2" aria-label="2 estrellas">★</button>
+                                            <button type="button" class="tcno-star-btn is-selected" data-star-value="3" aria-label="3 estrellas">★</button>
+                                            <button type="button" class="tcno-star-btn is-selected" data-star-value="4" aria-label="4 estrellas">★</button>
+                                            <button type="button" class="tcno-star-btn is-selected" data-star-value="5" aria-label="5 estrellas">★</button>
+                                            <span class="tcno-star-picker__value" data-star-label>5 de 5</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="tcno-review-field">
+                                        <label class="tcno-review-label" for="review-comment">Tu comentario (opcional)</label>
+                                        <textarea id="review-comment" name="comentario" rows="3" maxlength="600"
+                                            placeholder="Cuéntanos qué te pareció la cámara, batería o rendimiento…"></textarea>
+                                    </div>
+
+                                    <div class="tcno-review-alert" data-review-alert hidden role="status"></div>
+
+                                    <button type="submit" class="tcno-btn-cart tcno-review-submit" data-review-submit>
+                                        Enviar reseña
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 </section>
