@@ -12,7 +12,8 @@ const checkoutPageUrl = new URL('../html/checkout.html', document.currentScript.
 const authModuleUrlObj = new URL('./auth.js', currentScriptUrl);
 if (componentCacheVersion) authModuleUrlObj.searchParams.set('v', componentCacheVersion);
 const authModuleUrl = authModuleUrlObj.href;
-const favoritesProductsModuleUrl = new URL('../js/Administrador/productos.js', document.currentScript.src).href;
+const favoritesProductsUrlObj = new URL('../js/Administrador/productos.js?v=20261207-02', document.currentScript.src);
+const favoritesProductsModuleUrl = favoritesProductsUrlObj.href;
 const fallbackProductImageUrl = new URL('../assets/images/movil.png', document.currentScript.src).href;
 const authModulePromise = import(authModuleUrl).then((mod) => mod.default || window.TcnoAuth);
 

@@ -1,3 +1,5 @@
+import { cargarProductos, cargarMaestros, OPCIONES } from './Administrador/productos.js?v=20261207-02';
+
 const catalog = document.querySelector('#productos');
 const grid = catalog.querySelector('[data-products]');
 const status = catalog.querySelector('[data-catalog-status]');
@@ -13,6 +15,7 @@ const productKey = (product) => String(product.id ?? product.sku ?? [product.bra
 let products = [];
 let catalogState = 'loading';
 let createCatalogCard;
+let lastLoadError = '';
 
 function saved(key, fallback) {
   try {
@@ -26,7 +29,7 @@ function persist(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Keep the current session usable if storage is disabled.
+    // Mantener la sesión utilizable si el navegador restringe localStorage.
   }
 }
 
@@ -41,8 +44,15 @@ const favorites = new Set(savedFavorites);
 
 function assetUrl(value, base) {
   if (typeof value !== 'string' || !value.trim()) return '';
+  const trimmed = value.trim();
+  if (/^(data:|https?:|blob:)/i.test(trimmed)) return trimmed;
   try {
-    const url = new URL(value, base);
+    const normalized = trimmed.startsWith('src/')
+      ? `../${trimmed.slice(4)}`
+      : trimmed.startsWith('/src/')
+        ? `../${trimmed.slice(5)}`
+        : trimmed;
+    const url = new URL(normalized, base);
     return ['http:', 'https:', 'file:'].includes(url.protocol) ? url.href : '';
   } catch {
     return '';
@@ -50,9 +60,13 @@ function assetUrl(value, base) {
 }
 
 function normalizeProduct(product, base) {
+  const price = Number(product.price ?? product.precioDesde ?? product.precio ?? 0);
+  const previousPrice = product.previousPrice ?? product.oldPrice ?? product.precioAnterior ?? null;
   return {
     ...product,
-    image: assetUrl(product.image, base),
+    price,
+    oldPrice: previousPrice != null ? Number(previousPrice) : null,
+    image: assetUrl(product.image ?? product.imagenPrincipal ?? product.imagen, base),
     url: assetUrl(product.url, base),
     specs: Array.isArray(product.specs) ? product.specs : [],
     variants: Array.isArray(product.variants)
@@ -61,6 +75,52 @@ function normalizeProduct(product, base) {
         .filter((variant) => variant.image)
       : [],
   };
+}
+
+function syncHomeBrands() {
+  const brandsList = document.getElementById('home-brands-list');
+  if (!brandsList || !Array.isArray(OPCIONES.marcasDetalle) || !OPCIONES.marcasDetalle.length) return;
+
+  const existingNames = new Set(
+    Array.from(brandsList.querySelectorAll('a.categoria-item')).map((link) =>
+      fold(link.getAttribute('aria-label') || link.textContent)
+    )
+  );
+
+  OPCIONES.marcasDetalle.forEach((marca) => {
+    const nombre = String(marca?.nombre || '').trim();
+    if (!nombre || marca?.estado === false || existingNames.has(fold(nombre))) return;
+
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `catalogo.html?marca=${encodeURIComponent(nombre)}`;
+    a.className = 'categoria-item';
+    a.setAttribute('aria-label', nombre);
+
+    if (marca.extra) {
+      const img = document.createElement('img');
+      img.src = assetUrl(marca.extra, document.baseURI);
+      img.alt = '';
+      img.hidden = true;
+      const span = document.createElement('span');
+      span.textContent = nombre;
+      img.addEventListener('load', () => {
+        if (img.naturalWidth) {
+          img.hidden = false;
+          span.hidden = true;
+        }
+      }, { once: true });
+      a.append(img, span);
+    } else {
+      const span = document.createElement('span');
+      span.textContent = nombre;
+      a.append(span);
+    }
+
+    li.append(a);
+    brandsList.append(li);
+    existingNames.add(fold(nombre));
+  });
 }
 
 function renderProducts() {
@@ -113,28 +173,50 @@ function renderProducts() {
   status.hidden = cards.length > 0;
   grid.closest('[data-home-carousel]').hidden = !status.hidden;
   grid.scrollLeft = 0;
-  if (status.hidden) status.textContent = '';
-  else if (catalogState === 'loading') status.textContent = 'Cargando productos…';
-  else if (catalogState === 'error') status.textContent = 'El catálogo no está disponible en este momento.';
-  else if (displayed.length) status.textContent = 'No se pudieron mostrar las fichas del catálogo.';
-  else status.textContent = 'No hay productos que coincidan con esta selección.';
+  if (status.hidden) {
+    status.textContent = '';
+  } else if (catalogState === 'loading') {
+    status.textContent = 'Cargando productos…';
+  } else if (catalogState === 'error') {
+    status.replaceChildren();
+    const msg = document.createElement('span');
+    msg.textContent = lastLoadError || 'El catálogo no está disponible en este momento. ';
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'home-button ms-2';
+    retryBtn.textContent = 'Reintentar';
+    retryBtn.addEventListener('click', () => {
+      catalogState = 'loading';
+      renderProducts();
+      window.reloadCatalogProducts?.({ force: true });
+      void loadCatalog({ force: true });
+    });
+    status.append(msg, retryBtn);
+  } else if (displayed.length) {
+    status.textContent = 'No se pudieron mostrar las fichas del catálogo.';
+  } else {
+    status.textContent = 'No hay productos que coincidan con esta selección.';
+  }
 }
 
-async function loadCatalog() {
+async function loadCatalog({ force = false } = {}) {
   try {
-    const provided = window.tcnocenterCatalog;
-    let base = document.baseURI;
-    await window.catalogProductsReady;
-    const sharedProducts = window.catalogProducts;
-    let data = sharedProducts ?? await provided;
-    if (sharedProducts == null && provided == null) {
-      const response = await fetch(catalog.dataset.catalogUrl);
-      if (!response.ok) throw new Error(`Catálogo HTTP ${response.status}`);
-      base = response.url || new URL(catalog.dataset.catalogUrl, document.baseURI).href;
-      data = await response.json();
+    lastLoadError = '';
+    const base = document.baseURI;
+
+    await cargarMaestros({ force }).catch(() => OPCIONES);
+    syncHomeBrands();
+
+    let sharedProducts = null;
+    if (window.catalogProductsReady) {
+      await window.catalogProductsReady;
+      sharedProducts = window.catalogProducts;
     }
+
+    const data = sharedProducts ?? await cargarProductos({ force });
     const records = Array.isArray(data) ? data : data?.products;
     if (!Array.isArray(records)) throw new TypeError('El catálogo debe contener una lista de productos.');
+
     if (sharedProducts != null && typeof window.createProductCard === 'function') {
       const response = await fetch(new URL('../components/product-card.html', document.baseURI));
       if (!response.ok) throw new Error(`Plantilla HTTP ${response.status}`);
@@ -147,10 +229,15 @@ async function loadCatalog() {
         return card;
       };
     } else {
-      await import('../components/product-card.js');
+      await import('./product-card.js');
     }
-    products = records.filter((record) => record && (createCatalogCard
-      || (typeof record.name === 'string' && record.name.trim() && Number.isFinite(record.price) && record.price >= 0)))
+
+    products = records
+      .filter((record) => record && (createCatalogCard
+        || (typeof (record.name ?? record.nombre) === 'string'
+          && (record.name ?? record.nombre).trim()
+          && Number.isFinite(Number(record.price ?? record.precio))
+          && Number(record.price ?? record.precio) >= 0)))
       .map((record) => normalizeProduct({
         ...record,
         name: record.name ?? record.nombre,
@@ -158,13 +245,15 @@ async function loadCatalog() {
         sold: record.sold == null || record.sold === '' ? undefined : Number(record.sold),
         catalogRecord: record,
       }, base));
+
     catalogState = 'ready';
     renderSpotlight(products.find((product) => product.spotlight === true));
     renderProducts();
   } catch (error) {
     products = [];
     catalogState = 'error';
-    console.warn('No se pudo cargar el catálogo de TCNOCENTER.', error);
+    lastLoadError = error?.message ? `${error.message} ` : 'El catálogo no está disponible en este momento. ';
+    console.warn('No se pudo cargar el catálogo de TCNOCENTER desde la API.', error);
     renderProducts();
   }
 }
@@ -351,7 +440,7 @@ function renderSpotlight(product) {
 
 const slides = [
   ['Innovación en movimiento', 'Tecnología que ', 'Diseño, potencia y experiencias que elevan tu día a día.', 'Explorar colección', 'catalogo.html', 'se siente.'],
-  ['Nuevas ofertas', 'Grandes marcas', 'Descubre promociones en tecnología premium.', 'Ver ofertas', 'catalogo.html'],
+  ['Nuevas ofertas', 'Grandes marcas', 'Descubre promociones en tecnología premium.', 'Ver ofertas', 'catalogo.html?ofertas=1'],
   ['Categorías', 'Encuentra tu tecnología', 'Explora celulares de gama alta, fotografía, rendimiento y precios accesibles.', 'Explorar categorías', '#categorias'],
 ];
 const hero = document.querySelector('.home-hero');
