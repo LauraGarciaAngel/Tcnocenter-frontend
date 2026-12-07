@@ -56,6 +56,54 @@ function initAdminDashboard() {
   const profileContainer = document.querySelector('.admin-profile');
   const profileBtn = document.getElementById('userProfileDropdown');
   const profileMenu = document.getElementById('userProfileMenu');
+  const adminAvatar = document.querySelector('[data-admin-avatar]');
+  const adminName = document.querySelector('[data-admin-name]');
+  const adminRole = document.querySelector('[data-admin-role]');
+  const adminMobileName = document.querySelector('[data-admin-mobile-name]');
+  const adminMobileRole = document.querySelector('[data-admin-mobile-role]');
+  const adminLogoutLink = document.querySelector('[data-admin-logout]');
+
+  const scriptEl = document.currentScript || document.querySelector('script[src*="main.js"]');
+  const authModuleUrl = new URL('./auth.js', scriptEl ? scriptEl.src : window.location.href).href;
+
+  import(authModuleUrl)
+    .then((mod) => mod.default || window.TcnoAuth)
+    .then((TcnoAuth) => {
+      if (!TcnoAuth) return;
+      const syncAdminProfile = () => {
+        const user = TcnoAuth.getCurrentUser();
+        if (!user) return;
+        const roleLabel = user.rol === 'admin' ? 'Administrador' : 'Cliente';
+        if (adminAvatar) adminAvatar.textContent = TcnoAuth.getUserInitials(user.nombreCompleto);
+        if (adminName) adminName.textContent = user.nombreCompleto;
+        if (adminRole) adminRole.textContent = roleLabel;
+        if (adminMobileName) adminMobileName.textContent = user.nombreCompleto;
+        if (adminMobileRole) adminMobileRole.textContent = roleLabel;
+      };
+
+      syncAdminProfile();
+      window.addEventListener('tcno:auth-changed', syncAdminProfile);
+
+      if (adminLogoutLink) {
+        adminLogoutLink.addEventListener('click', async (event) => {
+          event.preventDefault();
+          setProfileDropdown(false);
+          const confirmed = typeof window.TcnoConfirm === 'function'
+            ? await window.TcnoConfirm({
+                title: 'Cerrar sesión',
+                message: '¿Deseas cerrar tu sesión actual? Se limpiarán tus credenciales y volverás al estado de invitado.',
+                confirmLabel: 'Sí, cerrar sesión'
+              })
+            : window.confirm('¿Deseas cerrar tu sesión actual?');
+          if (!confirmed) return;
+
+          await TcnoAuth.logout({ redirectTo: '../index.html' });
+        });
+      }
+    })
+    .catch((error) => {
+      console.error('No se pudo inicializar el módulo de autenticación en administración:', error);
+    });
 
   /**
    * Aplica las clases `.collapsed` / `.expanded` en la Sidebar y `.is-sidebar-collapsed` en body.

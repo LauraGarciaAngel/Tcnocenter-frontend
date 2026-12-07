@@ -429,8 +429,8 @@ function bindInteractions(cartProduct) {
     };
 
     const addCurrentToCart = () => {
-        window.TcnoCart?.add(cartProduct, 1);
-        flashCartButton();
+        const added = window.TcnoCart?.add(cartProduct, 1) !== false;
+        if (added) flashCartButton();
     };
 
     cartBtn?.addEventListener('click', (event) => {
@@ -440,11 +440,34 @@ function bindInteractions(cartProduct) {
     });
 
 
-    wishlist?.addEventListener('click', () => {
-        const pressed = wishlist.getAttribute('aria-pressed') === 'true';
-        wishlist.setAttribute('aria-pressed', String(!pressed));
-        wishlist.classList.toggle('is-active', !pressed);
-    });
+    if (wishlist) {
+        const favorites = window.TcnoFavorites;
+        const updateWishlistButton = (isFavorite) => {
+            wishlist.setAttribute('aria-pressed', String(isFavorite));
+            wishlist.classList.toggle('is-active', isFavorite);
+            wishlist.setAttribute(
+                'aria-label',
+                `${isFavorite ? 'Quitar' : 'Agregar'} ${cartProduct.name} ${isFavorite ? 'de' : 'a'} favoritos`
+            );
+        };
+
+        updateWishlistButton(favorites.has(cartProduct.id));
+        wishlist.addEventListener('click', () => {
+            updateWishlistButton(favorites.toggle(cartProduct.id));
+        });
+        window.addEventListener('tcno:favorites-changed', (event) => {
+            const ids = event.detail?.ids;
+            const isFavorite = Array.isArray(ids)
+                ? ids.some((id) => String(id) === String(cartProduct.id))
+                : favorites.has(cartProduct.id);
+            updateWishlistButton(isFavorite);
+        });
+        window.addEventListener('storage', (event) => {
+            if (event.key === favorites.storageKey) {
+                updateWishlistButton(favorites.has(cartProduct.id));
+            }
+        });
+    }
 
     document.querySelectorAll('[data-tab]').forEach((tab) => {
         tab.addEventListener('click', () => {

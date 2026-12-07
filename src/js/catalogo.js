@@ -10,6 +10,28 @@ const PRODUCTS_STORAGE_KEY = 'tcno_productos';
 const FAVORITES_STORAGE_KEY = 'tcno_catalog_favorites';
 let favoriteIdsCache;
 
+const PROFILE_FILTERS = {
+  'gama-alta': {
+    label: 'Gama alta',
+    matches: (product) => Number(product.price) >= 3_000_000
+  },
+  fotografia: {
+    label: 'Fotografía',
+    matches: (product) => Number(product.camera) >= 108
+  },
+  rendimiento: {
+    label: 'Rendimiento',
+    matches: (product) =>
+      Number(product.price) >= 3_000_000 ||
+      Number(product.storage) >= 512 ||
+      /red magic|gt 20 pro/i.test(product.name)
+  },
+  accesibles: {
+    label: 'Accesibles',
+    matches: (product) => Number(product.price) <= 1_500_000
+  }
+};
+
 function getFavoriteIds() {
   if (favoriteIdsCache) return favoriteIdsCache;
 
@@ -35,7 +57,7 @@ function getFavoriteIds() {
 }
 
 function saveFavoriteIds(ids) {
-  localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...ids]));
+  window.TcnoFavorites.setIds(ids);
   const cachedIds = getFavoriteIds();
   cachedIds.clear();
   ids.forEach((id) => cachedIds.add(String(id)));
@@ -156,9 +178,7 @@ window.decorateCatalogCard = decorateCatalogCard;
 
 // Si el admin guarda cambios en otra pestaña, el catálogo se actualiza solo
 window.addEventListener('storage', (event) => {
-  if (event.key === PRODUCTS_STORAGE_KEY || event.key === FAVORITES_STORAGE_KEY) {
-    window.location.reload();
-  }
+  if (event.key === PRODUCTS_STORAGE_KEY) window.location.reload();
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -306,8 +326,18 @@ async function initializeCatalog() {
       .find((input) => input.value.toLocaleLowerCase('es') === requestedTag.toLocaleLowerCase('es'));
     if (tagOption) tagOption.checked = true;
   }
+  const requestedProfile = params.get('perfil')?.toLowerCase();
+  const profileOption = Array.from(form.querySelectorAll('input[name="profile"]'))
+    .find((input) => input.value === requestedProfile);
+  if (profileOption) profileOption.checked = true;
   const productsByCard = new Map(cards.map((card, index) => [card, catalogProducts[index]]));
   const favoriteIds = getFavoriteIds();
+
+  for (const [key, profile] of Object.entries(PROFILE_FILTERS)) {
+    const total = cards.filter((card) => profile.matches(productsByCard.get(card))).length;
+    const counter = form.querySelector(`[data-profile-count="${key}"]`);
+    if (counter) counter.textContent = `(${total})`;
+  }
 
   function updateFavoritesCount() {
     if (!favoritesCount) return;
@@ -476,10 +506,13 @@ async function initializeCatalog() {
     const maximumPrice = Number(priceRange.value);
     const query = document.querySelector('.tcno-search-input')?.value.trim().toLocaleLowerCase('es') || '';
     const favoritesOnly = favoritesFilter?.checked ?? false;
+    const selectedProfile = form.querySelector('input[name="profile"]:checked')?.value ?? '';
+    const profile = PROFILE_FILTERS[selectedProfile];
     const visibleCards = cards.filter((card) => {
       const brandMatches = selectedChipBrand === 'Todos' || card.dataset.brand === selectedChipBrand;
       const brandCheckboxMatches = brands.length === 0 || brands.includes(card.dataset.brand);
       const favoriteMatches = !favoritesOnly || favoriteIds.has(card.dataset.id);
+      const profileMatches = !profile || profile.matches(productsByCard.get(card));
       const storageMatches = storage.length === 0 || storage.includes(card.dataset.storage);
       const price = Number(card.dataset.price);
       const priceMatches = price >= minimumPrice && price <= maximumPrice;
@@ -488,7 +521,7 @@ async function initializeCatalog() {
       const offerMatches = !onlyOffers || card.dataset.onOffer === 'true';
       const ratingMatches = Number(card.dataset.rating) >= minimumRating;
       const queryMatches = !query || card.dataset.searchName.includes(query);
-      const visible = favoriteMatches && extrasMatch && brandMatches && brandCheckboxMatches && storageMatches && priceMatches && ratingMatches && queryMatches && offerMatches;
+      const visible = favoriteMatches && profileMatches && extrasMatch && brandMatches && brandCheckboxMatches && storageMatches && priceMatches && ratingMatches && queryMatches && offerMatches;
 
       return visible;
     });
@@ -504,19 +537,51 @@ async function initializeCatalog() {
     currentPage = 1;
     renderPage();
     const resultLabel = visibleCards.length === 1 ? 'producto encontrado' : 'productos encontrados';
-    count.textContent = `${visibleCards.length} ${resultLabel}${onlyOffers ? ' en oferta' : ''}`;
+    count.textContent = `${visibleCards.length} ${resultLabel}${profile ? ` en ${profile.label}` : ''}${onlyOffers ? ' en oferta' : ''}`;
     if (favoritesOnly && visibleCards.length === 0) {
       const totalFavorites = cards.filter((card) => favoriteIds.has(card.dataset.id)).length;
       emptyState.textContent = totalFavorites
         ? 'No hay favoritos que coincidan con los filtros seleccionados.'
         : 'Aún no tienes favoritos. Marca el corazón de un producto para guardarlo.';
+    } else if (profile && visibleCards.length === 0) {
+      emptyState.textContent = `No hay celulares que coincidan con la categoría ${profile.label} y los filtros seleccionados.`;
     } else {
       emptyState.textContent = 'No hay productos que coincidan con tus filtros.';
     }
     emptyState.hidden = visibleCards.length > 0;
   }
 
-  grid.addEventListener('tcno:favorite-change', () => {
+  function syncFavorites(ids) {
+    let updatedIds;
+    if (Array.isArray(ids)) {
+      updatedIds = new Set(
+        ids.filter((id) => typeof id === 'string' || (typeof id === 'number' && Number.isFinite(id)))
+          .map(String)
+      );
+    } else {
+      favoriteIdsCache = undefined;
+      updatedIds = getFavoriteIds();
+    }
+
+    favoriteIds.clear();
+    updatedIds.forEach((id) => favoriteIds.add(id));
+    favoriteIdsCache = favoriteIds;
+
+    cards.forEach((card) => {
+      const button = card.querySelector('[data-favorite]');
+      if (!button) return;
+
+      const product = productsByCard.get(card);
+      const isFavorite = favoriteIds.has(card.dataset.id);
+      button.setAttribute('aria-pressed', String(isFavorite));
+      if (product) {
+        button.setAttribute(
+          'aria-label',
+          `${isFavorite ? 'Quitar' : 'Agregar'} ${product.name} ${isFavorite ? 'de' : 'a'} favoritos`
+        );
+      }
+    });
+
     updateFavoritesCount();
     if (!favoritesFilter?.checked) return;
 
@@ -529,9 +594,19 @@ async function initializeCatalog() {
     applyFilters();
 
     if (focusedFavorite) {
-      (focusedFavorite.isConnected ? focusedFavorite : favoritesFilter)?.focus({ preventScroll: true });
+      const focusTarget = focusedFavorite.isConnected && !focusedFavorite.closest('[hidden]')
+        ? focusedFavorite
+        : favoritesFilter;
+      focusTarget?.focus({ preventScroll: true });
       window.scrollTo(scrollX, scrollY);
     }
+  }
+
+  window.addEventListener('tcno:favorites-changed', (event) => {
+    syncFavorites(event.detail?.ids);
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === FAVORITES_STORAGE_KEY) syncFavorites();
   });
 
   form.addEventListener('submit', (event) => {
@@ -832,7 +907,6 @@ function createProductCard(product, template) {
         'aria-label',
         `${isFavorite ? 'Agregar' : 'Quitar'} ${product.name} ${isFavorite ? 'a' : 'de'} favoritos`
       );
-      card.dispatchEvent(new CustomEvent('tcno:favorite-change', { bubbles: true }));
       return;
     }
 
@@ -840,8 +914,8 @@ function createProductCard(product, template) {
     if (cartBtn) {
       event.preventDefault();
       event.stopPropagation();
-      window.TcnoCart?.add(activeProduct);
-      if (cartBtn.classList.contains('is-added')) return;
+      const added = window.TcnoCart?.add(activeProduct) !== false;
+      if (!added || cartBtn.classList.contains('is-added')) return;
       const originalContent = cartBtn.innerHTML;
       cartBtn.classList.add('is-added');
       cartBtn.textContent = 'Agregado al carrito';

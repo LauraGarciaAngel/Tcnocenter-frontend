@@ -1505,4 +1505,3 @@ ALTER TABLE ONLY public.usuarios
 --
 
 \unrestrict ZpP5X3aalIgNHKju76arIKz7JE5sNP8M5bddtCspSYs3Bd18i96yeyo6c6sVzwO
-

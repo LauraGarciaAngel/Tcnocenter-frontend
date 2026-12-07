@@ -87,4 +87,3 @@ export function guardarProductos(lista) {
 export function reiniciarProductos() {
   localStorage.removeItem(KEY);
 }
-

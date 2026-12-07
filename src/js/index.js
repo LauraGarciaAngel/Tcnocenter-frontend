@@ -31,13 +31,13 @@ function persist(key, value) {
 }
 
 const cartKey = 'tcnocenter:inicio:cart';
-const favoritesKey = 'tcnocenter:inicio:favorites';
+const favoritesKey = window.TcnoFavorites?.storageKey ?? 'tcno_catalog_favorites';
 const savedCart = saved(cartKey, []);
-const savedFavorites = saved(favoritesKey, []);
+const savedFavorites = window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
 const cart = new Map(Array.isArray(savedCart)
   ? savedCart.filter((entry) => Array.isArray(entry) && entry[1]?.quantity > 0)
   : []);
-const favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
+const favorites = new Set(savedFavorites);
 
 function assetUrl(value, base) {
   if (typeof value !== 'string' || !value.trim()) return '';
@@ -216,9 +216,49 @@ grid.addEventListener('favorite-change', ({ detail }) => {
   const key = productKey(detail.product);
   if (detail.favorite) favorites.add(key);
   else favorites.delete(key);
-  persist(favoritesKey, [...favorites]);
+  if (window.TcnoFavorites) window.TcnoFavorites.setIds(favorites);
+  else persist(favoritesKey, [...favorites]);
   announcement.textContent = detail.favorite
     ? `${detail.product.name} añadido a favoritos.` : `${detail.product.name} eliminado de favoritos.`;
+});
+
+function syncFavorites(ids) {
+  const updatedFavorites = Array.isArray(ids)
+    ? ids
+    : window.TcnoFavorites?.getIds() ?? saved(favoritesKey, []);
+  favorites.clear();
+  Array.from(updatedFavorites)
+    .filter((id) => typeof id === 'string' || (typeof id === 'number' && Number.isFinite(id)))
+    .forEach((id) => favorites.add(String(id)));
+
+  grid.querySelectorAll('product-card').forEach((card) => {
+    if (!card.product) return;
+    card.product = {
+      ...card.product,
+      favorite: favorites.has(productKey(card.product)),
+    };
+  });
+  grid.querySelectorAll('[data-product]').forEach((card) => {
+    const button = card.querySelector('[data-favorite]');
+    if (!button) return;
+
+    const isFavorite = favorites.has(String(card.dataset.id));
+    const name = card.querySelector('[data-product-name]')?.textContent.trim() || 'este producto';
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.setAttribute(
+      'aria-label',
+      `${isFavorite ? 'Quitar' : 'Agregar'} ${name} ${isFavorite ? 'de' : 'a'} favoritos`
+    );
+  });
+}
+
+window.addEventListener('tcno:favorites-changed', (event) => {
+  syncFavorites(event.detail?.ids);
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== favoritesKey) return;
+  syncFavorites();
 });
 
 const cartDialog = document.querySelector('[data-cart-dialog]');
