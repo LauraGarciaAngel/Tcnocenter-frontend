@@ -452,19 +452,8 @@ export async function logout(options = {}) {
   } = options;
 
   const token = getToken();
-  if (token) {
-    try {
-      await fetch(`${getApiBaseUrl()}/api/v1/auth/logout`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      });
-    } catch {
-      // El logout del lado cliente debe completarse incluso si el backend no responde o el token expiró.
-    }
-  }
 
+  // Jhoiner - Inicio: cierre de sesión inmediato sin esperar al servidor
   clearSessionStorage();
   resetCartToGuestState();
   dispatchAuthChanged({ user: null, reason: 'logout' });
@@ -478,8 +467,25 @@ export async function logout(options = {}) {
   }
 
   if (redirectTo && typeof window !== 'undefined') {
-    window.location.href = redirectTo;
+    window.location.replace(redirectTo);
   }
+
+  if (token) {
+    try {
+      void fetch(`${getApiBaseUrl()}/api/v1/auth/logout`, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }).catch(() => {
+        // El logout local ya finalizó; el backend puede fallar o tardar.
+      });
+    } catch {
+      // El logout del lado cliente debe completarse incluso si el backend no responde o el token expiró.
+    }
+  }
+  // Jhoiner - Fin: cierre de sesión inmediato sin esperar al servidor
 }
 
 /**

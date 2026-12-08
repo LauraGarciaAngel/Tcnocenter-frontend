@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+</head>
+<body>
 <!-- ==========================================================================
      Componente Reutilizable — Admin Dashboard Layout (Navbar + Sidebar)
      Uso dinámico: <div data-component="admin-layout"></div> antes de <main class="admin-main">
@@ -27,7 +33,7 @@
   <div class="admin-navbar__right">
     <div class="admin-profile dropdown">
       <button id="userProfileDropdown" class="admin-profile__btn" type="button" data-admin-dropdown-toggle
-        aria-haspopup="true" aria-expanded="false">
+        aria-haspopup="true" aria-expanded="false" aria-controls="userProfileMenu">
         <span class="admin-profile__avatar" data-admin-avatar aria-hidden="true">AD</span>
         <span class="admin-profile__meta">
           <span class="admin-profile__name" data-admin-name>Admin Tcnocenter</span>
@@ -175,3 +181,5 @@
 
 <!-- Overlay / Backdrop semitransparente para expansión sobrepuesta en móvil (< 992px) -->
 <div id="sidebarBackdrop" class="admin-backdrop" tabindex="-1" aria-hidden="true"></div>
+</body>
+</html>

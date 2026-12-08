@@ -18,6 +18,10 @@ async function loadAdminLayoutComponent() {
   const scriptEl = document.currentScript || document.querySelector('script[src*="main.js"]');
   const baseRef = scriptEl ? scriptEl.src : window.location.href;
   const componentUrl = new URL('../components/admin-layout.html', baseRef);
+  const componentVersion = new URL(baseRef).searchParams.get('v');
+  if (componentVersion) {
+    componentUrl.searchParams.set('v', componentVersion);
+  }
 
   await Promise.all(
     placeholders.map(async (placeholder) => {
@@ -26,7 +30,20 @@ async function loadAdminLayoutComponent() {
       if (!response.ok) {
         throw new Error(`No se pudo cargar ${componentUrl}: ${response.status}`);
       }
-      placeholder.outerHTML = await response.text();
+      const componentDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+      for (const node of [...componentDocument.body.childNodes]) {
+        if (node.nodeType !== Node.COMMENT_NODE || !node.textContent.includes('Code injected by live-server')) {
+          continue;
+        }
+
+        let nextNode = node.nextSibling;
+        while (nextNode && nextNode.nodeType === Node.TEXT_NODE && !nextNode.textContent.trim()) {
+          nextNode = nextNode.nextSibling;
+        }
+        if (nextNode?.nodeName === 'SCRIPT') nextNode.remove();
+        node.remove();
+      }
+      placeholder.outerHTML = componentDocument.body.innerHTML;
     })
   );
 }
@@ -72,7 +89,14 @@ function initAdminDashboard() {
       if (!TcnoAuth) return;
       const syncAdminProfile = () => {
         const user = TcnoAuth.getCurrentUser();
-        if (!user) return;
+        if (!user) {
+          if (adminAvatar) adminAvatar.textContent = 'IN';
+          if (adminName) adminName.textContent = 'Invitado';
+          if (adminRole) adminRole.textContent = 'Cuenta';
+          if (adminMobileName) adminMobileName.textContent = 'Invitado';
+          if (adminMobileRole) adminMobileRole.textContent = 'Cuenta';
+          return;
+        }
         const roleLabel = user.rol === 'admin' ? 'Administrador' : 'Cliente';
         if (adminAvatar) adminAvatar.textContent = TcnoAuth.getUserInitials(user.nombreCompleto);
         if (adminName) adminName.textContent = user.nombreCompleto;
