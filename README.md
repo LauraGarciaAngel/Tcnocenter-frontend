@@ -53,6 +53,6 @@ Integrantes organizados alfabéticamente por nombre:
 
 - Ana Cristina Lizarazo Páez
 - Camilo Andres Ospina
-- Jhoiner Andretty
+- Jhoiner Andretty Silva Montañ0
 - Juan Andres Bohórquez Acevedo
 - Laura García Ángel
