@@ -18,7 +18,7 @@
   <script src="../js/navbar-footer.js?v=20261207-01" defer></script>
   <script src="../js/footer.js" defer></script>
   <script src="../js/cart.js?v=20261204-07" defer></script>
-  <script src="../js/contacto.js" defer></script>
+  <script type="module" src="../js/contacto.js?v=20261209-01"></script>
 </head>
 <body class="contact-page">
   <div data-component="navbar"></div>
@@ -55,7 +55,7 @@
           <p class="contact-kicker">Formulario de contacto</p>
           <h2 id="contact-form-title">Envíanos un <span>mensaje</span></h2>
           <p>Completa el formulario y nuestro equipo te responderá en el menor tiempo posible.</p>
-          <form class="form-card contact-form" action="https://formspree.io/f/xppppkar" method="post">
+          <form class="form-card contact-form">
             <label class="contact-field">
               <i data-lucide="user" aria-hidden="true"></i>
               <span class="visually-hidden">Nombre completo</span>
@@ -64,7 +64,7 @@
             <label class="contact-field">
               <i data-lucide="mail" aria-hidden="true"></i>
               <span class="visually-hidden">Correo electrónico</span>
-              <input type="email" name="email" autocomplete="email" placeholder="Correo electrónico *" required>
+              <input type="email" name="correo" autocomplete="email" placeholder="Correo electrónico *" required>
             </label>
             <label class="contact-field">
               <i data-lucide="phone" aria-hidden="true"></i>
@@ -74,7 +74,7 @@
             <label class="contact-field">
               <i data-lucide="tag" aria-hidden="true"></i>
               <span class="visually-hidden">Motivo de contacto</span>
-              <select name="_subject" required>
+              <select name="motivo" required>
                 <option value="" selected disabled hidden>Motivo de contacto *</option>
                 <option>Asesoría de compra</option>
                 <option>Consulta sobre un pedido</option>
