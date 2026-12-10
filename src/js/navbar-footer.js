@@ -16,6 +16,18 @@ const favoritesProductsUrlObj = new URL('../js/Administrador/productos.js?v=2026
 const favoritesProductsModuleUrl = favoritesProductsUrlObj.href;
 const fallbackProductImageUrl = new URL('../assets/images/movil.png', document.currentScript.src).href;
 const authModulePromise = import(authModuleUrl).then((mod) => mod.default || window.TcnoAuth);
+const pendingAccountToastMessages = [];
+
+window.addEventListener('tcno:account-toast', (event) => {
+  const message = event.detail?.message;
+  if (typeof message !== 'string' || !message.trim()) return;
+
+  if (typeof window.TcnoAccountToast === 'function') {
+    window.TcnoAccountToast(message);
+  } else {
+    pendingAccountToastMessages.push(message);
+  }
+});
 
 if (!window.TcnoFavorites) {
   window.TcnoFavorites = (() => {
@@ -559,6 +571,9 @@ async function initializeAccountRegistration() {
       }, 180);
     }, 3000);
   };
+
+  window.TcnoAccountToast = showAccountToast;
+  pendingAccountToastMessages.splice(0).forEach((message) => showAccountToast(message));
 
   const syncNavbarAuthState = () => {
     const authenticated = TcnoAuth.isAuthenticated();
