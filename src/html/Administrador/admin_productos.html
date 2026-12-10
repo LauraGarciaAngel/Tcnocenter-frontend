@@ -143,6 +143,8 @@
           </button>
         </div>
 
+        <div class="alert alert-danger tca-alert" id="productsAlert" role="alert" hidden></div>
+
         <div class="tca-table-wrap">
           <table class="tca-table">
             <thead>
@@ -196,39 +198,43 @@
     </div>
 
     <form class="tca-drawer__body" id="form" novalidate>
+      <div class="alert alert-danger tca-alert" id="drawerAlert" role="alert" hidden></div>
 
-      <!-- Imagen -->
+      <!-- Imagen: el backend guarda la URL/ruta; los archivos locales se agregan al proyecto aparte. -->
       <div class="tca-field">
-        <span class="form-label tca-label">Imagen del producto</span>
-        <label class="tca-upload" id="upload" for="fImg">
+        <span class="form-label tca-label">Vista previa de imagen</span>
+        <div class="tca-upload" id="upload">
           <img id="preview" alt="Vista previa del producto" hidden>
           <span class="tca-upload__empty" id="uploadEmpty">
-            <i class="bi bi-cloud-arrow-up"></i>
-            <strong>Arrastra una imagen o <u>explora</u></strong>
-            <small>PNG o JPG, máximo 2 MB</small>
+            <i class="bi bi-image"></i>
+            <strong>La vista previa aparecerá aquí</strong>
+            <small>Usa una URL o la ruta de una imagen que ya esté en assets.</small>
           </span>
-        </label>
-        <input type="file" id="fImg" accept="image/*" hidden>
+        </div>
       </div>
-
       <div class="tca-field">
         <label class="form-label tca-label" for="pImage">Ruta de la imagen</label>
         <input class="form-control tca-input" id="pImage" type="text"
           placeholder="../assets/images/celulares/17-marca-modelo.jpg">
-        <div class="form-text" id="imageTxt">Se completa sola al subir una imagen. Si ya tienes el archivo en
-          assets/images/celulares, también puedes escribir su ruta.</div>
+        <div class="form-text">Se guarda en la API como URL o ruta relativa. Para una imagen nueva, primero agrégala a
+          <code>src/assets/images/celulares</code>.</div>
       </div>
 
       <!-- Datos generales -->
       <div class="tca-field">
         <label class="form-label tca-label" for="pName">Nombre del producto</label>
-        <input class="form-control tca-input" id="pName" type="text" placeholder="Ej. Galaxy S24 Ultra" required>
+        <input class="form-control tca-input" id="pName" type="text" maxlength="255" placeholder="Ej. Galaxy S24 Ultra" required>
       </div>
 
-      <div class="tca-field">
-        <label class="form-label tca-label" for="pSku">Modelo o referencia</label>
-        <input class="form-control tca-input" id="pSku" type="text" placeholder="Opcional. Ej. SM-S928B">
-        <div class="form-text">Se muestra bajo el nombre en la tabla y sirve para buscar el producto.</div>
+      <div class="tca-field__row">
+        <div class="tca-field">
+          <label class="form-label tca-label" for="pModel">Modelo</label>
+          <input class="form-control tca-input" id="pModel" type="text" maxlength="160" placeholder="Ej. Galaxy S24 Ultra" required>
+        </div>
+        <div class="tca-field">
+          <label class="form-label tca-label" for="pSku">SKU del producto</label>
+          <input class="form-control tca-input" id="pSku" type="text" maxlength="100" placeholder="Opcional">
+        </div>
       </div>
 
       <div class="tca-field__row">
@@ -239,9 +245,9 @@
           </select>
         </div>
         <div class="tca-field">
-          <label class="form-label tca-label" for="pStorage">Almacenamiento</label>
-          <select class="form-control tca-input" id="pStorage" required>
-            <option value="">Selecciona</option>
+          <label class="form-label tca-label" for="pCategory">Categoría</label>
+          <select class="form-control tca-input" id="pCategory" required>
+            <option value="">Selecciona una categoría</option>
           </select>
         </div>
       </div>
@@ -255,8 +261,18 @@
         <div class="tca-field">
           <label class="form-label tca-label" for="pCamera">Cámara principal (MP)</label>
           <input class="form-control tca-input" id="pCamera" name="camaraPrincipal"
-                 type="number" min="0.1" step="0.1" placeholder="Ej. 50" required>
+                 type="number" min="0.1" step="0.1" placeholder="Ej. 50">
         </div>
+      </div>
+
+      <div class="tca-field">
+        <label class="form-label tca-label" for="pOs">Sistema operativo</label>
+        <input class="form-control tca-input" id="pOs" type="text" maxlength="80" placeholder="Ej. Android 15">
+      </div>
+
+      <div class="tca-field">
+        <label class="form-label tca-label" for="pDescription">Descripción</label>
+        <textarea class="form-control tca-input" id="pDescription" rows="3" placeholder="Descripción del producto"></textarea>
       </div>
 
       <div class="tca-field__row">
@@ -266,54 +282,17 @@
             <option value="">Sin etiqueta</option>
           </select>
         </div>
-        <div class="tca-field">
-          <label class="form-label tca-label" for="pStock">Stock disponible</label>
-          <input class="form-control tca-input" id="pStock" type="number" min="0" placeholder="0" required>
-        </div>
       </div>
 
-      <!-- Precios: se escriben como dinero (3.500.000) y el JS pone los puntos solos -->
-      <div class="tca-field__row">
-        <div class="tca-field">
-          <label class="form-label tca-label" for="pPrice">Precio de venta</label>
-          <div class="tca-input-group">
-            <span>$</span>
-            <input class="form-control tca-input tca-input--money" id="pPrice" type="text" inputmode="numeric"
-              autocomplete="off" placeholder="0" required aria-describedby="priceTxt">
-          </div>
-          <div class="form-text" id="priceTxt">Escribe solo números, los puntos se ponen solos.</div>
-        </div>
-        <div class="tca-field">
-          <label class="form-label tca-label" for="pOld">Precio anterior</label>
-          <div class="tca-input-group">
-            <span>$</span>
-            <input class="form-control tca-input tca-input--money" id="pOld" type="text" inputmode="numeric"
-              autocomplete="off" placeholder="Opcional" aria-describedby="discountTxt">
-          </div>
-          <div class="form-text" id="discountTxt">El descuento se calcula solo.</div>
-        </div>
-      </div>
-
-      <!-- Valoración (campos del JSON: rating y reviews) -->
-      <div class="tca-field__row">
-        <div class="tca-field">
-          <label class="form-label tca-label" for="pRating">Calificación</label>
-          <input class="form-control tca-input" id="pRating" type="number" min="0" max="5" step="0.1"
-            placeholder="0.0">
-          <div class="form-text">De 0 a 5.</div>
-        </div>
-        <div class="tca-field">
-          <label class="form-label tca-label" for="pReviews">Reseñas</label>
-          <input class="form-control tca-input" id="pReviews" type="number" min="0" step="1" placeholder="0">
-          <div class="form-text">Cantidad de opiniones.</div>
-        </div>
-      </div>
-
-      <!-- Colores (bolitas de la tarjeta del catálogo) -->
       <div class="tca-field">
-        <span class="form-label tca-label" id="colorsLabel">Colores disponibles</span>
-        <div class="tca-colors" id="pColors" role="group" aria-labelledby="colorsLabel"></div>
-        <div class="form-text">Se muestran como bolitas en la tarjeta del catálogo. Si no eliges ninguno, se usan los de la marca.</div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="form-label tca-label mb-0">Variantes</span>
+          <button class="tca-btn tca-btn--ghost tca-btn--sm" type="button" id="btnAddVariant">
+            <i class="bi bi-plus-lg"></i> Agregar variante
+          </button>
+        </div>
+        <div id="variantsEditor" aria-live="polite"></div>
+        <div class="form-text">Cada variante relaciona color, almacenamiento, RAM, precio y existencias.</div>
       </div>
 
       <!-- Estado -->
