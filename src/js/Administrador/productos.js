@@ -379,10 +379,59 @@ export async function crearResenaProducto(idProducto, { puntuacion, comentario =
 }
 
 /**
- * Mantenido por compatibilidad con vistas administrativas aún no migradas a `/api/v1/admin/productos`.
+ * Lee el catálogo administrativo, incluyendo productos inactivos y todas sus variantes.
+ * @param {{ size?: number }} [options]
+ * @returns {Promise<Array<object>>}
  */
-export function guardarProductos() {
-  console.warn('[productos] La tienda ahora lee directamente de la API REST; localStorage(tcno_productos) está deshabilitado.');
+export async function cargarProductosAdmin({ size = 100 } = {}) {
+  const first = await requestApi(`/api/v1/admin/productos?page=0&size=${size}&sort=id,asc`, { auth: true });
+  const items = Array.isArray(first?.content) ? [...first.content] : [];
+  const totalPages = Number(first?.totalPages || 1);
+
+  for (let page = 1; page < totalPages; page += 1) {
+    const response = await requestApi(`/api/v1/admin/productos?page=${page}&size=${size}&sort=id,asc`, { auth: true });
+    if (Array.isArray(response?.content)) items.push(...response.content);
+  }
+  return items;
+}
+
+/** Obtiene el DTO completo para editar un producto. */
+export function obtenerProductoAdmin(id) {
+  return requestApi(`/api/v1/admin/productos/${encodeURIComponent(id)}`, { auth: true });
+}
+
+/** Crea o actualiza el producto y sus variantes. */
+export async function guardarProductoAdmin(id, payload) {
+  const result = await requestApi(id == null
+    ? '/api/v1/admin/productos'
+    : `/api/v1/admin/productos/${encodeURIComponent(id)}`, {
+    method: id == null ? 'POST' : 'PUT',
+    auth: true,
+    body: payload
+  });
+  reiniciarProductos();
+  return result;
+}
+
+/** Cambia el estado de publicación del producto. */
+export async function cambiarEstadoProductoAdmin(id, estado) {
+  const result = await requestApi(`/api/v1/admin/productos/${encodeURIComponent(id)}/estado`, {
+    method: 'PATCH',
+    auth: true,
+    body: { estado: Boolean(estado) }
+  });
+  reiniciarProductos();
+  return result;
+}
+
+/** Elimina el producto; el servidor puede desactivarlo cuando exista historial. */
+export async function eliminarProductoAdmin(id) {
+  const result = await requestApi(`/api/v1/admin/productos/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    auth: true
+  });
+  reiniciarProductos();
+  return result;
 }
 
 export function reiniciarProductos() {
