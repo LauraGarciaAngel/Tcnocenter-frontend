@@ -5,6 +5,268 @@ const MAX_CART_ITEMS = 2;
 let cartItems = [];
 let cartInitialized = false;
 let limitTimer = 0;
+let cartRevision = 0;
+let backendSyncQueue = Promise.resolve();
+const cartScript = document.currentScript || document.querySelector('script[src*="/cart.js"]');
+const CART_AUTH_MODULE_URL = new URL('./auth.js', cartScript?.src || window.location.href).href;
+let cartAuthModulePromise;
+
+function getAuthModule() {
+  if (!cartAuthModulePromise) {
+    cartAuthModulePromise = import(CART_AUTH_MODULE_URL).then((module) => module.default || window.TcnoAuth);
+  }
+  return cartAuthModulePromise;
+}
+
+function getGuestCartToken() {
+  try {
+    return String(localStorage.getItem('tcno_cart_token') || '').trim();
+  } catch (error) {
+    console.error('No se pudo leer el token del carrito invitado:', error);
+    return '';
+  }
+}
+
+function setGuestCartToken(token) {
+  try {
+    localStorage.setItem('tcno_cart_token', token);
+  } catch (error) {
+    console.error('No se pudo guardar el token del carrito invitado:', error);
+    throw error;
+  }
+}
+
+function removeGuestCartToken() {
+  try {
+    localStorage.removeItem('tcno_cart_token');
+  } catch (error) {
+    console.error('No se pudo eliminar el token del carrito invitado:', error);
+  }
+}
+
+function reportCartSyncError(error) {
+  console.error('No se pudo sincronizar el carrito con el servidor:', error);
+  const message = error?.message || 'No se pudo sincronizar el carrito con el servidor.';
+  showLimitWarning(message);
+  window.dispatchEvent(new CustomEvent('tcno:cart-sync-error', { detail: { error } }));
+}
+
+function queueBackendSync(task) {
+  const nextTask = backendSyncQueue.then(task);
+  backendSyncQueue = nextTask.catch(() => {});
+  return nextTask;
+}
+
+async function createGuestBackendCart(auth) {
+  const response = await auth.apiRequest('/api/v1/carritos', { method: 'POST' });
+  if (!response?.tokenInvitado) {
+    throw new Error('El servidor no devolvió el token del carrito invitado.');
+  }
+  setGuestCartToken(response.tokenInvitado);
+  return response;
+}
+
+async function mergeGuestBackendCart(auth, guestToken) {
+  const result = await auth.apiRequest('/api/v1/carritos/fusionar', {
+    method: 'POST',
+    auth: true,
+    headers: { 'X-Carrito-Token': guestToken }
+  });
+  if (!result?.carrito) {
+    throw new Error('El servidor no devolvió el resultado de la fusión del carrito.');
+  }
+
+  removeGuestCartToken();
+  if (result.carritoInvitadoDescartado) {
+    window.dispatchEvent(new CustomEvent('tcno:account-toast', {
+      detail: {
+        message: 'Conservamos los productos de tu cuenta y descartamos el carrito de invitado porque se superaba el límite.'
+      }
+    }));
+  }
+  return result.carrito;
+}
+
+async function recreateGuestCartForMerge(auth) {
+  const guestCart = await createGuestBackendCart(auth);
+  const guestToken = guestCart.tokenInvitado;
+  for (const { product, quantity } of cartItems) {
+    const variantId = await auth.resolveVariantId(product, quantity);
+    product.varianteId = variantId;
+    await auth.apiRequest('/api/v1/carritos/actual/items', {
+      method: 'POST',
+      headers: { 'X-Carrito-Token': guestToken },
+      body: { productoVarianteId: variantId, cantidad: quantity }
+    });
+  }
+  return mergeGuestBackendCart(auth, guestToken);
+}
+
+async function getBackendCart(auth, createGuest = false) {
+  if (auth.isAuthenticated()) {
+    const guestToken = getGuestCartToken();
+    if (guestToken) {
+      try {
+        return await mergeGuestBackendCart(auth, guestToken);
+      } catch (error) {
+        if (error.status !== 404) throw error;
+        removeGuestCartToken();
+        if (createGuest) return recreateGuestCartForMerge(auth);
+      }
+    }
+    return auth.apiRequest('/api/v1/carritos/actual', { auth: true });
+  }
+
+  let guestToken = getGuestCartToken();
+  if (!guestToken) {
+    return createGuest ? createGuestBackendCart(auth) : null;
+  }
+
+  try {
+    return await auth.apiRequest('/api/v1/carritos/actual', {
+      headers: { 'X-Carrito-Token': guestToken }
+    });
+  } catch (error) {
+    if (error.status !== 404) throw error;
+    guestToken = '';
+  }
+
+  if (!guestToken && createGuest) return createGuestBackendCart(auth);
+  return null;
+}
+
+function findCachedProduct(cartItem) {
+  const variantId = String(cartItem.productoVarianteId);
+  return cartItems.find(({ product }) =>
+    String(product.varianteId || product.productoVarianteId || '') === variantId ||
+    (cartItem.skuVariante && String(product.sku || '') === cartItem.skuVariante)
+  )?.product;
+}
+
+function applyBackendCart(response, expectedRevision = cartRevision) {
+  if (expectedRevision !== cartRevision || !Array.isArray(response?.items)) return;
+
+  cartItems = response.items.map((item) => {
+    const cachedProduct = findCachedProduct(item);
+    const variantId = Number(item.productoVarianteId);
+    const product = {
+      ...(cachedProduct || {}),
+      id: cachedProduct?.id ?? variantId,
+      varianteId: variantId,
+      sku: item.skuVariante || cachedProduct?.sku || '',
+      name: item.nombreProducto || cachedProduct?.name || 'Producto',
+      selectedColor: item.color || cachedProduct?.selectedColor || '',
+      storage: item.almacenamiento ?? cachedProduct?.storage ?? 0,
+      ram: item.ram ?? cachedProduct?.ram ?? 0,
+      price: Number(item.precioUnitario ?? cachedProduct?.price ?? 0),
+      stock: Number(item.stockDisponible ?? cachedProduct?.stock ?? 0)
+    };
+    return { product, quantity: Number(item.cantidad), backendItemId: item.id };
+  });
+
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+  } catch (error) {
+    console.error('No se pudo guardar el carrito sincronizado:', error);
+  }
+  renderCart();
+  window.dispatchEvent(new CustomEvent('tcno:cart-updated', { detail: getCartSummary() }));
+}
+
+async function reconcileCartWithBackend() {
+  const auth = await getAuthModule();
+  if (!auth?.apiRequest || !auth?.resolveVariantId) {
+    throw new Error('No se pudo inicializar la conexión con el servidor.');
+  }
+
+  const revision = cartRevision;
+  const desiredItems = cartItems.map((item) => ({
+    ...item,
+    product: item.product
+  }));
+  const currentCart = await getBackendCart(auth, desiredItems.length > 0);
+  if (!currentCart) return;
+
+  if (desiredItems.length === 0) {
+    if (currentCart.items?.length) {
+      await auth.apiRequest('/api/v1/carritos/actual', {
+        method: 'DELETE',
+        auth: auth.isAuthenticated(),
+        headers: auth.isAuthenticated() ? {} : { 'X-Carrito-Token': getGuestCartToken() }
+      });
+    }
+    return;
+  }
+
+  const desired = [];
+  for (const { product, quantity } of desiredItems) {
+    const variantId = await auth.resolveVariantId(product, quantity);
+    product.varianteId = variantId;
+    desired.push({ product, quantity, variantId });
+  }
+
+  const remoteItems = Array.isArray(currentCart.items) ? [...currentCart.items] : [];
+  const desiredIds = new Set(desired.map((item) => String(item.variantId)));
+  let latestCart = currentCart;
+  const requestOptions = {
+    auth: auth.isAuthenticated(),
+    headers: auth.isAuthenticated() ? {} : { 'X-Carrito-Token': getGuestCartToken() }
+  };
+
+  for (const item of remoteItems) {
+    if (!desiredIds.has(String(item.productoVarianteId))) {
+      latestCart = await auth.apiRequest(`/api/v1/carritos/actual/items/${item.id}`, {
+        ...requestOptions,
+        method: 'DELETE'
+      });
+    }
+  }
+
+  for (const item of desired) {
+    const existing = remoteItems.find((remote) =>
+      String(remote.productoVarianteId) === String(item.variantId)
+    );
+    if (existing) {
+      if (Number(existing.cantidad) !== Number(item.quantity)) {
+        latestCart = await auth.apiRequest(`/api/v1/carritos/actual/items/${existing.id}`, {
+          ...requestOptions,
+          method: 'PUT',
+          body: { cantidad: item.quantity }
+        });
+      }
+    } else {
+      latestCart = await auth.apiRequest('/api/v1/carritos/actual/items', {
+        ...requestOptions,
+        method: 'POST',
+        body: { productoVarianteId: item.variantId, cantidad: item.quantity }
+      });
+    }
+  }
+
+  if (latestCart === currentCart) {
+    latestCart = await auth.apiRequest('/api/v1/carritos/actual', requestOptions);
+  }
+  applyBackendCart(latestCart, revision);
+}
+
+async function loadBackendCart() {
+  const auth = await getAuthModule();
+  if (!auth?.apiRequest) {
+    throw new Error('No se pudo inicializar la conexión con el servidor.');
+  }
+
+  const revision = cartRevision;
+  const hasLocalItems = cartItems.length > 0;
+  const response = await getBackendCart(auth, hasLocalItems);
+  if (!response) return;
+
+  if (revision !== cartRevision) return;
+  if (hasLocalItems && (!Array.isArray(response.items) || response.items.length === 0)) {
+    await reconcileCartWithBackend();
+    return;
+  }
+  applyBackendCart(response, revision);
+}
 
 function showLimitWarning(message = `Solo puedes llevar máximo ${MAX_CART_ITEMS} unidades por pedido.`) {
   const alertBox = document.querySelector('[data-cart-limit-alert]');
@@ -41,9 +303,11 @@ function readCart() {
 cartItems = readCart();
 
 function saveCart() {
+  cartRevision += 1;
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
   renderCart();
   window.dispatchEvent(new CustomEvent('tcno:cart-updated', { detail: getCartSummary() }));
+  void queueBackendSync(reconcileCartWithBackend).catch(reportCartSyncError);
 }
 
 function getCartSummary() {
@@ -125,6 +389,7 @@ function clearCart() {
 }
 
 function resetToGuest() {
+  cartRevision += 1;
   cartItems = [];
   try {
     localStorage.removeItem(CART_STORAGE_KEY);
@@ -364,8 +629,12 @@ function initializeCart() {
   window.addEventListener('tcno:auth-changed', (event) => {
     if (event.detail?.reason === 'logout') {
       resetToGuest();
+    } else if (event.detail?.reason === 'login') {
+      void queueBackendSync(loadBackendCart).catch(reportCartSyncError);
     }
   });
+
+  void queueBackendSync(loadBackendCart).catch(reportCartSyncError);
 }
 
 window.TcnoCart = {
@@ -379,6 +648,7 @@ window.TcnoCart = {
   showLimitWarning,
   open: openCart,
   close: closeCart,
+  sync: () => queueBackendSync(reconcileCartWithBackend),
   getSummary: getCartSummary
 };
 
