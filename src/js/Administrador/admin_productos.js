@@ -175,7 +175,7 @@ function aProductoAdmin(raw) {
     active: raw.estado !== false,
     image: raw.imagenPrincipal || '',
     storage: almacenamientos.map(formatStorage).join(', '),
-    colors,
+    colors: colores,
     raw
   };
 }

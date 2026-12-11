@@ -262,7 +262,7 @@ export function validateProfilePayload(data) {
  * @param {{ method?: string, body?: unknown, auth?: boolean, headers?: Record<string, string> }} [options]
  * @returns {Promise<any>}
  */
-async function apiRequest(path, options = {}) {
+export async function apiRequest(path, options = {}) {
   const { method = 'GET', body, auth = false, headers = {} } = options;
   const requestHeaders = {
     Accept: 'application/json',
@@ -320,6 +320,60 @@ async function apiRequest(path, options = {}) {
   }
 
   return payload;
+}
+
+/**
+ * Resuelve la variante de catálogo correspondiente a un producto guardado en el carrito.
+ * @param {Record<string, unknown>} product
+ * @param {number} quantity
+ * @returns {Promise<number>}
+ */
+export async function resolveVariantId(product, quantity) {
+  const knownVariantId = product.varianteId || product.productoVarianteId;
+  if (knownVariantId) return Number(knownVariantId);
+
+  let detail = null;
+  if (product.id != null) {
+    try {
+      detail = await apiRequest(`/api/v1/productos/${encodeURIComponent(product.id)}`, { auth: false });
+    } catch {
+      detail = null;
+    }
+  }
+
+  if (!detail && (product.sku || product.name)) {
+    const query = encodeURIComponent(product.sku || product.name);
+    const page = await apiRequest(`/api/v1/productos?q=${query}`, { auth: false });
+    const match = page?.content?.[0];
+    if (match?.id) {
+      detail = await apiRequest(`/api/v1/productos/${match.id}`, { auth: false });
+    }
+  }
+
+  const variants = Array.isArray(detail?.variantes) ? detail.variantes : [];
+  if (!variants.length) {
+    throw new Error(`No encontramos variantes disponibles para ${product.name || 'este producto'}.`);
+  }
+
+  const wantedColor = String(product.selectedColor || '').trim().toLowerCase();
+  const wantedStorage = Number(product.storage ?? product.almacenamiento ?? 0);
+  const wantedRam = Number(product.ram ?? 0);
+  const available = variants.filter((variant) => variant.disponible !== false &&
+    Number(variant.stock || 0) >= quantity);
+  const pool = available.length ? available : variants;
+  const exact = pool.find((variant) => {
+    const colorName = String(variant.color?.nombre || '').trim().toLowerCase();
+    return (!wantedColor || colorName === wantedColor) &&
+      (!wantedStorage || Number(variant.almacenamiento) === wantedStorage) &&
+      (!wantedRam || Number(variant.ram) === wantedRam);
+  });
+
+  if (exact) return Number(exact.idVariante);
+
+  const byColor = wantedColor
+    ? pool.find((variant) => String(variant.color?.nombre || '').trim().toLowerCase() === wantedColor)
+    : null;
+  return Number((byColor || pool[0]).idVariante);
 }
 
 /**
@@ -523,6 +577,8 @@ const TcnoAuth = Object.freeze({
   isAuthenticated,
   getUserInitials,
   formatRegistrationDate,
+  apiRequest,
+  resolveVariantId,
   saveSession,
   parseApiError,
   validateProfilePayload,
