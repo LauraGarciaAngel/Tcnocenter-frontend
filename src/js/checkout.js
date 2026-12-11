@@ -529,73 +529,6 @@ async function apiJson(path, { method = 'GET', body, auth = true } = {}) {
   return payload;
 }
 
-async function resolveVariantId(product, quantity) {
-  if (product.varianteId || product.productoVarianteId) {
-    return Number(product.varianteId || product.productoVarianteId);
-  }
-
-  let detail = null;
-  if (product.id != null) {
-    try {
-      detail = await apiJson(`/api/v1/productos/${encodeURIComponent(product.id)}`, { auth: false });
-    } catch {
-      detail = null;
-    }
-  }
-
-  if (!detail && (product.sku || product.name)) {
-    const query = encodeURIComponent(product.sku || product.name);
-    const page = await apiJson(`/api/v1/productos?q=${query}`, { auth: false });
-    const match = page?.content?.[0];
-    if (match?.id) {
-      detail = await apiJson(`/api/v1/productos/${match.id}`, { auth: false });
-    }
-  }
-
-  const variantes = Array.isArray(detail?.variantes) ? detail.variantes : [];
-  if (!variantes.length) {
-    throw new Error(`No encontramos variantes disponibles para ${product.name}.`);
-  }
-
-  const wantedColor = String(product.selectedColor || '').trim().toLowerCase();
-  const wantedStorage = Number(product.storage ?? product.almacenamiento ?? 0);
-
-  const available = variantes.filter((v) => v.disponible !== false && Number(v.stock || 0) >= quantity);
-  const pool = available.length ? available : variantes;
-
-  const exact = pool.find((v) => {
-    const colorName = String(v.color?.nombre || '').trim().toLowerCase();
-    const colorMatches = !wantedColor || colorName === wantedColor;
-    const storageMatches = !wantedStorage || Number(v.almacenamiento) === wantedStorage;
-    return colorMatches && storageMatches;
-  });
-
-  if (exact) return exact.idVariante;
-
-  const byColor = wantedColor
-    ? pool.find((v) => String(v.color?.nombre || '').trim().toLowerCase() === wantedColor)
-    : null;
-
-  return (byColor || pool[0]).idVariante;
-}
-
-async function syncCartToBackend(items) {
-  try {
-    await apiJson('/api/v1/carritos/actual', { method: 'DELETE', auth: true });
-  } catch (err) {
-    if (err.status !== 404) throw err;
-  }
-
-  for (const { product, quantity } of items) {
-    const productoVarianteId = await resolveVariantId(product, quantity);
-    await apiJson('/api/v1/carritos/actual/items', {
-      method: 'POST',
-      auth: true,
-      body: { productoVarianteId, cantidad: quantity }
-    });
-  }
-}
-
 function renderStep3(order) {
   state.completedOrder = order;
 
@@ -802,7 +735,10 @@ function initCheckout() {
     showAlert(els, null, '');
 
     try {
-      await syncCartToBackend(summary.items);
+      if (typeof window.TcnoCart?.sync !== 'function') {
+        throw new Error('No pudimos sincronizar el carrito. Recarga la página e intenta de nuevo.');
+      }
+      await window.TcnoCart.sync();
 
       const order = await apiJson('/api/v1/pedidos', {
         method: 'POST',
