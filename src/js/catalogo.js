@@ -3,12 +3,21 @@
 // Expone window.catalogProductsReady, createProductCard y decorateCatalogCard para Inicio.
 // ============================================================================
 
-const PRODUCTS_MODULE_URL = new URL('../js/Administrador/productos.js?v=20261207-02', window.location.href).href;
+const PRODUCTS_MODULE_URL = new URL('../js/Administrador/productos.js?v=20261215-05', window.location.href).href;
 const FAVORITES_STORAGE_KEY = 'tcno_catalog_favorites';
+const PRODUCTS_CHANGED_STORAGE_KEY = 'tcno_catalog_products_changed';
 let favoriteIdsCache;
 let productsApiModule = null;
 let ratingsLoaded = false;
 let ratingsLoadingPromise = null;
+let showSampleRatingsForGuest = false;
+let catalogCardProducts = new Map();
+let productsRefreshTimeout = null;
+window.addEventListener('storage', (event) => {
+  if (event.key !== PRODUCTS_CHANGED_STORAGE_KEY) return;
+  window.clearTimeout(productsRefreshTimeout);
+  productsRefreshTimeout = window.setTimeout(() => window.location.reload(), 350);
+});
 
 const PROFILE_FILTERS = {
   'gama-alta': {
@@ -216,6 +225,7 @@ function mapProduct(item) {
     camera: item.camaraPrincipal,
     rating: item.rating != null ? Number(item.rating) : null,
     reviews: item.reviews != null ? Number(item.reviews) : null,
+    ratingIsDemo: false,
     stock,
     statusLabel,
     sold: popularityScore,
@@ -296,6 +306,51 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+function withDemoRatingForCatalog(product) {
+  const reviewCount = Number(product.reviews);
+  const rating = Number(product.rating);
+  const hasRealRating = Number.isFinite(rating) && rating >= 0 && rating <= 5
+    && Number.isFinite(reviewCount) && reviewCount > 0;
+
+  if (hasRealRating) return { ...product, ratingIsDemo: false };
+
+  // Datos visuales temporales, deterministas por producto y exclusivos del catálogo.
+  const seed = Array.from(String(product.id ?? product.sku ?? product.name)).reduce(
+    (value, character) => ((value * 31 + character.charCodeAt(0)) >>> 0),
+    7
+  );
+  return {
+    ...product,
+    rating: 4 + (seed % 11) / 10,
+    reviews: 250 + (seed % 1251),
+    ratingIsDemo: true
+  };
+}
+function isCatalogSessionAuthenticated() {
+  try {
+    if (typeof window.TcnoAuth?.isAuthenticated === 'function') {
+      return window.TcnoAuth.isAuthenticated();
+    }
+    const token = localStorage.getItem('tcno_auth_token');
+    const currentUser = JSON.parse(localStorage.getItem('tcnoCurrentUser') || 'null');
+    return Boolean(token && currentUser);
+  } catch {
+    return false;
+  }
+}
+
+function getCatalogDisplayProduct(product) {
+  return showSampleRatingsForGuest ? withDemoRatingForCatalog(product) : product;
+}
+
+function refreshCatalogCardRatings() {
+  showSampleRatingsForGuest = !isCatalogSessionAuthenticated();
+  catalogCardProducts.forEach((product, card) => {
+    updateCardRatingDisplay(card, getCatalogDisplayProduct(product));
+  });
+}
+
+window.addEventListener('tcno:auth-changed', refreshCatalogCardRatings);
 function updateCardRatingDisplay(card, product) {
   const ratingText = card.querySelector('[data-product-rating]');
   if (!ratingText) return;
@@ -318,9 +373,10 @@ function updateCardRatingDisplay(card, product) {
     score.textContent = rating.toFixed(1);
     score.setAttribute('aria-label', `${rating.toFixed(1)} de 5`);
     const reviews = Number(product.reviews) || 0;
+    const labelResenas = `${reviews.toLocaleString('es-CO')} ${reviews === 1 ? 'reseña' : 'reseñas'}`;
     ratingText.replaceChildren(
       score,
-      ` (${reviews.toLocaleString('es-CO')} ${reviews === 1 ? 'reseña' : 'reseñas'})`
+      ` (${labelResenas})`
     );
   } else if (product.reviews === 0) {
     ratingText.textContent = 'Sin reseñas aún';
@@ -338,9 +394,17 @@ async function ensureCatalogRatingsLoaded(cards, productsByCard) {
 
   if (!productsApiModule?.listarResenasProducto) return;
 
+  const productsWithoutRating = catalogProducts.filter(
+    (product) => product.rating == null || product.reviews == null
+  );
+  if (!productsWithoutRating.length) {
+    ratingsLoaded = true;
+    return;
+  }
+
   ratingsLoadingPromise = (async () => {
     await Promise.all(
-      catalogProducts.map(async (product) => {
+      productsWithoutRating.map(async (product) => {
         try {
           const res = await productsApiModule.listarResenasProducto(product.id, { size: 50 });
           product.reviews = res.totalElements;
@@ -355,7 +419,7 @@ async function ensureCatalogRatingsLoaded(cards, productsByCard) {
     cards.forEach((card) => {
       const product = productsByCard.get(card);
       if (product) {
-        updateCardRatingDisplay(card, product);
+        updateCardRatingDisplay(card, getCatalogDisplayProduct(product));
       }
     });
     ratingsLoaded = true;
@@ -429,9 +493,11 @@ async function initializeCatalog() {
   }
 
   await window.catalogProductsReady;
+  showSampleRatingsForGuest = !isCatalogSessionAuthenticated();
 
   const cards = catalogProducts.map((product) => {
-    const card = createProductCard(product, productTemplate);
+    const displayProduct = getCatalogDisplayProduct(product);
+    const card = createProductCard(displayProduct, productTemplate);
     const brand = document.createElement('p');
     brand.className = 'tcno-catalog-card-brand';
     brand.textContent = product.brand;
@@ -439,7 +505,7 @@ async function initializeCatalog() {
     name.before(brand);
     card.dataset.searchName = `${product.name} ${product.brand} ${product.sku || ''}`.toLocaleLowerCase('es');
     card.dataset.status = product.statusLabel;
-    decorateCatalogCard(card, product);
+    decorateCatalogCard(card, displayProduct);
     return card;
   });
 
@@ -502,6 +568,7 @@ async function initializeCatalog() {
   if (profileOption) profileOption.checked = true;
 
   const productsByCard = new Map(cards.map((card, index) => [card, catalogProducts[index]]));
+  catalogCardProducts = productsByCard;
   const favoriteIds = getFavoriteIds();
 
   for (const [key, profile] of Object.entries(PROFILE_FILTERS)) {
