@@ -6,6 +6,7 @@
 import TcnoAuth from '../auth.js';
 
 const LEGACY_PRODUCTS_KEY = 'tcno_productos';
+const CATALOG_PRODUCTS_CHANGED_KEY = 'tcno_catalog_products_changed';
 
 export const OPCIONES = {
   marcas: [],
@@ -196,6 +197,8 @@ function normalizarResumenApi(item) {
   const modelo = String(item.modelo || item.nombre || '').trim();
   const nombre = String(item.nombre || `${marca} ${modelo}`).trim();
   const imagen = String(item.imagenPrincipal || item.imagen || '').trim();
+  const ratingReal = item.rating != null ? Number(item.rating) : null;
+  const reviewsReales = item.reviews != null ? Number(item.reviews) : null;
 
   return {
     id: item.id,
@@ -225,8 +228,8 @@ function normalizarResumenApi(item) {
     imagen,
     imagenPrincipal: imagen,
     imagenesPorColor: {},
-    rating: item.rating != null ? Number(item.rating) : null,
-    reviews: item.reviews != null ? Number(item.reviews) : null
+    rating: ratingReal,
+    reviews: reviewsReales
   };
 }
 
@@ -441,6 +444,7 @@ export function reiniciarProductos() {
   resenasCache.clear();
   try {
     localStorage.removeItem(LEGACY_PRODUCTS_KEY);
+    localStorage.setItem(CATALOG_PRODUCTS_CHANGED_KEY, `${Date.now()}-${Math.random().toString(36).slice(2)}`);
   } catch {
     // Ignorar si localStorage no está disponible
   }

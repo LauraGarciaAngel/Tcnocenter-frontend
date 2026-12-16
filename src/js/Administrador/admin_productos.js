@@ -12,7 +12,7 @@ import {
   cambiarEstadoProductoAdmin,
   eliminarProductoAdmin,
   OPCIONES
-} from './productos.js';
+} from './productos.js?v=20261215-05';
 
 const PAGE_SIZE = 6;
 const LOW_STOCK_LIMIT = 10;

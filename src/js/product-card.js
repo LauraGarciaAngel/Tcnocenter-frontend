@@ -222,7 +222,7 @@ class ProductCard extends HTMLElement {
     root.querySelector('article').hidden = !product;
     if (!product) return;
 
-    const { name, brand, image, badge, rating, reviews, price, previousPrice } = product;
+    const { name, brand, image, badge, rating, reviews, ratingIsDemo, price, previousPrice } = product;
     root.querySelector('#name').textContent = name;
     root.querySelector('#brand').textContent = brand || '';
     const photo = root.querySelector('.photo');
@@ -239,15 +239,22 @@ class ProductCard extends HTMLElement {
     favorite.setAttribute('aria-label', `Favorito: ${name}`);
     favorite.setAttribute('aria-pressed', String(Boolean(product.favorite)));
 
-    const hasRating = Number.isFinite(rating) && rating >= 0 && rating <= 5;
-    root.querySelector('.rating').hidden = !hasRating;
-    if (hasRating) {
+    const hasRatingData = Number.isFinite(rating) && rating >= 0 && rating <= 5
+      && Number.isFinite(reviews) && reviews >= 0;
+    const ratingRow = root.querySelector('.rating');
+    ratingRow.hidden = !hasRatingData;
+    if (hasRatingData) {
+      const hasReviews = reviews > 0;
+      const visibleRating = hasReviews ? rating : 0;
       const score = root.querySelector('#rating');
-      score.textContent = number.format(rating);
-      score.setAttribute('aria-label', `${number.format(rating)} de 5 estrellas`);
-      root.querySelector('.stars').style.setProperty('--rating-fill', `${rating * 20}%`);
-      root.querySelector('#reviews').textContent = Number.isFinite(reviews)
-        ? `(${number.format(reviews)} ${reviews === 1 ? 'reseña' : 'reseñas'})` : '';
+      score.hidden = !hasReviews;
+      score.textContent = hasReviews ? number.format(visibleRating) : '';
+      if (hasReviews) score.setAttribute('aria-label', number.format(visibleRating) + ' de 5 estrellas');
+      else score.removeAttribute('aria-label');
+      root.querySelector('.stars').style.setProperty('--rating-fill', (visibleRating * 20) + '%');
+      root.querySelector('#reviews').textContent = hasReviews
+        ? '(' + number.format(reviews) + ' ' + (reviews === 1 ? 'reseña' : 'reseñas') + (ratingIsDemo ? ' · demo' : '') + ')'
+        : 'Sin rese\u00f1as a\u00fan';
     }
 
     const specs = root.querySelector('.specs');
